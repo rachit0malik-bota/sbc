@@ -9,8 +9,8 @@
     "subtitle": "Small-batch espresso extractions, cold brews steeped for 18 hours, artisanal wood-fired panuozzos, and fresh morning pastries."
   },
   "links": {
-    "swiggy": "https://www.swiggy.com",
-    "zomato": "https://www.zomato.com",
+    "zomatoIndirapuram": "https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order",
+    "zomatoRajendra": "https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order",
     "instagram": "https://www.instagram.com/sectionbcoffee.india/"
   },
   "story": {
@@ -54,16 +54,16 @@
     }
   },
   "delivery": {
-    "title": "Sip Anywhere. Fresh on Swiggy & Zomato.",
+    "title": "Sip Anywhere. Fresh on Zomato.",
     "eyebrow": "DOORSTEP CRAFT DELIVERY",
     "subtitle": "Our varsity mascot makes sure your iced lattes, Biscoff cold brews, and fresh bakes arrive ice-cold, sealed, and leak-free."
   },
   "updatedAt": "2026-11-29T16:15:30.905Z",
   "customText": {},
   "customMedia": {
-    "videos": {},
+    "links": {},
     "images": {},
-    "links": {}
+    "videos": {}
   },
   "announcement": {
     "text": "18-Hour Chikmagalur Biscoff Cold Brew & Sculpted Teddy Bear Lattes open daily till 11 PM!",
