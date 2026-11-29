@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "provider": "google_places",
+  "lastRunAt": null,
+  "locations": [
+    {
+      "id": "indirapuram",
+      "name": "Indirapuram Sanctuary",
+      "enabled": true,
+      "mapsUrl": "https://maps.app.goo.gl/aEAJmoLQ8FcPe38f6",
+      "placeId": "",
+      "lastError": "",
+      "searchQuery": "Section-B Coffee Indirapuram Ghaziabad",
+      "lastSyncedAt": null
+    },
+    {
+      "id": "rajendra_nagar",
+      "name": "Rajendra Nagar Sanctuary",
+      "enabled": true,
+      "mapsUrl": "https://maps.app.goo.gl/k2Q1hN9V92wE2M3j6",
+      "placeId": "",
+      "lastError": "",
+      "searchQuery": "Section-B Coffee Rajendra Nagar Sahibabad Ghaziabad",
+      "lastSyncedAt": null
+    }
+  ],
+  "minRating": 5,
+  "serpApiKey": "",
+  "lastRunSummary": "Ready — add a Google Places API Key (or SerpApi Key) and Place IDs in Desk 14 to start automatic 5-star review extraction.",
+  "autoApprove5Star": false,
+  "googlePlacesApiKey": "",
+  "autoSyncIntervalHours": 6
+}

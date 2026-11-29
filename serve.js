@@ -1,14 +1,37 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+
+// Auto-load local .env / .env.local variables if present
+for (const envFile of ['.env', '.env.local']) {
+  try {
+    const p = path.join(__dirname, envFile);
+    if (fs.existsSync(p)) {
+      for (const line of fs.readFileSync(p, 'utf-8').split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        const eq = trimmed.indexOf('=');
+        if (eq > 0) {
+          const k = trimmed.slice(0, eq).trim();
+          const v = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+          if (!process.env[k]) process.env[k] = v;
+        }
+      }
+    }
+  } catch (_) {}
+}
+
 const { renderBlogDirectory, renderArticlePage, generateSitemapXml } = require('./blog_renderer');
 const { renderAdminDashboard } = require('./admin_renderer');
+const { handleApiRoute, readData, writeData } = require('./lib/api_router');
+const { syncGoogleMapsFiveStarReviews, getEffectiveKeys } = require('./lib/google_reviews_sync');
 
 const PORT = process.env.PORT || 3005;
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -19,80 +42,12 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
-  '.pdf': 'application/pdf'
+  '.pdf': 'application/pdf',
 };
 
-// ---------------------------------------------------------------------------
-// Helpers for Data Files
-// ---------------------------------------------------------------------------
-// In-memory fallback cache for serverless environments (e.g. Vercel)
-const inMemoryCache = {};
-
-function readJson(filename) {
-  try {
-    const tmpPath = path.join('/tmp', filename);
-    if (fs.existsSync(tmpPath)) {
-      return JSON.parse(fs.readFileSync(tmpPath, 'utf-8'));
-    }
-  } catch (e) {}
-
-  try {
-    const filePath = path.join(__dirname, 'data', filename);
-    if (fs.existsSync(filePath)) {
-      return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    }
-  } catch (err) {
-    console.error(`Error reading ${filename}:`, err.message);
-  }
-
-  return inMemoryCache[filename] || [];
-}
-
-function writeJson(filename, data) {
-  inMemoryCache[filename] = data;
-
-  try {
-    const filePath = path.join(__dirname, 'data', filename);
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    // Vercel serverless read-only filesystem fallback
-    try {
-      const tmpPath = path.join('/tmp', filename);
-      fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
-      return true;
-    } catch (tmpErr) {
-      // In-memory cache is already updated
-      return true;
-    }
-  }
-}
-
-function parseBody(req) {
-  return new Promise((resolve, reject) => {
-    let body = '';
-    req.on('data', chunk => { body += chunk.toString(); });
-    req.on('end', () => {
-      try {
-        resolve(body ? JSON.parse(body) : {});
-      } catch (err) {
-        resolve({});
-      }
-    });
-    req.on('error', reject);
-  });
-}
-
-function sendJson(res, statusCode, data) {
-  res.writeHead(statusCode, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify(data));
-}
-
-// ---------------------------------------------------------------------------
-// Request Handler (Local Node.js & Vercel Serverless Function)
-// ---------------------------------------------------------------------------
 async function handleRequest(req, res) {
   const host = req.headers.host ? `http://${req.headers.host}` : `http://localhost:${PORT}`;
   const [urlPath, queryString] = req.url.split('?');
@@ -107,7 +62,7 @@ async function handleRequest(req, res) {
   }
 
   if (urlPath === '/robots.txt') {
-    const robots = `User-agent: *\nAllow: /\nAllow: /blog\nAllow: /blog/*\nDisallow: /stealth-desk-14\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${host}/sitemap.xml\n`;
+    const robots = `User-agent: *\nAllow: /\nAllow: /blog\nAllow: /blog/*\nDisallow: /stealth-desk-14\nDisallow: /admin\nDisallow: /pos\nDisallow: /api/\n\nSitemap: ${host}/sitemap.xml\n`;
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(robots);
     return;
@@ -134,10 +89,9 @@ async function handleRequest(req, res) {
       res.writeHead(200, {
         'Content-Type': 'application/pdf',
         'Content-Length': stat.size,
-        'Content-Disposition': 'attachment; filename="Section-B-Coffee-Official-Menu.pdf"'
+        'Content-Disposition': 'attachment; filename="Section-B-Coffee-Official-Menu.pdf"',
       });
-      const stream = fs.createReadStream(pdfPath);
-      stream.pipe(res);
+      fs.createReadStream(pdfPath).pipe(res);
       return;
     }
   }
@@ -146,9 +100,8 @@ async function handleRequest(req, res) {
   if (urlPath === '/story' || urlPath === '/story/' || urlPath === '/our-story') {
     const storyFile = path.join(__dirname, 'story.html');
     if (fs.existsSync(storyFile)) {
-      const html = fs.readFileSync(storyFile, 'utf-8');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(html);
+      res.end(fs.readFileSync(storyFile, 'utf-8'));
       return;
     }
   }
@@ -175,252 +128,32 @@ async function handleRequest(req, res) {
     }
   }
 
-  // 3. Stealth Admin Dashboard Route
-  if (urlPath === '/stealth-desk-14' || urlPath === '/admin') {
+  // 3. Desk 14 Stealth Admin, CMS & Petpooja-style POS Routes
+  if (
+    urlPath === '/stealth-desk-14' ||
+    urlPath === '/admin' ||
+    urlPath === '/admin/' ||
+    urlPath === '/pos' ||
+    urlPath === '/pos/'
+  ) {
     const html = renderAdminDashboard();
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
     return;
   }
 
-  // -------------------------------------------------------------------------
-  // 4. REST API Routes
-  // -------------------------------------------------------------------------
-  // Auth API
-  if (urlPath === '/api/auth/login' && req.method === 'POST') {
-    const body = await parseBody(req);
-    if ((body.username === 'desk14' || body.username === 'admin') && body.password === 'SectionB#2021') {
-      sendJson(res, 200, { success: true, token: 'sbc_admin_session_token_desk14' });
-    } else {
-      sendJson(res, 401, { success: false, error: 'Invalid passkey credentials' });
-    }
+  // 4. Unified REST API Router
+  if (await handleApiRoute(req, res, urlPath, params)) {
     return;
   }
 
-  // Blog API
-  if (urlPath === '/api/blog/posts') {
-    if (req.method === 'GET') {
-      const posts = readJson('blog_posts.json');
-      sendJson(res, 200, posts);
-      return;
-    }
-    if (req.method === 'POST') {
-      const body = await parseBody(req);
-      const posts = readJson('blog_posts.json');
-      const newPost = {
-        id: 'post-' + Date.now(),
-        title: body.title || 'Untitled Dispatch',
-        slug: body.slug || ('dispatch-' + Date.now()),
-        category: body.category || 'Brewing Guides',
-        author: body.author || 'Arpit · Founder (Desk 14)',
-        readTime: body.readTime || '4 min read',
-        published: !!body.published,
-        createdAt: new Date().toISOString(),
-        coverImage: body.coverImage || 'hero-coffee.jpg',
-        primaryKeyword: body.primaryKeyword || '',
-        metaTitle: body.metaTitle || body.title,
-        metaDescription: body.metaDescription || body.excerpt,
-        excerpt: body.excerpt || '',
-        content: body.content || ''
-      };
-      posts.unshift(newPost);
-      writeJson('blog_posts.json', posts);
-      sendJson(res, 201, newPost);
-      return;
-    }
-  }
-
-  if (urlPath.startsWith('/api/blog/posts/')) {
-    const id = urlPath.replace('/api/blog/posts/', '');
-    let posts = readJson('blog_posts.json');
-
-    if (req.method === 'PUT') {
-      const body = await parseBody(req);
-      const idx = posts.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        posts[idx] = { ...posts[idx], ...body, updatedAt: new Date().toISOString() };
-        writeJson('blog_posts.json', posts);
-        sendJson(res, 200, posts[idx]);
-      } else {
-        sendJson(res, 404, { error: 'Post not found' });
-      }
-      return;
-    }
-
-    if (req.method === 'DELETE') {
-      posts = posts.filter(p => p.id !== id);
-      writeJson('blog_posts.json', posts);
-      sendJson(res, 200, { success: true });
-      return;
-    }
-  }
-
-  // Community Gallery API
-  if (urlPath === '/api/gallery') {
-    if (req.method === 'GET') {
-      const gallery = readJson('gallery.json');
-      const cat = params.get('category');
-      const filtered = cat && cat !== 'all' ? gallery.filter(g => g.category === cat) : gallery;
-      sendJson(res, 200, filtered);
-      return;
-    }
-    if (req.method === 'POST') {
-      const body = await parseBody(req);
-      const gallery = readJson('gallery.json');
-      const newItem = {
-        id: 'gal-' + Date.now(),
-        title: body.title || 'Community Snapshot',
-        category: body.category || 'workshops',
-        categoryLabel: body.categoryLabel || 'Coffee School & Workshops',
-        image: body.image || 'interior.jpg',
-        video: body.video || '',
-        tag: body.tag || '',
-        reelHandle: body.reelHandle || '@sectionbcoffee.india',
-        caption: body.caption || ''
-      };
-      gallery.unshift(newItem);
-      writeJson('gallery.json', gallery);
-      sendJson(res, 201, newItem);
-      return;
-    }
-  }
-
-  if (urlPath.startsWith('/api/gallery/')) {
-    const id = urlPath.replace('/api/gallery/', '');
-    let gallery = readJson('gallery.json');
-    if (req.method === 'DELETE') {
-      gallery = gallery.filter(g => g.id !== id);
-      writeJson('gallery.json', gallery);
-      sendJson(res, 200, { success: true });
-      return;
-    }
-  }
-
-  // Customer Reviews API
-  if (urlPath === '/api/reviews') {
-    if (req.method === 'GET') {
-      const reviews = readJson('reviews.json');
-      const isAdmin = params.get('admin') === '1';
-      const output = isAdmin ? reviews : reviews.filter(r => r.status === 'approved');
-      sendJson(res, 200, output);
-      return;
-    }
-    if (req.method === 'POST') {
-      const body = await parseBody(req);
-      const reviews = readJson('reviews.json');
-      const initials = (body.name || 'Friend').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-      const themes = ['forest', 'caramel', 'espresso'];
-      const theme = themes[Math.floor(Math.random() * themes.length)];
-
-      const newReview = {
-        id: 'rev-' + Date.now(),
-        name: body.name || 'Community Friend',
-        role: body.role || 'Class of Section-B · Regular',
-        initials,
-        theme,
-        rating: Math.min(5, Math.max(1, parseInt(body.rating, 10) || 5)),
-        quote: body.quote || '',
-        favoriteOrder: body.favoriteOrder || '',
-        status: 'pending', // Requires admin moderation
-        createdAt: new Date().toISOString()
-      };
-      reviews.unshift(newReview);
-      writeJson('reviews.json', reviews);
-      sendJson(res, 201, { success: true, ...newReview, message: 'Review received! It will appear once approved by Section-B desk moderators.' });
-      return;
-    }
-  }
-
-  if (urlPath.startsWith('/api/reviews/')) {
-    const id = urlPath.replace('/api/reviews/', '');
-    let reviews = readJson('reviews.json');
-
-    if (req.method === 'PUT') {
-      const body = await parseBody(req);
-      const idx = reviews.findIndex(r => r.id === id);
-      if (idx !== -1) {
-        reviews[idx] = { ...reviews[idx], ...body };
-        writeJson('reviews.json', reviews);
-        sendJson(res, 200, reviews[idx]);
-      } else {
-        sendJson(res, 404, { error: 'Review not found' });
-      }
-      return;
-    }
-
-    if (req.method === 'DELETE') {
-      reviews = reviews.filter(r => r.id !== id);
-      writeJson('reviews.json', reviews);
-      sendJson(res, 200, { success: true });
-      return;
-    }
-  }
-
-  // -------------------------------------------------------------------------
-  // SEO Knowledge Base & Questionnaire (FAQs) API
-  // -------------------------------------------------------------------------
-  if (urlPath === '/api/faqs') {
-    if (req.method === 'GET') {
-      const faqs = readJson('faqs.json');
-      const cat = params.get('category');
-      const filtered = cat && cat !== 'All' ? faqs.filter(f => f.category === cat) : faqs;
-      sendJson(res, 200, filtered);
-      return;
-    }
-    if (req.method === 'POST') {
-      const body = await parseBody(req);
-      const faqs = readJson('faqs.json');
-      const newFaq = {
-        id: 'faq-' + Date.now(),
-        question: body.question || 'Untitled Question',
-        targetQuery: body.targetQuery || '',
-        category: body.category || 'Bean Sourcing & Terroir',
-        answer: body.answer || '',
-        annotation: body.annotation || '',
-        relatedSlug: body.relatedSlug || null,
-        order: parseInt(body.order, 10) || (faqs.length + 1),
-        createdAt: new Date().toISOString()
-      };
-      faqs.push(newFaq);
-      writeJson('faqs.json', faqs);
-      sendJson(res, 201, newFaq);
-      return;
-    }
-  }
-
-  if (urlPath.startsWith('/api/faqs/')) {
-    const id = urlPath.replace('/api/faqs/', '');
-    let faqs = readJson('faqs.json');
-
-    if (req.method === 'PUT') {
-      const body = await parseBody(req);
-      const idx = faqs.findIndex(f => f.id === id);
-      if (idx !== -1) {
-        faqs[idx] = { ...faqs[idx], ...body, updatedAt: new Date().toISOString() };
-        writeJson('faqs.json', faqs);
-        sendJson(res, 200, faqs[idx]);
-      } else {
-        sendJson(res, 404, { error: 'FAQ not found' });
-      }
-      return;
-    }
-
-    if (req.method === 'DELETE') {
-      faqs = faqs.filter(f => f.id !== id);
-      writeJson('faqs.json', faqs);
-      sendJson(res, 200, { success: true });
-      return;
-    }
-  }
-
-  // -------------------------------------------------------------------------
-  // 5. Static File Serving with Video Streaming
-  // -------------------------------------------------------------------------
+  // 5. Static File Serving with Range Streaming
   let reqPath = decodeURI(urlPath);
   if (reqPath === '/') reqPath = '/index.html';
   const filePath = path.join(__dirname, reqPath);
 
   fs.stat(filePath, (err, stats) => {
+    if (res.writableEnded || res.destroyed || res.headersSent) return;
     if (err || !stats.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('File not found');
@@ -433,25 +166,32 @@ async function handleRequest(req, res) {
 
     if (range && (ext === '.mp4' || ext === '.webm')) {
       const parts = range.replace(/bytes=/, '').split('-');
-      const start = parseInt(parts[0], 10);
-      const end = parts[1] ? parseInt(parts[1], 10) : stats.size - 1;
-      const chunksize = (end - start) + 1;
+      const start = Math.max(0, parseInt(parts[0], 10) || 0);
+      const end = parts[1] ? Math.min(stats.size - 1, parseInt(parts[1], 10)) : stats.size - 1;
+      const chunksize = Math.max(1, end - start + 1);
       const file = fs.createReadStream(filePath, { start, end });
       file.on('error', () => file.destroy());
       res.on('close', () => file.destroy());
-      res.writeHead(206, {
-        'Content-Range': `bytes ${start}-${end}/${stats.size}`,
-        'Accept-Ranges': 'bytes',
-        'Content-Length': chunksize,
-        'Content-Type': contentType,
-      });
+      if (!res.headersSent) {
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': chunksize,
+          'Content-Type': contentType,
+          'Cache-Control': 'public, max-age=3600',
+        });
+      }
       file.pipe(res);
     } else {
-      res.writeHead(200, {
-        'Content-Length': stats.size,
-        'Content-Type': contentType,
-        'Accept-Ranges': 'bytes'
-      });
+      if (!res.headersSent) {
+        const isCodeOrDoc = ext === '.html' || ext === '.js' || ext === '.mjs' || ext === '.css';
+        res.writeHead(200, {
+          'Content-Length': stats.size,
+          'Content-Type': contentType,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': isCodeOrDoc ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600',
+        });
+      }
       const file = fs.createReadStream(filePath);
       file.on('error', () => file.destroy());
       res.on('close', () => file.destroy());
@@ -471,17 +211,30 @@ process.on('uncaughtException', (err) => {
   console.error('Handled exception:', err.message);
 });
 
-process.on('unhandledRejection', (reason, p) => {
+process.on('unhandledRejection', (reason) => {
   console.error('Unhandled rejection:', reason);
 });
 
-// Start local server if run directly
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`Section-B Coffee server running at http://localhost:${PORT}`);
   });
+
+  // Periodic Google Maps 5-star review collector timer (checks every 30 mins)
+  setInterval(async () => {
+    try {
+      const cfg = await readData('reviews_config.json');
+      const keys = getEffectiveKeys(cfg);
+      if (!cfg?.enabled || (!keys.googleKey && !keys.serpKey)) return;
+      const intervalMs = Math.max(1, Number(cfg.autoSyncIntervalHours || 6)) * 3600 * 1000;
+      const last = cfg.lastRunAt ? new Date(cfg.lastRunAt).getTime() : 0;
+      if (Date.now() - last >= intervalMs) {
+        const res = await syncGoogleMapsFiveStarReviews({ readData, writeData });
+        console.log('Auto-synced Google Maps 5★ reviews:', res.summary || res.message);
+      }
+    } catch (_) {}
+  }, 30 * 60 * 1000).unref();
 }
 
 module.exports = handleRequest;
 module.exports.server = server;
-

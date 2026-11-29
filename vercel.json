@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "crons": [
+    {
+      "path": "/api/cron/sync-reviews",
+      "schedule": "0 */6 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/story",
@@ -27,6 +33,10 @@
     },
     {
       "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/pos",
       "destination": "/admin.html"
     },
     {

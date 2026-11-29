@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SBC 3D Procedural Coffee Cup — Customizer &amp; Standalone Component</title>
+  <link rel="stylesheet" href="./vendor/fonts.css">
+  <style>
+    :root {
+      --bg: #fbf8f2;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --text: #123e2c;
+      --caramel: #c87d32;
+      --line: rgba(18, 62, 44, 0.16);
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body.dark {
+      --bg: #111a15;
+      --card-bg: rgba(20, 32, 26, 0.88);
+      --text: #fbf8f2;
+      --line: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+      background-image:
+        linear-gradient(rgba(18, 62, 44, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 62, 44, 0.04) 1px, transparent 1px);
+      background-size: 58px 58px;
+    }
+
+    header {
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      background: var(--caramel);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .header-btns { display: flex; gap: 8px; }
+
+    #cup-viewport {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: grab;
+    }
+    #cup-viewport:active { cursor: grabbing; }
+
+    .btn {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover, .btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Right Customizer Studio Panel */
+    .customizer-panel {
+      position: absolute;
+      top: 90px;
+      right: 28px;
+      width: 280px;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+      z-index: 15;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-section h5 {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 8px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--caramel);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    .upload-label:hover { background: rgba(200, 125, 50, 0.12); }
+    #custom-logo-input { display: none; }
+
+    /* Bottom Drink Selector */
+    .controls-deck {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      z-index: 20;
+    }
+    .deck-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      padding-left: 8px;
+    }
+    .btn-group { display: flex; gap: 6px; }
+
+    @media (max-width: 900px) {
+      .customizer-panel {
+        top: auto;
+        bottom: 84px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+        max-height: 210px;
+      }
+      .controls-deck {
+        width: calc(100% - 28px);
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-title">
+      SBC 3D CUP <span class="badge">ANTON BOLD + CUSTOMIZER</span>
+    </div>
+    <div class="header-btns">
+      <button class="btn" id="theme-btn">Dark Mode</button>
+      <button class="btn active" id="autorotate-btn">Auto-Rotate: ON</button>
+    </div>
+  </header>
+
+  <!-- 3D Cup Viewport Container -->
+  <div id="cup-viewport"></div>
+
+  <!-- Right Studio Customizer Panel -->
+  <aside class="customizer-panel" aria-label="Cup Customizer">
+    <div class="panel-section">
+      <h5>Cap / Lid Style</h5>
+      <div class="chip-group">
+        <button class="btn active" data-lid="sipper">Sipper Lid</button>
+        <button class="btn" data-lid="dome">Dome Lid</button>
+        <button class="btn" data-lid="flat">Flat Lid</button>
+        <button class="btn" data-lid="none">No Lid</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h5>Straw Option</h5>
+      <div class="chip-group">
+        <button class="btn active" data-straw="none">None</button>
+        <button class="btn" data-straw="green">SBC Green</button>
+        <button class="btn" data-straw="clear">Clear</button>
+        <button class="btn" data-straw="gold">Brass Gold</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h5>Elements &amp; Splash</h5>
+      <div class="chip-group">
+        <button class="btn active" id="toggle-splash">Splash: ON</button>
+        <button class="btn active" id="toggle-beans">Beans: ON</button>
+        <button class="btn active" id="toggle-condensation">Droplets: ON</button>
+        <button class="btn" id="cycle-ice">Ice: Auto</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h5>Cup Branding / Logo</h5>
+      <div class="chip-group" style="flex-direction:column;">
+        <label class="upload-label" for="custom-logo-input">
+          📷 Upload Custom Image / Logo
+        </label>
+        <input type="file" id="custom-logo-input" accept="image/*">
+        <button class="btn active" id="reset-logo-btn" style="width:100%;">Use Main SBC (Anton Bold)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Drink Selector -->
+  <div class="controls-deck">
+    <span class="deck-label">Drink:</span>
+    <div class="btn-group">
+      <button class="btn active" data-drink="biscoff">Biscoff Cold Brew</button>
+      <button class="btn" data-drink="teddylate">Teddy Bear Latte 🐻</button>
+      <button class="btn" data-drink="spanish">Spanish Latte</button>
+      <button class="btn" data-drink="flatwhite">Flat White</button>
+      <button class="btn" data-drink="v60">Single-Origin V60</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { CoffeeCup } from './coffee-cup.js';
+
+    const cup = new CoffeeCup('#cup-viewport', {
+      initialDrink: 'biscoff',
+      initialLid: 'sipper',
+      interactiveDrag: true,
+      parallax: true,
+      autoRotate: true,
+      autoRotateSpeed: 0.45
+    });
+
+    // Drink switcher
+    document.querySelectorAll('[data-drink]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-drink]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        cup.setDrink(btn.dataset.drink);
+      });
+    });
+
+    // Lid / Cap switcher
+    document.querySelectorAll('[data-lid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lid]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        cup.setLid(btn.dataset.lid);
+      });
+    });
+
+    // Straw switcher
+    document.querySelectorAll('[data-straw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-straw]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        cup.setStraw(btn.dataset.straw);
+      });
+    });
+
+    // Splash toggle
+    let splashOn = true;
+    const splashBtn = document.querySelector('#toggle-splash');
+    splashBtn.addEventListener('click', () => {
+      splashOn = !splashOn;
+      cup.setSplashVisible(splashOn);
+      splashBtn.classList.toggle('active', splashOn);
+      splashBtn.textContent = `Splash: ${splashOn ? 'ON' : 'OFF'}`;
+    });
+
+    // Beans toggle
+    let beansOn = true;
+    const beansBtn = document.querySelector('#toggle-beans');
+    beansBtn.addEventListener('click', () => {
+      beansOn = !beansOn;
+      cup.setBeansVisible(beansOn);
+      beansBtn.classList.toggle('active', beansOn);
+      beansBtn.textContent = `Beans: ${beansOn ? 'ON' : 'OFF'}`;
+    });
+
+    // Condensation toggle
+    let condOn = true;
+    const condBtn = document.querySelector('#toggle-condensation');
+    condBtn.addEventListener('click', () => {
+      condOn = !condOn;
+      cup.setCondensationVisible(condOn);
+      condBtn.classList.toggle('active', condOn);
+      condBtn.textContent = `Droplets: ${condOn ? 'ON' : 'OFF'}`;
+    });
+
+    // Ice mode cycler (Auto -> ON -> OFF)
+    const iceModes = ['auto', 'on', 'off'];
+    let iceIdx = 0;
+    const iceBtn = document.querySelector('#cycle-ice');
+    iceBtn.addEventListener('click', () => {
+      iceIdx = (iceIdx + 1) % iceModes.length;
+      const mode = iceModes[iceIdx];
+      cup.setIceMode(mode);
+      iceBtn.classList.toggle('active', mode !== 'auto');
+      iceBtn.textContent = `Ice: ${mode.toUpperCase()}`;
+    });
+
+    // Custom Logo Image Upload
+    const fileInput = document.querySelector('#custom-logo-input');
+    const resetLogoBtn = document.querySelector('#reset-logo-btn');
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        cup.setCustomLogo(ev.target.result);
+        resetLogoBtn.classList.remove('active');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetLogoBtn.addEventListener('click', () => {
+      cup.resetLogo();
+      fileInput.value = '';
+      resetLogoBtn.classList.add('active');
+    });
+
+    // Auto-rotate & Theme
+    let autoRotate = true;
+    const rotateBtn = document.querySelector('#autorotate-btn');
+    rotateBtn.addEventListener('click', () => {
+      autoRotate = !autoRotate;
+      cup.options.autoRotate = autoRotate;
+      rotateBtn.classList.toggle('active', autoRotate);
+      rotateBtn.textContent = `Auto-Rotate: ${autoRotate ? 'ON' : 'OFF'}`;
+    });
+
+    document.querySelector('#theme-btn').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>

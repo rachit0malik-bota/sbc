@@ -1,0 +1,68 @@
+[
+  {
+    "id": "inv-beans",
+    "name": "Chikmagalur 204°C Estate Arabica Beans",
+    "unit": "kg",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 5
+  },
+  {
+    "id": "inv-biscoff",
+    "name": "Lotus Biscoff Creamy Spread & Crumble",
+    "unit": "jars",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 4
+  },
+  {
+    "id": "inv-oatmilk",
+    "name": "Barista Edition Oat Milk (1L)",
+    "unit": "cartons",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 6
+  },
+  {
+    "id": "inv-matcha",
+    "name": "Ceremonial Grade Japanese Matcha",
+    "unit": "tins",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 3
+  },
+  {
+    "id": "inv-mozzarella",
+    "name": "Fresh Fior Di Latte Mozzarella",
+    "unit": "kg",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 3
+  },
+  {
+    "id": "inv-cups",
+    "name": "SBC Printed Clear Sipper Cups (350ml)",
+    "unit": "sleeves",
+    "stock": {
+      "indirapuram": 0,
+      "rajendra_nagar": 0
+    },
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "minThreshold": 5
+  }
+]

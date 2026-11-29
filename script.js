@@ -395,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
         powerPreference: 'high-performance',
       });
       const isMobileDevice = window.innerWidth < 768;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.15 : 1.25));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       scene = new THREE.Scene();
@@ -805,8 +805,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function render(now) {
       requestAnimationFrame(render);
 
-      // Skip frame processing when tab is in background to save device battery & GPU
-      if (document.hidden) return;
+      // Skip frame processing when tab is hidden or full-bleed 3D menu stage owns WebGL budget
+      if (document.hidden || window._sbcMenuStageActive) return;
 
       const time = now * 0.001;
       uniforms.uTime.value = time;

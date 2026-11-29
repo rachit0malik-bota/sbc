@@ -1,0 +1,5608 @@
+{
+  "items": [
+    {
+      "id": "cc-classic",
+      "veg": true,
+      "name": "Classic Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/classic-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 139
+        },
+        {
+          "name": "Senior",
+          "price": 179
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "OG Classic",
+        "Creamy",
+        "Estate Roast"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth, creamy & perfectly chilled. The OG Desk 14 topper.",
+      "topperGrade": "A+"
+    },
+    {
+      "id": "cc-hazelnut",
+      "veg": true,
+      "name": "Hazelnut Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/hazelnut-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Roasted Hazelnut",
+        "Nutty"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich hazelnut flavour with a velvety nutty finish.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-caramel",
+      "veg": true,
+      "name": "Caramel Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/caramel-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Salted Caramel",
+        "Silky"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Buttery salted caramel blended into bold specialty coffee.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-vanilla",
+      "veg": true,
+      "name": "Vanilla Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/vanilla-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Madagascar Vanilla",
+        "Smooth"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet Madagascar vanilla with a smooth coffee kick.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-butterscotch",
+      "veg": true,
+      "name": "Butterscotch Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/butterscotch-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Butterscotch",
+        "Sweet"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Golden butterscotch sweetness swirled into chilled delight.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-irish",
+      "veg": true,
+      "name": "Irish Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/irish-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Irish Cream",
+        "Bold"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Bold Chikmagalur blend lifted with aromatic Irish cream notes.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-tiramisu",
+      "veg": true,
+      "name": "Tiramisu Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/tiramisu-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "teddylate",
+      "flavorTags": [
+        "Mascarpone",
+        "Cocoa"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Inspired by artisanal mascarpone tiramisu — rich & indulgent.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-nutella",
+      "veg": true,
+      "name": "Nutella Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/nutella-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 239
+        },
+        {
+          "name": "Senior",
+          "price": 289
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Nutella",
+        "Rich Cacao"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Chocolatey hazelnut Nutella blended into chilled espresso.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-chocochip",
+      "veg": true,
+      "name": "Choco Java Chip Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/choco-chip-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 239
+        },
+        {
+          "name": "Senior",
+          "price": 289
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Java Chip",
+        "Crunchy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crunchy dark choco chips whipped with velvety cold coffee.",
+      "topperGrade": null
+    },
+    {
+      "id": "cc-biscoff",
+      "veg": true,
+      "name": "Biscoff Cold Coffee",
+      "image": "/assets/menu/speciality-cold-coffee/biscoff-cold-coffee.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Cold Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 239
+        },
+        {
+          "name": "Senior",
+          "price": 289
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Speculoos",
+        "Biscoff Crunch",
+        "Signature"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Lotus Biscoff crunch layered into creamy signature cold brew.",
+      "topperGrade": "A+"
+    },
+    {
+      "id": "ic-americano",
+      "veg": true,
+      "name": "Iced Americano",
+      "image": "/assets/menu/iced-coffee/iced-americano.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 159
+        },
+        {
+          "name": "Senior",
+          "price": 199
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Crisp",
+        "Pure Black"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp, bold & refreshingly smooth double ristretto over crystal ice.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-tonic",
+      "veg": true,
+      "name": "Tonic Americano",
+      "image": "/assets/menu/iced-coffee/tonic-americano.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 169
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Effervescent",
+        "Sparkling"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Zesty botanical tonic water meeting bold Western Ghats espresso.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-sunrise",
+      "veg": true,
+      "name": "Sunrise Americano",
+      "image": "/assets/menu/iced-coffee/sunrise-americano.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Valencia Orange",
+        "Bright"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Citrusy Valencia orange twist layered beneath an espresso kick.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-coconut",
+      "veg": true,
+      "name": "Coconut Americano",
+      "image": "/assets/menu/iced-coffee/coconut-americano.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Tropical",
+        "Hydrating"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth single-origin espresso over refreshing tender coconut water.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-latte",
+      "veg": true,
+      "name": "Iced Latte",
+      "image": "/assets/menu/iced-coffee/iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Flavour (Hazelnut / Irish / Tiramisu / Biscoff / Nutella)",
+          "price": 30
+        },
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Velvety Milk",
+        "Chilled"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth espresso poured over chilled milk and ice. Simple. Refreshing.",
+      "topperGrade": "A"
+    },
+    {
+      "id": "ic-mocha",
+      "veg": true,
+      "name": "Iced Cafe Mocha",
+      "image": "/assets/menu/iced-coffee/iced-cafe-mocha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Dark Cocoa",
+        "Silky"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Chocolatey cacao bliss meets double-shot espresso chilled to perfection.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-vietnamese",
+      "veg": true,
+      "name": "Vietnamese Iced Coffee",
+      "image": "/assets/menu/iced-coffee/iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Condensed Milk",
+        "Bold"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Strong dark-pulled coffee swirled with sweet condensed milk.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-spanish",
+      "veg": true,
+      "name": "Iced Spanish Latte",
+      "image": "/assets/menu/iced-coffee/iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "teddylate",
+      "flavorTags": [
+        "Dulce De Leche",
+        "Mascot Favorite"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich espresso with sweet, creamy condensed milk & bear ice art.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-cappuccino",
+      "veg": true,
+      "name": "Iced Cappuccino",
+      "image": "/assets/menu/iced-coffee/iced-cafe-mocha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Frothy",
+        "Balanced"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety cold foam, double espresso & perfectly balanced body.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-cranberry",
+      "veg": true,
+      "name": "Cranberry Espresso",
+      "image": "/assets/menu/iced-coffee/sunrise-americano.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Cranberry",
+        "Fruity"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Bold espresso lifted with a vibrant, tangy cranberry twist.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-cranberry-tonic",
+      "veg": true,
+      "name": "Cranberry Tonic Espresso",
+      "image": "/assets/menu/iced-coffee/tonic-americano.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 229
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Sparkling",
+        "Tangy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Refreshing ruby cranberry, crisp tonic water and pulled espresso.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-blueberry",
+      "veg": true,
+      "name": "Blueberry Iced Latte",
+      "image": "/assets/menu/iced-coffee/blueberry-iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 229
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Wild Blueberry",
+        "Creamy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Juicy wild blueberries compote folded into creamy iced coffee.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-strawberry",
+      "veg": true,
+      "name": "Strawberry Iced Latte",
+      "image": "/assets/menu/iced-coffee/strawberry-iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 229
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Strawberry",
+        "Lush"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Real crushed strawberries with chilled silky espresso latte.",
+      "topperGrade": null
+    },
+    {
+      "id": "ic-mango",
+      "veg": true,
+      "name": "Mango Iced Latte",
+      "image": "/assets/menu/iced-coffee/mango-iced-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Iced Coffee",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 229
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Tropical Mango",
+        "Creamy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Tropical Alphonso mango blended smoothly with creamy iced coffee.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-espresso",
+      "veg": true,
+      "name": "Espresso Shot",
+      "image": "/assets/menu/speciality-hot-coffee/espresso-shot.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Double Shot",
+          "price": 99
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "9.2-Bar",
+        "Tiger Crema"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Bold, intense & rich 9.2-bar single-origin Chikmagalur extraction.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-americano",
+      "veg": true,
+      "name": "Hot Americano",
+      "image": "/assets/menu/speciality-hot-coffee/hot-americano.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Flavour (Hazelnut / Irish / Tiramisu / Biscoff / Nutella)",
+          "price": 30
+        },
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": "v60",
+      "flavorTags": [
+        "Clean Clarity",
+        "Hot"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth, light & perfectly balanced espresso diluted in pure 92°C water.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-cappuccino",
+      "veg": true,
+      "name": "Cappuccino",
+      "image": "/assets/menu/speciality-hot-coffee/cappuccino.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Flavour (Hazelnut / Irish / Tiramisu / Biscoff / Nutella)",
+          "price": 30
+        },
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 159
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "Thick Foam",
+        "Classic"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy, frothy 60°C textured microfoam & comforting double shot.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-latte",
+      "veg": true,
+      "name": "Hot Latte",
+      "image": "/assets/menu/speciality-hot-coffee/hot-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Flavour (Hazelnut / Irish / Tiramisu / Biscoff / Nutella)",
+          "price": 30
+        },
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 189
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "Silky",
+        "Mild"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth specialty espresso folded with silky steamed milk.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-flatwhite",
+      "veg": true,
+      "name": "Flat White",
+      "image": "/assets/menu/speciality-hot-coffee/flat-white.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Flavour (Hazelnut / Irish / Tiramisu / Biscoff / Nutella)",
+          "price": 30
+        },
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 189
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "Velvet Microfoam",
+        "Roaster Pick"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Twin naked ristretto shots textured to velvet perfection.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-mocha",
+      "veg": true,
+      "name": "Hot Mocha",
+      "image": "/assets/menu/speciality-hot-coffee/hot-mocha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 189
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "Belgian Cacao",
+        "Rich"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Belgian chocolatey, creamy & delightfully smooth comfort cup.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-chocolate",
+      "veg": true,
+      "name": "Hot Chocolate",
+      "image": "/assets/menu/speciality-hot-coffee/hot-chocolate.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "54% Cacao",
+        "Velvet"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich, warm & indulgently melted couverture dark chocolate.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-spanish",
+      "veg": true,
+      "name": "Hot Spanish Latte",
+      "image": "/assets/menu/speciality-hot-coffee/hot-spanish-latte.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": "teddylate",
+      "flavorTags": [
+        "Condensed Milk",
+        "Warm"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet & creamy caramel-condensed milk paired with bold roast.",
+      "topperGrade": null
+    },
+    {
+      "id": "hc-macchiato",
+      "veg": true,
+      "name": "Macchiato",
+      "image": "/assets/menu/speciality-hot-coffee/macchiato.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Speciality Hot Coffee",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": "flatwhite",
+      "flavorTags": [
+        "Intense",
+        "Short"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Concentrated double ristretto stained with a kiss of glossy milk foam.",
+      "topperGrade": null
+    },
+    {
+      "id": "mt-classic",
+      "veg": true,
+      "name": "Classic Matcha",
+      "image": "/assets/menu/matcha/classic-matchs.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Matcha",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 229
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Ceremonial",
+        "Antioxidant"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Ceremonial-grade green tea — pure, smooth & earthy perfection.",
+      "topperGrade": null
+    },
+    {
+      "id": "mt-strawberry",
+      "veg": true,
+      "name": "Strawberry Matcha",
+      "image": "/assets/menu/matcha/strawberry-matcha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Matcha",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 259
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Layered",
+        "Fresh Berries"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet crushed strawberries layered beneath earthy whipped matcha.",
+      "topperGrade": null
+    },
+    {
+      "id": "mt-blueberry",
+      "veg": true,
+      "name": "Blueberry Matcha",
+      "image": "/assets/menu/matcha/blueberry-matcha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Matcha",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 259
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Blueberry",
+        "Vibrant"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Juicy blueberries meeting vibrant green matcha for crisp delight.",
+      "topperGrade": null
+    },
+    {
+      "id": "mt-mango",
+      "veg": true,
+      "name": "Mango Matcha",
+      "image": "/assets/menu/matcha/mango-matcha.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Swap Oat Milk",
+          "price": 70
+        },
+        {
+          "name": "Swap Almond Milk",
+          "price": 70
+        },
+        {
+          "name": "Extra Espresso Shot",
+          "price": 50
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Matcha",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 219
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": "spanish",
+      "flavorTags": [
+        "Tropical",
+        "Fruity"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Tropical mangoes whisked with smooth matcha for a bright fruity twist.",
+      "topperGrade": null
+    },
+    {
+      "id": "it-peach",
+      "veg": true,
+      "name": "Peach Iced Tea",
+      "image": "/assets/menu/ice-tea/peach-ice-tea.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Ice Tea",
+      "variants": [
+        {
+          "name": "Water",
+          "price": 119
+        },
+        {
+          "name": "Soda",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Refreshing",
+        "Orchard Peach"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Juicy orchard peach steeped cold with a crisp light finish.",
+      "topperGrade": null
+    },
+    {
+      "id": "it-lemon",
+      "veg": true,
+      "name": "Lemon Iced Tea",
+      "image": "/assets/menu/ice-tea/lemon-ice-tea.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Ice Tea",
+      "variants": [
+        {
+          "name": "Water",
+          "price": 119
+        },
+        {
+          "name": "Soda",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Citrus",
+        "Zesty"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Zesty fresh lemon for a clean and invigorating afternoon sip.",
+      "topperGrade": null
+    },
+    {
+      "id": "it-strawberry",
+      "veg": true,
+      "name": "Strawberry Iced Tea",
+      "image": "/assets/menu/ice-tea/strawberry-ice-tea.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Ice Tea",
+      "variants": [
+        {
+          "name": "Water",
+          "price": 149
+        },
+        {
+          "name": "Soda",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Fruity",
+        "Chilled"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet red strawberries with a bright & fruity black tea kick.",
+      "topperGrade": null
+    },
+    {
+      "id": "it-blueberry",
+      "veg": true,
+      "name": "Blueberry Iced Tea",
+      "image": "/assets/menu/ice-tea/blueberry-ice-tea.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Ice Tea",
+      "variants": [
+        {
+          "name": "Water",
+          "price": 149
+        },
+        {
+          "name": "Soda",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Berry",
+        "Smooth"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Berry-rich wild blueberry iced infusion, refreshingly smooth.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-vanilla",
+      "veg": true,
+      "name": "Vanilla Shake",
+      "image": "/assets/menu/shakes/vanilla-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 139
+        },
+        {
+          "name": "Senior",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Creamy",
+        "Classic"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Thick, creamy & timeless Madagascar vanilla bean shake.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-butterscotch",
+      "veg": true,
+      "name": "Butterscotch Shake",
+      "image": "/assets/menu/shakes/butterscotch-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 169
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Butterscotch",
+        "Praline"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Silky golden butterscotch praline blended velvety smooth.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-mango",
+      "veg": true,
+      "name": "Rich Mango Shake",
+      "image": "/assets/menu/shakes/rich-mango.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 169
+        },
+        {
+          "name": "Senior",
+          "price": 209
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Alphonso",
+        "Thick"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Lush golden mango pulp whipped with chilled creamy milk.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-strawberry",
+      "veg": true,
+      "name": "Strawberry Shake",
+      "image": "/assets/menu/shakes/strawberry.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Berry",
+        "Sweet"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Classic berry milkshake packed with real strawberry swirls.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-blueberry",
+      "veg": true,
+      "name": "Blueberry Shake",
+      "image": "/assets/menu/shakes/blueberry.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Blueberry",
+        "Lush"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety wild blueberry compote spun into rich chilled shake.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-oreo",
+      "veg": true,
+      "name": "Oreo Shake",
+      "image": "/assets/menu/shakes/oreo-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Cookies & Cream"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Loaded with crushed chocolate Oreo cookies and cream.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-brownie",
+      "veg": true,
+      "name": "Chocolate Brownie Shake",
+      "image": "/assets/menu/shakes/chocolate-brownie-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Fudgy",
+        "Dark Choco"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fudgy house-baked chocolate brownie chunks blended thick.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-kitkat",
+      "veg": true,
+      "name": "Kit Kat Shake",
+      "image": "/assets/menu/shakes/kit-kat-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crispy Wafer"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy wafer chocolate KitKat crunch in every thick sip.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-nutella",
+      "veg": true,
+      "name": "Nutella Shake",
+      "image": "/assets/menu/shakes/nutella-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Nutella"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Indulgent hazelnut cocoa Nutella spun thick and luscious.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-biscoff",
+      "veg": true,
+      "name": "Biscoff Shake",
+      "image": "/assets/menu/shakes/biscoff-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 209
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": "biscoff",
+      "flavorTags": [
+        "Speculoos"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Caramelized Lotus Biscoff spread & cookie crumble shake.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-cookie-caramel",
+      "veg": true,
+      "name": "Cookie Caramel Shake",
+      "image": "/assets/menu/shakes/cookie-caramel-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 239
+        },
+        {
+          "name": "Senior",
+          "price": 279
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Caramel",
+        "Cookie"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich cookie crunch layered with burnt sugar caramel swirls.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-kunafa",
+      "veg": true,
+      "name": "Dubai Kunafa Shake",
+      "image": "/assets/menu/shakes/dubai-kunafa-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 249
+        },
+        {
+          "name": "Senior",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Kunafa",
+        "Pistachio"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Viral pistachio kunafa crunch spun into thick velvety shake.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-blackcurrant",
+      "veg": true,
+      "name": "Black Currant Shake",
+      "image": "/assets/menu/shakes/black-current.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 179
+        },
+        {
+          "name": "Senior",
+          "price": 219
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Black Currant"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Tangy-sweet black currant swirl over chilled creamy base.",
+      "topperGrade": null
+    },
+    {
+      "id": "sh-mixberries",
+      "veg": true,
+      "name": "Mix Berries Shake",
+      "image": "/assets/menu/shakes/mix-berries-shake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Shakes",
+      "variants": [
+        {
+          "name": "Junior",
+          "price": 199
+        },
+        {
+          "name": "Senior",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Triple Berry"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Vibrant blend of strawberries, blueberries & blackberries.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-lime",
+      "veg": true,
+      "name": "Fresh Lime Soda",
+      "image": "/assets/menu/mocktail/fresh-lime-soda.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 99
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crisp",
+        "Sparkling"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Classic crisp lemon soda shaken sweet, salted or mixed.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-mojito",
+      "veg": true,
+      "name": "Virgin Mojito",
+      "image": "/assets/menu/mocktail/virgin-mojito.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Muddled Mint",
+        "Citrus"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fresh muddled mint leaves, lime juice & sparkling fizz.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-masala",
+      "veg": true,
+      "name": "Masala Lemonade",
+      "image": "/assets/menu/mocktail/masala-lemonade.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Chatpata",
+        "Zesty"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Desi spiced roasted cumin & black salt citrus refresher.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-greenapple",
+      "veg": true,
+      "name": "Green Apple Cooler",
+      "image": "/assets/menu/mocktail/green-apple.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crisp Apple"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp tart green apple fizz over crushed ice.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-chillimango",
+      "veg": true,
+      "name": "Chilli Mango",
+      "image": "/assets/menu/mocktail/chilli-mango.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sweet & Spicy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Ripe golden mango muddled with a playful spicy chilli rim.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-watermelon",
+      "veg": true,
+      "name": "Watermelon Cooler",
+      "image": "/assets/menu/mocktail/watermelon.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Refreshing"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Cooling summer watermelon press with fresh mint.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-kalakhatta",
+      "veg": true,
+      "name": "Kala Khatta Fizz",
+      "image": "/assets/menu/mocktail/kala-khatta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Nostalgic",
+        "Tangy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Nostalgic tangy jamun-spiced schoolyard refresher.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-yuzu",
+      "veg": true,
+      "name": "Yuzu Citrus Spritz",
+      "image": "/assets/menu/mocktail/yuzu.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Yuzu",
+        "Citrus"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Aromatic Japanese yuzu citrus sparkling cooler.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-blueberry",
+      "veg": true,
+      "name": "Blueberry Cooler",
+      "image": "/assets/menu/mocktail/blueberry-mocktail.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 159
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Berry Fizz"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Wild crushed blueberry fizz over sparkling soda.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-guava",
+      "veg": true,
+      "name": "Chilly Guava",
+      "image": "/assets/menu/mocktail/chillli-guava.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 159
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Pink Guava",
+        "Spicy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Pink guava nectar balanced with smoky chilli-salt kick.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-strawberry-lem",
+      "veg": true,
+      "name": "Strawberry Lemonade",
+      "image": "/assets/menu/mocktail/strawberry-lemonade.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 169
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Strawberry",
+        "Sparkling"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fresh strawberry puree folded into tangy sparkling lemonade.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-mintylemonade",
+      "veg": true,
+      "name": "Minty Lemonade",
+      "image": "/assets/menu/mocktail/minty-lemonade.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Garden Mint"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Cool garden mint bruised with freshly squeezed lemon.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-lagoon",
+      "veg": true,
+      "name": "Blueberry Lagoon",
+      "image": "/assets/menu/mocktail/blueberry-lagoon.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 159
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Citrus Lagoon"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Electric citrus lagoon swirled with juicy blueberries.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-orange",
+      "veg": true,
+      "name": "Orange Sunrise Cooler",
+      "image": "/assets/menu/mocktail/orange.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sun Orange"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Zesty orange fizz bursting with sun-ripened citrus.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-blackcurrant",
+      "veg": true,
+      "name": "Black Currant Mocktail",
+      "image": "/assets/menu/mocktail/black-current-mocktail.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Currant"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Deep berry currant cooler served chilled over pebble ice.",
+      "topperGrade": null
+    },
+    {
+      "id": "mk-strawberry",
+      "veg": true,
+      "name": "Strawberry Mocktail",
+      "image": "/assets/menu/mocktail/strawberry-mocktail.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mocktails",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 159
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Berry"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Bright ruby strawberry fizz crafted for sunny afternoons.",
+      "topperGrade": null
+    },
+    {
+      "id": "ps-white",
+      "veg": true,
+      "name": "Creamy White Sauce Pasta",
+      "image": "/assets/menu/aakhri-pasta/cheesy-white-sauce-pasta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Penne",
+          "price": 249
+        },
+        {
+          "name": "Spaghetti",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Alfredo",
+        "Served w/ Garlic Bread"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy, cheesy Alfredo & garlic herbs, comfortingly rich.",
+      "topperGrade": null
+    },
+    {
+      "id": "ps-red",
+      "veg": true,
+      "name": "Red Sauce Arrabbiata",
+      "image": "/assets/menu/aakhri-pasta/red-sauce-pasta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Penne",
+          "price": 249
+        },
+        {
+          "name": "Spaghetti",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Tangy Tomato",
+        "Herbs"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Tangy San Marzano-style spiced tomato goodness with basil herbs.",
+      "topperGrade": null
+    },
+    {
+      "id": "ps-pink",
+      "veg": true,
+      "name": "Creamy Pink Sauce Pasta",
+      "image": "/assets/menu/aakhri-pasta/creamy-pink-sauce.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Penne",
+          "price": 299
+        },
+        {
+          "name": "Spaghetti",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Rose Sauce",
+        "Balanced"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety rose sauce — mildly tangy with a hint of creamy sweetness.",
+      "topperGrade": null
+    },
+    {
+      "id": "ps-pesto",
+      "veg": true,
+      "name": "Basil Pesto Pasta",
+      "image": "/assets/menu/aakhri-pasta/spaghetti-with-basil-pesto.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Penne",
+          "price": 299
+        },
+        {
+          "name": "Spaghetti",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "House Pesto",
+        "Topper"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fresh crushed sweet basil pesto with Parmesan & a herby punch.",
+      "topperGrade": "A"
+    },
+    {
+      "id": "ps-aglio",
+      "veg": true,
+      "name": "Agli-e-Alio",
+      "image": "/assets/menu/aakhri-pasta/garlic-agli-e-alio.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Spaghetti",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Olive Oil",
+        "Garlic"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Classic golden roasted garlic, extra virgin olive oil & chilli flakes.",
+      "topperGrade": null
+    },
+    {
+      "id": "ps-truffle",
+      "veg": true,
+      "name": "Truffle Mushroom Pasta",
+      "image": "/assets/menu/aakhri-pasta/truffle-mushroom-pasta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Aakhri Pasta",
+      "variants": [
+        {
+          "name": "Penne",
+          "price": 329
+        },
+        {
+          "name": "Spaghetti",
+          "price": 369
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "White Truffle",
+        "Wild Mushroom"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Earthy sauteed wild mushrooms finished with aromatic white truffle.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-margarita",
+      "veg": true,
+      "name": "Margarita Pizza",
+      "image": "/assets/menu/pizza/margarita.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Hand-Tossed",
+        "Fresh Mozzarella"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Classic delight with fresh tomato sauce, molten mozzarella & herbs.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-corn",
+      "veg": true,
+      "name": "Cheese & Corn Pizza",
+      "image": "/assets/menu/pizza/cheese-and-corn.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sweet Corn",
+        "Cheesy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Cheesy golden mozzarella topped with juicy sweet corn kernels.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-mushroom",
+      "veg": true,
+      "name": "Cheese Mushroom Pizza",
+      "image": "/assets/menu/pizza/cheese-mushroom.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Herb Mushroom"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Earthy mushrooms with melty mozzarella on a crisp stone-baked base.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-farmer",
+      "veg": true,
+      "name": "Farmer Style Pizza",
+      "image": "/assets/menu/pizza/farmer-style.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Garden Veggies"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Loaded with crisp bell peppers, sweet corn, onions & extra cheese.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-periperi",
+      "veg": true,
+      "name": "Peri-Peri Paneer Pizza",
+      "image": "/assets/menu/pizza/peri-peri-paneer.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spicy Paneer"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Spicy peri-peri marinated paneer cubes with peppers & mozzarella.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-tandoori",
+      "veg": true,
+      "name": "Tandoori Paneer Pizza",
+      "image": "/assets/menu/pizza/tandoori-paneer.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Tandoori Masala"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smoky tandoori spiced paneer with red onions & crisp peppers.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-pesto",
+      "veg": true,
+      "name": "Pesto Pizza",
+      "image": "/assets/menu/pizza/pesto-pizza.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Basil Pesto"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fragrant house basil pesto layered with roasted veggies & creamy cheese.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-coriander-pesto",
+      "veg": true,
+      "name": "Paneer Coriander Pesto Pizza",
+      "image": "/assets/menu/pizza/paneer-coriander-pesto.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 349
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Desi Pesto"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fresh cilantro-basil pesto pizza crowned with charred paneer cubes.",
+      "topperGrade": null
+    },
+    {
+      "id": "pz-fiery",
+      "veg": true,
+      "name": "Fiery Onion Pizza",
+      "image": "/assets/menu/pizza/fiery-onion.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Any Pizza Cheese Burst",
+          "price": 99
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pizza",
+      "variants": [
+        {
+          "name": "Regular (9\")",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spicy Onion"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Caramelized & crisp red onions tossed with house fiery paprika oil.",
+      "topperGrade": null
+    },
+    {
+      "id": "pn-truffle",
+      "veg": true,
+      "name": "Truffle Mushroom Pannuozzo",
+      "image": "/assets/menu/pannuozzo/truffle-mushroom.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pannuozzo",
+      "variants": [
+        {
+          "name": "Full",
+          "price": 329
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Wood-Fired",
+        "Artisan"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Wood-fired Italian pizza-dough sandwich stuffed with truffle wild mushrooms & molten mozzarella.",
+      "topperGrade": null
+    },
+    {
+      "id": "pn-burrata",
+      "veg": true,
+      "name": "Pesto Burrata Paneer Pannuozzo",
+      "image": "/assets/menu/pannuozzo/pesto-burrata-paneer.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pannuozzo",
+      "variants": [
+        {
+          "name": "Full",
+          "price": 329
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Basil Pesto",
+        "Creamy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Warm baked Neapolitan bread packed with creamy burrata-style paneer & basil pesto.",
+      "topperGrade": null
+    },
+    {
+      "id": "pn-periperi",
+      "veg": true,
+      "name": "Peri-Peri Paneer Crunchy Pannuozzo",
+      "image": "/assets/menu/pannuozzo/peri-peri-paneer-crunchy.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pannuozzo",
+      "variants": [
+        {
+          "name": "Full",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crunchy",
+        "Peri-Peri"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp pizza-bread panini layered with fiery peri-peri paneer & crunchy slaw.",
+      "topperGrade": null
+    },
+    {
+      "id": "pn-garlicveg",
+      "veg": true,
+      "name": "Roasted Garlic Veggie Pannuozzo",
+      "image": "/assets/menu/pannuozzo/roasted-garlic-veggie.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Pannuozzo",
+      "variants": [
+        {
+          "name": "Full",
+          "price": 279
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Confit Garlic"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Charred bell peppers, zucchini & confit garlic folded in stone-baked dough.",
+      "topperGrade": null
+    },
+    {
+      "id": "bg-aaloo",
+      "veg": true,
+      "name": "Aaloo Tikki Burger",
+      "image": "/assets/menu/burger/aaloo-tikki.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Cheese Slice",
+          "price": 20
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Burger",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 129
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crispy Patty",
+        "Brioche"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy spiced potato aloo patty with tangy house chutney in brioche.",
+      "topperGrade": null
+    },
+    {
+      "id": "bg-cheese",
+      "veg": true,
+      "name": "Ohhh Cheese Burger",
+      "image": "/assets/menu/burger/ohh-cheese-burger.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Cheese Slice",
+          "price": 20
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Burger",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Double Cheese"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Loaded with molten cheddar cheese blend and crunchy garden veggies.",
+      "topperGrade": null
+    },
+    {
+      "id": "bg-paneer",
+      "veg": true,
+      "name": "Tandoori Paneer Burger",
+      "image": "/assets/menu/burger/tandoori-paneer.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Cheese Slice",
+          "price": 20
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Burger",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Char-Grilled",
+        "Mint Mayo"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Char-grilled tandoori spiced paneer slab with cool mint mayo.",
+      "topperGrade": null
+    },
+    {
+      "id": "sw-veggie",
+      "veg": true,
+      "name": "Veggie Grilled Sandwich",
+      "image": "/assets/menu/sandwich/veggie-grilled.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Sandwich",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Grilled"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy grilled veggies with green herb chutney and melted butter.",
+      "topperGrade": null
+    },
+    {
+      "id": "sw-corn",
+      "veg": true,
+      "name": "Cheese & Corn Sandwich",
+      "image": "/assets/menu/sandwich/cheese-corn.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Sandwich",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 169
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sweet Corn"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Cheesy mozzarella and golden sweet corn goodness in every bite.",
+      "topperGrade": null
+    },
+    {
+      "id": "sw-mushroom",
+      "veg": true,
+      "name": "Cheesy Mushroom Sandwich",
+      "image": "/assets/menu/sandwich/cheesy-mushroom.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Sandwich",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 169
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sourdough",
+        "Mushroom"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy aged cheddar folded with earthy sauteed mushrooms on sourdough.",
+      "topperGrade": null
+    },
+    {
+      "id": "sw-paneer",
+      "veg": true,
+      "name": "Paneer Grilled Sandwich",
+      "image": "/assets/menu/sandwich/paneer-grilled.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Sandwich",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spiced Paneer"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Soft marinated paneer tossed with aromatic spices, grilled crisp.",
+      "topperGrade": null
+    },
+    {
+      "id": "sw-club",
+      "veg": true,
+      "name": "Club Sandwich",
+      "image": "/assets/menu/sandwich/club-sandwich.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Sandwich",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Triple Decker"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Triple-layered campus classic filled with crisp veggies & creamy sauces.",
+      "topperGrade": null
+    },
+    {
+      "id": "wr-aaloo",
+      "veg": true,
+      "name": "Aaloo Tikki Wrap",
+      "image": "/assets/menu/wraps/aaloo-tikki-wrap.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Wraps",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Toasted Tortilla"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Spiced golden potato patty wrapped with crisp veggies & house sauces.",
+      "topperGrade": null
+    },
+    {
+      "id": "wr-corn",
+      "veg": true,
+      "name": "Cheese & Corn Wrap",
+      "image": "/assets/menu/wraps/cheese-corn-wrap.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Wraps",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Melty Cheese"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet golden corn & melted cheese folded in a soft toasted tortilla.",
+      "topperGrade": null
+    },
+    {
+      "id": "wr-falafel",
+      "veg": true,
+      "name": "Falafel Wrap",
+      "image": "/assets/menu/wraps/falafel-wrap.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Wraps",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "House Hummus",
+        "Mediterranean"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy herbed chickpea falafel rolled with creamy hummus & veggies.",
+      "topperGrade": null
+    },
+    {
+      "id": "wr-crispypaneer",
+      "veg": true,
+      "name": "Crispy Paneer Wrap",
+      "image": "/assets/menu/wraps/crispy-paneer.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Wraps",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crispy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crunchy golden paneer strips with greens & zesty wrap dressing.",
+      "topperGrade": null
+    },
+    {
+      "id": "wr-mexican",
+      "veg": true,
+      "name": "Chipotle & Mexican Wrap",
+      "image": "/assets/menu/wraps/mexican-wrap.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Wraps",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Smoky Chipotle"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smoky chipotle paneer, salsa, beans & crunchy peppers wrapped tight.",
+      "topperGrade": null
+    },
+    {
+      "id": "qs-corn",
+      "veg": true,
+      "name": "Cheese & Corn Quesadilla",
+      "image": "/assets/menu/quessedilla/cheese-corn-quessedilla.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quesadilla",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Griddled"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Griddled folded tortilla oozing sweet corn and Monterey cheddar.",
+      "topperGrade": null
+    },
+    {
+      "id": "qs-veggie",
+      "veg": true,
+      "name": "Grilled Vegetable Quesadilla",
+      "image": "/assets/menu/quessedilla/grilled-vegetable-quessedilla.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quesadilla",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Charred Veg"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Charred bell peppers, zucchini, onions and molten cheese.",
+      "topperGrade": null
+    },
+    {
+      "id": "qs-truffle",
+      "veg": true,
+      "name": "Truffle Mushroom Quesadilla",
+      "image": "/assets/menu/quessedilla/truffle-mushroom-quessedilla.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quesadilla",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 279
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "White Truffle"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sauteed mushrooms and white truffle oil pressed in crisp cheese.",
+      "topperGrade": null
+    },
+    {
+      "id": "qs-paneer",
+      "veg": true,
+      "name": "Cocktail Paneer Quesadilla",
+      "image": "/assets/menu/quessedilla/cocktail-paneer.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quesadilla",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 269
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spiced Paneer"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Tender masala paneer with roasted peppers in golden toasted fold.",
+      "topperGrade": null
+    },
+    {
+      "id": "br-tomato",
+      "veg": true,
+      "name": "Classic Tomato Bruschetta",
+      "image": "/assets/menu/bruschetta-special/tomato-bruschetta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Bruschetta Special",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Vine Tomato",
+        "Fresh Basil"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Toasted baguette slices topped with fresh marinated vine tomatoes & basil.",
+      "topperGrade": null
+    },
+    {
+      "id": "br-mushroom",
+      "veg": true,
+      "name": "Mushroom Bruschetta",
+      "image": "/assets/menu/bruschetta-special/mushroom-bruschetta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Bruschetta Special",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Thyme Butter"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Garlic-rubbed rustic bread crowned with thyme buttered mushrooms.",
+      "topperGrade": null
+    },
+    {
+      "id": "br-hummus",
+      "veg": true,
+      "name": "Spicy Mushroom Hummus Bruschetta",
+      "image": "/assets/menu/bruschetta-special/spicy-mushroom-hummus-bruschetta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Bruschetta Special",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 239
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Hummus Base"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy house hummus layered with spicy pan-seared mushrooms.",
+      "topperGrade": null
+    },
+    {
+      "id": "br-broccoli",
+      "veg": true,
+      "name": "Cheesy Mushroom & Broccoli Bruschetta",
+      "image": "/assets/menu/bruschetta-special/cheesy-mushroom-broccoli-bruschetta.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Bruschetta Special",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Oven Baked"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Baked cheesy broccoli florets & mushrooms on artisan crostini.",
+      "topperGrade": null
+    },
+    {
+      "id": "gt-butter",
+      "veg": true,
+      "name": "Butter Garlic Toast",
+      "image": "/assets/menu/garlic-toast/butter-garlic-toast.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Garlic Toast",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Whipped Butter"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy golden baguette slices slathered in whipped garlic herb butter.",
+      "topperGrade": null
+    },
+    {
+      "id": "gt-cheesy",
+      "veg": true,
+      "name": "Cheesy Garlic Toast",
+      "image": "/assets/menu/garlic-toast/cheesy-garlic-toast.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Garlic Toast",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Mozzarella Pull"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Cheesy, garlicky & oven-baked to bubbling golden perfection.",
+      "topperGrade": null
+    },
+    {
+      "id": "gt-corn",
+      "veg": true,
+      "name": "Cheese & Corn Garlic Toast",
+      "image": "/assets/menu/garlic-toast/cheese-corn-toast.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Garlic Toast",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Sweet Corn"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Sweet golden corn & melted cheese pull on every crisp garlic slice.",
+      "topperGrade": null
+    },
+    {
+      "id": "gt-exotic",
+      "veg": true,
+      "name": "Exotic Veggie Garlic Toast",
+      "image": "/assets/menu/garlic-toast/exotic-garlic-toast.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Garlic Toast",
+      "variants": [
+        {
+          "name": "4 Pcs",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Loaded Veggies"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Loaded with olives, jalapenos, bell peppers, herbs & spices.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-salted",
+      "veg": true,
+      "name": "Salted Fries",
+      "image": "/assets/menu/fries/salted-fries.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Your Fries Cheesy",
+          "price": 40
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 129
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Classic"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy skin-on golden fries tossed in flaky sea salt.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-periperi",
+      "veg": true,
+      "name": "Peri-Peri Fries",
+      "image": "/assets/menu/fries/peri-peri-fries.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Your Fries Cheesy",
+          "price": 40
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spicy Peri-Peri"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Hot, zesty African peri-peri spiced fries with house dip.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-garlic",
+      "veg": true,
+      "name": "Garlic Fries",
+      "image": "/assets/menu/fries/garlic-fries.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Make Your Fries Cheesy",
+          "price": 40
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Garlic Herb"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Aromatic roasted garlic & parsley buttered fries.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-cheesy-peri",
+      "veg": true,
+      "name": "Peri-Peri Cheesy Fries",
+      "image": "/assets/menu/fries/peri-peri-cheesy-fries.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 189
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Loaded Cheese"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Peri-peri fries smothered in molten cheddar cheese sauce.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-cheesy-garlic",
+      "veg": true,
+      "name": "Cheesy Garlic Fries",
+      "image": "/assets/menu/fries/cheesy-garlic.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 189
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Cheesy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Garlic fries topped with bubbling warm cheese sauce.",
+      "topperGrade": null
+    },
+    {
+      "id": "fr-tandoori",
+      "veg": true,
+      "name": "Tandoori Fries",
+      "image": "/assets/menu/fries/tandoori-fries.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Fries",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 169
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Tandoori Glaze"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp golden fries finished with smoky tandoori glaze & mayo.",
+      "topperGrade": null
+    },
+    {
+      "id": "qb-triangle",
+      "veg": true,
+      "name": "Cheese Corn Triangle (6 pcs)",
+      "image": "/assets/menu/quick-bites/cheese-corn-triangle.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quick Bites",
+      "variants": [
+        {
+          "name": "6 Pcs",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crispy",
+        "Cheesy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy golden exterior with a hot cheesy sweet-corn burst inside.",
+      "topperGrade": null
+    },
+    {
+      "id": "qb-rings",
+      "veg": true,
+      "name": "Onion Rings (6 pcs)",
+      "image": "/assets/menu/quick-bites/onion-rings.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quick Bites",
+      "variants": [
+        {
+          "name": "6 Pcs",
+          "price": 139
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Golden Crunch"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy golden panko-crusted onion rings served with chipotle dip.",
+      "topperGrade": null
+    },
+    {
+      "id": "qb-crispers",
+      "veg": true,
+      "name": "Potato Crispers",
+      "image": "/assets/menu/quick-bites/potato-crispers.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quick Bites",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crunchy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp & lightly seasoned lattice-cut potato perfection.",
+      "topperGrade": null
+    },
+    {
+      "id": "qb-spicycrisp",
+      "veg": true,
+      "name": "Spicy Potato Crispers",
+      "image": "/assets/menu/quick-bites/spicy-potato-crispers.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quick Bites",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Tangy Kick"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crinkle-cut potato crispers dusted in a spicy tangy chili rub.",
+      "topperGrade": null
+    },
+    {
+      "id": "qb-cheesycrisp",
+      "veg": true,
+      "name": "Cheesy Potato Crispers",
+      "image": "/assets/menu/quick-bites/cheesy-potato-crispers.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Quick Bites",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Cheesy"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Golden potato crispers drizzled in liquid cheddar goodness.",
+      "topperGrade": null
+    },
+    {
+      "id": "nc-mexican",
+      "veg": true,
+      "name": "Mexican Nachos",
+      "image": "/assets/menu/naachos/mexican-sauce.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Naachos",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Fresh Salsa"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp corn tortilla chips served with zesty tomato salsa & spices.",
+      "topperGrade": null
+    },
+    {
+      "id": "nc-loaded",
+      "veg": true,
+      "name": "Loaded Cheesy Nachos",
+      "image": "/assets/menu/naachos/loaded-cheesy-nachos.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Naachos",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Jalapenos",
+        "Shareable"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Heaped with liquid cheese, kidney beans, jalapenos & sour salsa.",
+      "topperGrade": null
+    },
+    {
+      "id": "nc-baked",
+      "veg": true,
+      "name": "Cheese Baked Nachos",
+      "image": "/assets/menu/naachos/cheese-baked-nachos.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Naachos",
+      "variants": [
+        {
+          "name": "Regular",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Oven Baked"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Oven-baked tortilla nachos bubbling under real melted mozzarella.",
+      "topperGrade": null
+    },
+    {
+      "id": "kr-cheesedog",
+      "veg": true,
+      "name": "Cheese & Corn Dog",
+      "image": "/assets/menu/korean-special/cheese-corn-dog.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Korean Special",
+      "variants": [
+        {
+          "name": "1 Pc",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Seoul Street Style",
+        "Cheese Pull"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy golden batter wrapped around pull-apart mozzarella & sweet corn.",
+      "topperGrade": null
+    },
+    {
+      "id": "kr-peridog",
+      "veg": true,
+      "name": "Peri-Peri Corn Dog",
+      "image": "/assets/menu/korean-special/peri-peri-corn-dog.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Korean Special",
+      "variants": [
+        {
+          "name": "1 Pc",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Spicy Crunch"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crunchy Korean corn dog coated in fiery peri-peri seasoning.",
+      "topperGrade": null
+    },
+    {
+      "id": "sl-greek",
+      "veg": true,
+      "name": "Greek Salad",
+      "image": "/assets/menu/salad/greek-salad.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Salad",
+      "variants": [
+        {
+          "name": "Bowl",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Mediterranean",
+        "Feta"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crisp cucumber, bell peppers, Kalamata olives, cherry tomatoes & feta.",
+      "topperGrade": null
+    },
+    {
+      "id": "sl-mexican",
+      "veg": true,
+      "name": "Mexican Salad",
+      "image": "/assets/menu/salad/mexican-salad.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Salad",
+      "variants": [
+        {
+          "name": "Bowl",
+          "price": 249
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Zesty",
+        "Vibrant"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Zesty greens, kidney beans, sweet corn, tortilla strips & citrus salsa.",
+      "topperGrade": null
+    },
+    {
+      "id": "sl-protein",
+      "veg": true,
+      "name": "Protein Bowl",
+      "image": "/assets/menu/salad/protein-bowl.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Salad",
+      "variants": [
+        {
+          "name": "Bowl",
+          "price": 269
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "High Protein",
+        "Wholesome"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Herb-seared paneer, chickpeas, quinoa greens & roasted seeds.",
+      "topperGrade": null
+    },
+    {
+      "id": "hm-platter",
+      "veg": true,
+      "name": "Hummus Platter",
+      "image": "/assets/menu/hummus-platter/hummus-platter.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Hummus Platter",
+      "variants": [
+        {
+          "name": "Platter",
+          "price": 299
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Desk Topper",
+        "Olive Oil Drizzle"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy velvety chickpea hummus, warm pita triangles, olives & crisp veggies.",
+      "topperGrade": "A+"
+    },
+    {
+      "id": "dt-classic",
+      "veg": true,
+      "name": "Classic Melted Tub",
+      "image": "/assets/menu/dessert-tub/classic-melted-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Rich Ganache"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Warm layered sponge & velvety Belgian chocolate ganache.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-cookie",
+      "veg": true,
+      "name": "Cookie Caramel Tub",
+      "image": "/assets/menu/dessert-tub/cookie-caramel-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Salted Caramel"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crunchy butter cookie crumble layered with salted caramel cream.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-kitkat",
+      "veg": true,
+      "name": "KitKat Tub",
+      "image": "/assets/menu/dessert-tub/kitkat-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Crispy Wafer"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Layers of milk chocolate truffle & crushed crunchy KitKat wafers.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-oreo",
+      "veg": true,
+      "name": "Oreo Tub",
+      "image": "/assets/menu/dessert-tub/oreo-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 179
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Oreo Crunch"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Classic dark Oreo biscuit mousse topped with whipped vanilla cream.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-biscoff",
+      "veg": true,
+      "name": "Lotus Biscoff Dessert Tub",
+      "image": "/assets/menu/dessert-tub/biscoff-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "A+ Topper",
+        "Lotus Biscoff"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy cheesecake-style layers crowned with melted Lotus Biscoff.",
+      "topperGrade": "A+"
+    },
+    {
+      "id": "dt-walnut",
+      "veg": true,
+      "name": "Walnut Brownie Tub",
+      "image": "/assets/menu/dessert-tub/walnut-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Toasted Walnut"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich cream ganache layers folded with toasted caramelized walnuts.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-pistachio",
+      "veg": true,
+      "name": "Pistachio Kunafa Tub",
+      "image": "/assets/menu/dessert-tub/pistachio-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 209
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Roasted Pistachio"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Decadent roasted pistachio cream mousse with nutty crunch.",
+      "topperGrade": null
+    },
+    {
+      "id": "dt-nutella",
+      "veg": true,
+      "name": "Nutella Indulgence Tub",
+      "image": "/assets/menu/dessert-tub/classic-melted-tub.jpg",
+      "active": true,
+      "addons": [
+        {
+          "name": "Add Ice Cream Scoop",
+          "price": 30
+        }
+      ],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Dessert Tub",
+      "variants": [
+        {
+          "name": "Tub",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Nutella"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety Nutella generously layered over sponge & chocolate mousse.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-newyork",
+      "veg": true,
+      "name": "New York Cheesecake",
+      "image": "/assets/menu/cheesecake/newyork-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 149
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Classic Baked"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Baked classic & creamy vanilla cheesecake on buttery biscuit crust.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-mango",
+      "veg": true,
+      "name": "Mango Masti Cheesecake",
+      "image": "/assets/menu/cheesecake/mango-masti-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Tropical Mango"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Silky cold-set cheesecake finished with bright Alphonso mango glaze.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-strawberry",
+      "veg": true,
+      "name": "Strawberry Love Cheesecake",
+      "image": "/assets/menu/cheesecake/strawberry-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Berry Compote"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Smooth cream cheese slice topped with house strawberry compote.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-cookie",
+      "veg": true,
+      "name": "Cookie Caramel Cheesecake",
+      "image": "/assets/menu/cheesecake/cookie-caramel-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Caramel"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Creamy cheesecake crowned with crunchy cookies & caramel drizzle.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-blueberry",
+      "veg": true,
+      "name": "Blueberry Blast Cheesecake",
+      "image": "/assets/menu/cheesecake/blueberry-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Wild Blueberry"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety cheesecake finished with luscious wild blueberry topping.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-biscoff",
+      "veg": true,
+      "name": "Biscoff Delight Cheesecake",
+      "image": "/assets/menu/cheesecake/biscoff.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Lotus Biscoff"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Silky cheesecake layered over Biscoff crust with warm Lotus spread.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-nutella",
+      "veg": true,
+      "name": "Nutella Cheesecake",
+      "image": "/assets/menu/cheesecake/nutella-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Nutella"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Decadent swirled cheesecake generously topped with creamy Nutella.",
+      "topperGrade": null
+    },
+    {
+      "id": "ck-pistachio",
+      "veg": true,
+      "name": "Pistachio Cheesecake",
+      "image": "/assets/menu/cheesecake/pistachio-cheesecake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Cheesecake",
+      "variants": [
+        {
+          "name": "Slice",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Pistachio"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Rich cream cheesecake elevated with premium roasted pistachio spread.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-whitechoco",
+      "veg": true,
+      "name": "White Choco Bliss Pancakes",
+      "image": "/assets/menu/mini-pancake/white-choco-bliss-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 149
+        },
+        {
+          "name": "12 pcs",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Melt-in-Mouth"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Warm fluffy mini pancakes drizzled with smooth white chocolate.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-darkchoco",
+      "veg": true,
+      "name": "Dark Choco Pancakes",
+      "image": "/assets/menu/mini-pancake/dark-choco-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 149
+        },
+        {
+          "name": "12 pcs",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "True Cocoa"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Warm mini pancakes drenched in rich dark Belgian chocolate.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-doublechoco",
+      "veg": true,
+      "name": "Double Choco Blast Pancakes",
+      "image": "/assets/menu/mini-pancake/double-choco-blast-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 149
+        },
+        {
+          "name": "12 pcs",
+          "price": 199
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Double Choco"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Dual chocolate drizzle — milk & dark chocolate overload.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-oreo",
+      "veg": true,
+      "name": "Oreo Blast Pancakes",
+      "image": "/assets/menu/mini-pancake/oreo-blast-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 189
+        },
+        {
+          "name": "12 pcs",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Oreo Crunch"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Fluffy pancakes layered with classic crushed Oreo crunch & white sauce.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-kitkat",
+      "veg": true,
+      "name": "KitKat Crunch Pancakes",
+      "image": "/assets/menu/mini-pancake/crunchy-kitkat-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 189
+        },
+        {
+          "name": "12 pcs",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "KitKat"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crispy crushed KitKat wafer pieces over warm fluffy pancakes.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-cookie",
+      "veg": true,
+      "name": "Cookie Crumble Pancakes",
+      "image": "/assets/menu/mini-pancake/oreo-blast-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 189
+        },
+        {
+          "name": "12 pcs",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Cookie Crumble"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Crunchy cookie crumbles over soft & sweet warm mini pancakes.",
+      "topperGrade": null
+    },
+    {
+      "id": "pk-nutella",
+      "veg": true,
+      "name": "Nutella Heaven Pancakes",
+      "image": "/assets/menu/mini-pancake/double-choco-blast-pancake.jpg",
+      "active": true,
+      "addons": [],
+      "inStock": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "category": "Mini Pancakes",
+      "variants": [
+        {
+          "name": "8 pcs",
+          "price": 189
+        },
+        {
+          "name": "12 pcs",
+          "price": 229
+        }
+      ],
+      "cupPreset": null,
+      "flavorTags": [
+        "Nutella"
+      ],
+      "availableAt": {
+        "indirapuram": true,
+        "rajendra_nagar": true
+      },
+      "description": "Velvety Nutella generously drizzled with crunchy hazelnut goodness.",
+      "topperGrade": null
+    }
+  ],
+  "categories": [
+    {
+      "id": "Speciality Cold Coffee",
+      "icon": "🥤",
+      "group": "Coffee & Slow Bar",
+      "order": 1
+    },
+    {
+      "id": "Speciality Iced Coffee",
+      "icon": "🧊",
+      "group": "Coffee & Slow Bar",
+      "order": 2
+    },
+    {
+      "id": "Speciality Hot Coffee",
+      "icon": "☕",
+      "group": "Coffee & Slow Bar",
+      "order": 3
+    },
+    {
+      "id": "Matcha",
+      "icon": "🍵",
+      "group": "Matcha & Refreshers",
+      "order": 4
+    },
+    {
+      "id": "Ice Tea",
+      "icon": "🍋",
+      "group": "Matcha & Refreshers",
+      "order": 5
+    },
+    {
+      "id": "Shakes",
+      "icon": "🥛",
+      "group": "Shakes & Mocktails",
+      "order": 6
+    },
+    {
+      "id": "Mocktails",
+      "icon": "🍹",
+      "group": "Shakes & Mocktails",
+      "order": 7
+    },
+    {
+      "id": "Aakhri Pasta",
+      "icon": "🍝",
+      "group": "Mains, Pizza & Pasta",
+      "order": 8
+    },
+    {
+      "id": "Pizza",
+      "icon": "🍕",
+      "group": "Mains, Pizza & Pasta",
+      "order": 9
+    },
+    {
+      "id": "Pannuozzo",
+      "icon": "🥖",
+      "group": "Mains, Pizza & Pasta",
+      "order": 10
+    },
+    {
+      "id": "Burger",
+      "icon": "🍔",
+      "group": "Sandwiches, Burgers & Wraps",
+      "order": 11
+    },
+    {
+      "id": "Sandwich",
+      "icon": "🥪",
+      "group": "Sandwiches, Burgers & Wraps",
+      "order": 12
+    },
+    {
+      "id": "Wraps",
+      "icon": "🌯",
+      "group": "Sandwiches, Burgers & Wraps",
+      "order": 13
+    },
+    {
+      "id": "Quesadilla",
+      "icon": "🌮",
+      "group": "Sandwiches, Burgers & Wraps",
+      "order": 14
+    },
+    {
+      "id": "Bruschetta Special",
+      "icon": "🍞",
+      "group": "Small Plates & Sides",
+      "order": 15
+    },
+    {
+      "id": "Garlic Toast",
+      "icon": "🧄",
+      "group": "Small Plates & Sides",
+      "order": 16
+    },
+    {
+      "id": "Fries",
+      "icon": "🍟",
+      "group": "Small Plates & Sides",
+      "order": 17
+    },
+    {
+      "id": "Quick Bites",
+      "icon": "🥟",
+      "group": "Small Plates & Sides",
+      "order": 18
+    },
+    {
+      "id": "Naachos",
+      "icon": "🧀",
+      "group": "Small Plates & Sides",
+      "order": 19
+    },
+    {
+      "id": "Korean Special",
+      "icon": "🌭",
+      "group": "Small Plates & Sides",
+      "order": 20
+    },
+    {
+      "id": "Salad",
+      "icon": "🥗",
+      "group": "Salads & Platters",
+      "order": 21
+    },
+    {
+      "id": "Hummus Platter",
+      "icon": "🧆",
+      "group": "Salads & Platters",
+      "order": 22
+    },
+    {
+      "id": "Dessert Tub",
+      "icon": "🍨",
+      "group": "Bakery & Desserts",
+      "order": 23
+    },
+    {
+      "id": "Cheesecake",
+      "icon": "🍰",
+      "group": "Bakery & Desserts",
+      "order": 24
+    },
+    {
+      "id": "Mini Pancakes",
+      "icon": "🥞",
+      "group": "Bakery & Desserts",
+      "order": 25
+    }
+  ]
+}

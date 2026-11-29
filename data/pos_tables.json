@@ -1,0 +1,180 @@
+{
+  "locations": [
+    {
+      "id": "indirapuram",
+      "name": "Indirapuram Sanctuary",
+      "shortCode": "IND",
+      "address": "854, Niti Khand-1, Indirapuram, Ghaziabad",
+      "hours": "12:00 PM – 11:00 PM",
+      "gstin": "09AABCS1421K1Z5",
+      "taxRate": 5
+    },
+    {
+      "id": "rajendra_nagar",
+      "name": "Rajendra Nagar Sanctuary",
+      "shortCode": "RJN",
+      "address": "Sector 5, Dr. Zakir Hussain Marg, Sahibabad",
+      "hours": "11:00 AM – 11:00 PM",
+      "gstin": "09AABCS1421K2Z4",
+      "taxRate": 5
+    }
+  ],
+  "tables": {
+    "indirapuram": [
+      {
+        "id": "ind-desk14",
+        "number": "Desk 14",
+        "zone": "Study Row",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-t1",
+        "number": "T-01",
+        "zone": "Indoor Sanctuary",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-t2",
+        "number": "T-02",
+        "zone": "Indoor Sanctuary",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-t3",
+        "number": "T-03",
+        "zone": "Indoor Sanctuary",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-t4",
+        "number": "T-04",
+        "zone": "Indoor Sanctuary",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-t5",
+        "number": "T-05",
+        "zone": "Indoor Sanctuary",
+        "seats": 6,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-g1",
+        "number": "G-01",
+        "zone": "Sunlit Garden",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-g2",
+        "number": "G-02",
+        "zone": "Sunlit Garden",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-g3",
+        "number": "G-03",
+        "zone": "Sunlit Garden",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-bar",
+        "number": "Slow Bar 1",
+        "zone": "Brew Counter",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "ind-ta",
+        "number": "Takeaway",
+        "zone": "Counter Pickup",
+        "seats": 1,
+        "status": "vacant",
+        "activeOrder": null
+      }
+    ],
+    "rajendra_nagar": [
+      {
+        "id": "rjn-desk14",
+        "number": "Desk 14",
+        "zone": "Reading Lounge",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-t1",
+        "number": "T-01",
+        "zone": "Oak Hall",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-t2",
+        "number": "T-02",
+        "zone": "Oak Hall",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-t3",
+        "number": "T-03",
+        "zone": "Oak Hall",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-t4",
+        "number": "T-04",
+        "zone": "Oak Hall",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-t5",
+        "number": "T-05",
+        "zone": "Window Corner",
+        "seats": 4,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-bar",
+        "number": "Express Bar",
+        "zone": "Brew Counter",
+        "seats": 2,
+        "status": "vacant",
+        "activeOrder": null
+      },
+      {
+        "id": "rjn-ta",
+        "number": "Takeaway",
+        "zone": "Counter Pickup",
+        "seats": 1,
+        "status": "vacant",
+        "activeOrder": null
+      }
+    ]
+  }
+}

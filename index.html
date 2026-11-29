@@ -9,10 +9,11 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="coffee-bean.svg">
 
-  <!-- Google Fonts: Plus Jakarta Sans & Caveat (Collegiate Student Handwritten Notes) -->
+  <!-- Google Fonts: Plus Jakarta Sans, Caveat & Anton (for 3D Cup Decal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/sbc-3d-cup/vendor/fonts.css">
 
   <!-- CDN Animation Libraries: GSAP, ScrollTrigger, Lenis & Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -21,9 +22,16 @@
   <script src="assets/three.min.js"></script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
+
+  <!-- Optional Live CMS Announcement Ribbon (Controlled via Desk 14 CMS) -->
+  <div id="cmsAnnouncementBar" class="cms-announcement-bar" style="display: none;" role="region" aria-label="Sanctuary Announcement">
+    <span class="cms-ann-badge" data-cms="announcement.badge">NOW POURING</span>
+    <span class="cms-ann-text" data-cms="announcement.text">18-Hour Chikmagalur Biscoff Cold Brew & Sculpted Teddy Bear Lattes open daily till 11 PM!</span>
+    <a href="#menu" class="cms-ann-cta" data-cms="announcement.ctaText">Explore Menu →</a>
+  </div>
 
   <!-- =========================================================================
        STICKY / FLOATING NAVIGATION
@@ -49,9 +57,9 @@
         <a href="#campuses" class="nav-link">Campuses</a>
       </nav>
 
-      <!-- Right: Desk 14 CMS Portal + Order Online Dropdown + Mobile Toggle -->
+      <!-- Right: Desk 14 Badge (Non-Loginable Story Anchor) + Order Online Dropdown + Mobile Toggle -->
       <div class="nav-actions">
-        <a href="/admin" class="nav-admin-link" title="Desk 14 Portal · Staff Login &amp; Blog CMS Console">
+        <a href="#origin" class="nav-admin-link" title="Born at Desk 14 · Est. 2021">
           <span class="nav-admin-star" aria-hidden="true">✦</span>
           <span>Desk 14</span>
         </a>
@@ -129,7 +137,7 @@
       <a href="#alumni" class="drawer-link">Alumni Reviews</a>
       <a href="/journal" class="drawer-link">Journal &amp; Dispatches</a>
       <a href="#campuses" class="drawer-link">Our Campuses</a>
-      <a href="/admin" class="drawer-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 · Staff Login &amp; Blog CMS</a>
+      <a href="#origin" class="drawer-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 · Our Classroom Story</a>
     </nav>
 
     <div class="drawer-delivery">
@@ -173,7 +181,7 @@
       
       <!-- Full Bleed Cinematic Ambient Video Background (100% natural, NO green overlay) -->
       <div class="hero-video-wrap" aria-hidden="true">
-        <video id="heroVideo" class="hero-bg-video" autoplay muted loop playsinline preload="auto" poster="videos/posters/hero-liquid-poster.jpg">
+        <video id="heroVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="videos/posters/hero-liquid-poster.jpg">
           <source src="videos/hero-liquid.mp4" type="video/mp4">
         </video>
         <!-- Soft neutral vignette at the very top for nav text legibility only, NO GREEN -->
@@ -188,10 +196,10 @@
           
           <!-- Centered Whisper Brand Cue & Scroll Invitation -->
           <a href="#story" class="hero-scroll-cue" aria-label="Scroll down to explore the Section-B story">
-            <span class="scroll-cue-motto">Coffee, But Better.</span>
+            <span class="scroll-cue-motto" data-cms="hero.motto">Coffee, But Better.</span>
             <span class="scroll-cue-sep" aria-hidden="true">✦</span>
             <span class="scroll-cue-action">
-              <span>Explore Story</span>
+              <span data-cms="hero.scrollLabel">Explore Story</span>
               <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
             </span>
           </a>
@@ -254,9 +262,9 @@
           
           <!-- Scrollytelling Header & Interactive Timeline Bar -->
           <div class="story-scrolly-header">
-            <span class="section-eyebrow">EST. 2021 · BORN IN SECTION-B</span>
-            <h2 class="section-title story-main-title">
-              From a Classroom Daydream<br>to Specialty Craft.
+            <span class="section-eyebrow" data-cms="story.eyebrow">EST. 2021 · BORN IN SECTION-B</span>
+            <h2 class="section-title story-main-title" data-cms="story.title">
+              From a Classroom Daydream to Specialty Craft.
             </h2>
 
             <!-- Interactive Timeline Navigation (Stop-Scroll Jump Bar) -->
@@ -514,9 +522,9 @@
         
         <!-- Section Header -->
         <div class="text-center">
-          <span class="section-eyebrow">DIRECT ESTATE SOURCING</span>
-          <h2 class="section-title">The Western Ghats to Your Cup</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-cms="origins.eyebrow">DIRECT ESTATE SOURCING</span>
+          <h2 class="section-title" data-cms="origins.title">The Western Ghats to Your Cup</h2>
+          <p class="section-subtitle" data-cms="origins.subtitle">
             Every bean is harvested by hand at peak ripeness, measured to tenth-of-a-gram precision, and roasted in small micro-batches every Tuesday and Friday.
           </p>
         </div>
@@ -781,11 +789,11 @@
               </div>
             </div>
 
-            <span class="section-eyebrow">DOORSTEP CRAFT DELIVERY</span>
-            <h2 class="section-title">
-              Sip Anywhere.<br>Fresh on Swiggy & Zomato.
+            <span class="section-eyebrow" data-cms="delivery.eyebrow">DOORSTEP CRAFT DELIVERY</span>
+            <h2 class="section-title" data-cms="delivery.title">
+              Sip Anywhere. Fresh on Swiggy & Zomato.
             </h2>
-            <p class="story-lead">
+            <p class="story-lead" data-cms="delivery.subtitle">
               Our varsity mascot makes sure your iced lattes, Biscoff cold brews, and fresh bakes arrive ice-cold, sealed, and leak-free.
             </p>
             <p class="story-body">
@@ -832,13 +840,138 @@
     <section id="menu" class="origins-section menu-section-enhanced" aria-label="What We Brew & Bake — Specialty Signatures">
       <div class="container">
         
-        <div class="text-center" style="margin-bottom: 2.75rem;">
-          <span class="section-eyebrow">SPECIALTY SLOW-BAR & BAKES</span>
-          <h2 class="section-title">What We Brew & Bake</h2>
-          <p class="section-subtitle">
+        <div class="text-center" style="margin-bottom: 1.5rem;">
+          <span class="section-eyebrow" data-cms="menu.eyebrow">CRAFTED DAILY</span>
+          <h2 class="section-title" data-cms="menu.title">What We Brew & Bake</h2>
+          <p class="section-subtitle" data-cms="menu.subtitle">
             Single-origin micro-lots, 18-hour cold extractions, and freshly laminated morning viennoiserie — crafted with obsessive care.
           </p>
         </div>
+      </div>
+
+      <!-- FULL-BLEED 2.5D REAL-PHOTO ARCHITECTURAL DEPTH COFFEE EXPERIENCE (Espresso Lineup Default) -->
+      <div class="sbc-menu-stage sbc-menu-stage--fullbleed" id="sbcMenuStage" data-stage-mode="lineup" aria-label="Interactive 2.5D Signature Beverage Lineup">
+        <div class="sbc-stage-visual-pane">
+          <div id="sbcLineupCanvas" class="sbc-lineup-canvas">
+            <!-- 4-Plane Stereoscopic Depth Studio Layers (Zero WebGL Lag) -->
+            <div class="depth-layer-wall" aria-hidden="true">
+              <div class="studio-arch studio-arch--left"></div>
+              <div class="studio-arch studio-arch--main"></div>
+            </div>
+            <div class="depth-layer-beams" aria-hidden="true">
+              <div class="sunlight-beam sunlight-beam--1"></div>
+              <div class="sunlight-beam sunlight-beam--2"></div>
+              <div class="hero-drink-aura"></div>
+            </div>
+            <div class="depth-layer-watermark" aria-hidden="true">REAL BREW<br>REAL CRAFT</div>
+            <div class="depth-layer-table" aria-hidden="true">
+              <div class="studio-table-horizon"></div>
+              <div class="studio-hero-ring"></div>
+            </div>
+            <div class="depth-layer-cups" id="sbcDepthCupsLayer"></div>
+            <div class="depth-layer-foreground" aria-hidden="true">
+              <svg class="fg-bean fg-bean--1" viewBox="0 0 80 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="beanGrad1" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#6A381D"/>
+                    <stop offset="55%" stop-color="#3C1D0D"/>
+                    <stop offset="100%" stop-color="#1E0C04"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="40" cy="55" rx="34" ry="48" fill="url(#beanGrad1)"/>
+                <path d="M40 12 C32 35, 48 75, 38 98" stroke="#140702" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M41.5 14 C34 36, 49.5 75, 40 96" stroke="#7A4426" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <svg class="fg-bean fg-bean--2" viewBox="0 0 80 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="40" cy="55" rx="34" ry="48" fill="url(#beanGrad1)"/>
+                <path d="M40 12 C48 38, 32 72, 41 98" stroke="#140702" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="sbc-stage-drag-cue" id="stageDragCue" aria-hidden="true">Drag to sweep all 24 SBC drinks · Click any drink to bring forward</span>
+          <div class="sbc-stage-strip" id="stageBottomStrip" aria-hidden="true"></div>
+        </div>
+
+        <!-- Choreography Mode Switcher (Espresso Lineup Default + Studio Arc + Craft Label Flip) -->
+        <div class="sbc-stage-mode-bar" role="tablist" aria-label="2.5D Showcase Modes">
+          <button type="button" class="stage-mode-pill active" data-stage-mode-btn="lineup" role="tab" aria-selected="true">01 · Espresso Lineup</button>
+          <button type="button" class="stage-mode-pill" data-stage-mode-btn="carousel" role="tab" aria-selected="false">02 · Studio Arc</button>
+          <button type="button" class="stage-mode-pill" data-stage-mode-btn="craft" role="tab" aria-selected="false">03 · Back Label ↻</button>
+        </div>
+
+        <aside class="sbc-editorial-sheet" aria-label="Specialty Beverage Specification">
+          <div class="editorial-sheet-inner">
+            <span class="sbc-lineup-eyebrow" id="lineupEyebrow">CHAPTER 01 / 25 · COLD BREW ARCHIVE</span>
+            <div class="sbc-title-roller" id="lineupTitleRoller">
+              <h3 class="sbc-editorial-title" id="lineupTitleText">Biscoff Cold Brew</h3>
+            </div>
+            <p class="sbc-lineup-subtitle" id="lineupSubtitle">
+              Slow-dripped Western Ghats Arabica poured through golden speculoos sauce drizzle &amp; cold sweet foam.
+            </p>
+
+            <!-- Craft Seal Interactive Back-Label Steps (Highlighted in 02 Back Label mode) -->
+            <div class="sbc-craft-steps" id="craftStorySteps" aria-label="Back Label Craft Pillars">
+              <button type="button" class="craft-step-btn active" data-craft-step="0" title="01 Origin">
+                <span class="craft-step-ico" aria-hidden="true">🌿</span>
+                <span class="craft-step-lbl">01 Origin</span>
+              </button>
+              <button type="button" class="craft-step-btn" data-craft-step="1" title="02 Extraction">
+                <span class="craft-step-ico" aria-hidden="true">🫧</span>
+                <span class="craft-step-lbl">02 Slow Brew</span>
+              </button>
+              <button type="button" class="craft-step-btn" data-craft-step="2" title="03 Real Recipe">
+                <span class="craft-step-ico" aria-hidden="true">☕</span>
+                <span class="craft-step-lbl">03 Zero Syrup</span>
+              </button>
+            </div>
+
+            <div class="sbc-lineup-notes" id="lineupNotes">
+              <span class="lineup-note-pill">Caramel Toffee</span>
+              <span class="lineup-note-pill">Lotus Speculoos</span>
+              <span class="lineup-note-pill">Velvet Cream</span>
+            </div>
+
+            <!-- Hairline-Ruled Architectural Spec Grid (Zero Prices) -->
+            <div class="editorial-spec-grid">
+              <div class="spec-row">
+                <span class="spec-lbl">Estate &amp; Elevation</span>
+                <strong class="spec-val" id="dossierOrigin">Baba Budangiri · 1,350M Shade</strong>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Brew Architecture</span>
+                <strong class="spec-val" id="dossierMethod">18-Hr Slow Cold Immersion</strong>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Roast &amp; Sweetness</span>
+                <strong class="spec-val" id="dossierProfile">204°C Medium · Speculoos Caramel</strong>
+              </div>
+              <div class="spec-row">
+                <span class="spec-lbl">Kitchen Pairing</span>
+                <strong class="spec-val" id="dossierPairing">Almond Frangipane Croissant</strong>
+              </div>
+            </div>
+
+            <p class="dossier-handnote" id="dossierNote">"Desk 14 benchmark: golden caramel ribbons hugging crystal clear glass &amp; dark steep."</p>
+
+            <!-- Touch & Desktop Beverage Selector Strip + Controls -->
+            <div class="editorial-controls-foot">
+              <div class="studio-drink-selector" id="lineupDotTrack" role="tablist" aria-label="Select featured beverage"></div>
+              <div class="editorial-cta-row">
+                <button type="button" id="openFullMenuBtn" class="btn-open-full-menu-stage">
+                  <span>📖 Full 25-Chapter Menu (158 Items)</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div class="sbc-lineup-arrows">
+                  <button type="button" id="lineupPrevBtn" class="lineup-arrow-btn" aria-label="Previous drink">‹</button>
+                  <button type="button" id="lineupNextBtn" class="lineup-arrow-btn" aria-label="Next drink">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container" style="padding-top: 2.75rem;">
 
         <!-- Interactive Category Filter Bar -->
         <div class="menu-filter-bar" role="tablist" aria-label="Menu Categories">
@@ -893,6 +1026,7 @@
                 <span class="flavor-chip">Cacao Nibs</span>
                 <span class="flavor-chip">Silky Foam</span>
               </div>
+              <button type="button" class="btn-inspect-3d" data-inspect-3d="biscoff">Swirl in Live Glass ↑</button>
             </div>
           </article>
 
@@ -914,6 +1048,7 @@
                 <span class="flavor-chip">Vanilla Cream</span>
                 <span class="flavor-chip">Velvet Microfoam</span>
               </div>
+              <button type="button" class="btn-inspect-3d" data-inspect-3d="teddylate">🐻 Swirl Bear Foam ↑</button>
             </div>
           </article>
 
@@ -935,6 +1070,7 @@
                 <span class="flavor-chip">Bergamot</span>
                 <span class="flavor-chip">Tea-Like Clarity</span>
               </div>
+              <button type="button" class="btn-inspect-3d" data-inspect-3d="v60">Swirl in Live Glass ↑</button>
             </div>
           </article>
 
@@ -956,6 +1092,7 @@
                 <span class="flavor-chip">Toasted Nut</span>
                 <span class="flavor-chip">Glossy Texture</span>
               </div>
+              <button type="button" class="btn-inspect-3d" data-inspect-3d="flatwhite">Swirl in Live Glass ↑</button>
             </div>
           </article>
 
@@ -1018,6 +1155,20 @@
               <span>👁️ View in Browser ↗</span>
             </a>
           </div>
+        </div>
+
+        <!-- FULL MENU OPTION BAR (Hidden by default; opens immersive 25-category menu modal on demand) -->
+        <div class="full-menu-cta-banner">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom: 0.25rem;">COMPLETE SANCTUARY ARCHIVE</span>
+            <h3 class="full-menu-heading" style="font-size: clamp(1.3rem, 2.3vw, 1.75rem);">Want to Browse All 25 Categories &amp; 158 Kitchen Creations?</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--color-text-muted);">
+              Includes every cold coffee, manual pour, sourdough toast, Neapolitan pizza, pasta, and morning bake with real studio shots.
+            </p>
+          </div>
+          <button type="button" id="openFullMenuCardBtn" class="btn-show-more-menu" style="white-space: nowrap;">
+            <span>📖 Open Full Menu (158 Items) →</span>
+          </button>
         </div>
 
       </div>
@@ -1386,9 +1537,9 @@
         </div>
 
         <div class="text-center">
-          <span class="section-eyebrow">VISIT OUR SPACES</span>
-          <h2 class="section-title">Our Campuses</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-cms="campuses.eyebrow">VISIT OUR SPACES</span>
+          <h2 class="section-title" data-cms="campuses.title">Our Campuses</h2>
+          <p class="section-subtitle" data-cms="campuses.subtitle">
             Two welcoming neighborhood sanctuaries designed for deep focus blocks, friendly conversations, and unhurried specialty sips.
           </p>
         </div>
@@ -1403,30 +1554,30 @@
             </div>
             <div class="campus-body">
               <div>
-                <h3 class="campus-title">Indirapuram Sanctuary</h3>
-                <p class="campus-vibe">Sunlit Garden Cafe & Slow Bar</p>
+                <h3 class="campus-title" data-cms="campuses.indirapuram.name">Indirapuram Sanctuary</h3>
+                <p class="campus-vibe" data-cms="campuses.indirapuram.vibe">Sunlit Garden Cafe & Slow Bar</p>
 
                 <div class="campus-info-list">
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">📍</span>
-                    <span>854, Niti Khand-1, Indirapuram, Ghaziabad, UP 201014</span>
+                    <span data-cms="campuses.indirapuram.address">854, Niti Khand-1, Indirapuram, Ghaziabad, UP 201014</span>
                   </div>
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">⏰</span>
-                    <span>Open Daily · 12:00 PM – 11:00 PM</span>
+                    <span data-cms="campuses.indirapuram.hours">Open Daily · 12:00 PM – 11:00 PM</span>
                   </div>
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">✨</span>
-                    <span>High-Speed WiFi · Dedicated Laptop Plugs · Outdoor Seating</span>
+                    <span data-cms="campuses.indirapuram.amenities">High-Speed WiFi · Dedicated Laptop Plugs · Outdoor Seating</span>
                   </div>
                 </div>
               </div>
 
               <div class="campus-cta-row">
-                <a href="https://maps.app.goo.gl/aEAJmoLQ8FcPe38f6" target="_blank" rel="noopener noreferrer" class="campus-map-btn">
+                <a href="https://maps.app.goo.gl/aEAJmoLQ8FcPe38f6" data-cms-href="campuses.indirapuram.mapsUrl" target="_blank" rel="noopener noreferrer" class="campus-map-btn">
                   <span>Get Directions ↗</span>
                 </a>
-                <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-swiggy">
+                <a href="https://www.swiggy.com" data-cms-href="links.swiggy" target="_blank" rel="noopener noreferrer" class="nav-pill pill-swiggy">
                   <span>Order on Swiggy</span>
                 </a>
               </div>
@@ -1441,30 +1592,30 @@
             </div>
             <div class="campus-body">
               <div>
-                <h3 class="campus-title">Rajendra Nagar Sanctuary</h3>
-                <p class="campus-vibe">Roastery Express & Neighborhood Cafe</p>
+                <h3 class="campus-title" data-cms="campuses.rajendraNagar.name">Rajendra Nagar Sanctuary</h3>
+                <p class="campus-vibe" data-cms="campuses.rajendraNagar.vibe">Roastery Express & Neighborhood Cafe</p>
 
                 <div class="campus-info-list">
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">📍</span>
-                    <span>Sector 5, Dr. Zakir Hussain Marg, Rajendra Nagar, Sahibabad, Ghaziabad, UP 201005</span>
+                    <span data-cms="campuses.rajendraNagar.address">Sector 5, Dr. Zakir Hussain Marg, Rajendra Nagar, Sahibabad, Ghaziabad, UP 201005</span>
                   </div>
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">⏰</span>
-                    <span>Open Daily · 11:00 AM – 11:00 PM</span>
+                    <span data-cms="campuses.rajendraNagar.hours">Open Daily · 11:00 AM – 11:00 PM</span>
                   </div>
                   <div class="campus-info-item">
                     <span class="campus-info-icon" aria-hidden="true">✨</span>
-                    <span>Quick Brew Counter · Fresh Whole Beans · Cozy Chill Vibe</span>
+                    <span data-cms="campuses.rajendraNagar.amenities">Quick Brew Counter · Fresh Whole Beans · Cozy Chill Vibe</span>
                   </div>
                 </div>
               </div>
 
               <div class="campus-cta-row">
-                <a href="https://maps.app.goo.gl/aEAJmoLQ8FcPe38f6" target="_blank" rel="noopener noreferrer" class="campus-map-btn">
+                <a href="https://maps.app.goo.gl/k2Q1hN9V92wE2M3j6" data-cms-href="campuses.rajendraNagar.mapsUrl" target="_blank" rel="noopener noreferrer" class="campus-map-btn">
                   <span>Get Directions ↗</span>
                 </a>
-                <a href="https://www.zomato.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato">
+                <a href="https://www.zomato.com" data-cms-href="links.zomato" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato">
                   <span>Order on Zomato</span>
                 </a>
               </div>
@@ -2097,9 +2248,9 @@
       </div>
       <div class="container final-brand-container">
         <div class="final-brand-content text-center">
-          <span class="section-eyebrow" style="color: var(--color-caramel);">THE DOOR IS ALWAYS OPEN</span>
-          <h2 class="final-brand-heading">PULL UP<br><span class="text-caramel">A CHAIR.</span></h2>
-          <p class="final-brand-subtitle">
+          <span class="section-eyebrow" style="color: var(--color-caramel);" data-cms="closing.eyebrow">THE DOOR IS ALWAYS OPEN</span>
+          <h2 class="final-brand-heading"><span data-cms="closing.headingLine1">PULL UP</span><br><span class="text-caramel" data-cms="closing.headingLine2">A CHAIR.</span></h2>
+          <p class="final-brand-subtitle" data-cms="closing.subtitle">
             Sanctuaries across Delhi-NCR and Bangalore. Sourced with obsessively high standards, roasted in small micro-batches, and poured without pretension.
           </p>
           
@@ -2237,8 +2388,8 @@
       <div class="footer-top">
         <div>
           <h4 class="footer-brand-title">SBC</h4>
-          <p class="footer-brand-motto">"Coffee, But Better."</p>
-          <p class="footer-desc">
+          <p class="footer-brand-motto" data-cms="footer.motto">"Coffee, But Better."</p>
+          <p class="footer-desc" data-cms="footer.desc">
             Born in a classroom daydream, roasted for coffee enthusiasts across Delhi-NCR and Bangalore. Single-origin estate beans, unhurried extraction, and genuine hospitality.
           </p>
         </div>
@@ -2255,7 +2406,7 @@
             <a href="/blog" class="footer-link">Journal & Dispatches</a>
             <a href="#campuses" class="footer-link">Campuses</a>
             <a href="#community" class="footer-link">Community Lab</a>
-            <a href="/admin" class="footer-link footer-admin-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 Portal (Staff CMS &amp; Blog)</a>
+            <a href="/story" class="footer-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 Origin Story</a>
           </div>
         </div>
 
@@ -2343,7 +2494,37 @@
   <!-- Comic speech bubble for Mascot Barnaby -->
   <div id="easterMascotBubble" class="easter-mascot-bubble" aria-live="polite"></div>
 
+  <!-- On-Demand Full 25-Category Sanctuary Menu Overlay Modal (Zero Public Prices) -->
+  <div id="fullMenuModal" class="full-menu-modal-overlay" role="dialog" aria-modal="true" aria-label="Section-B Full Menu Archive" style="display: none;">
+    <div class="full-menu-modal-backdrop" id="fullMenuModalBackdrop"></div>
+    <div class="full-menu-modal-sheet">
+      <div class="full-menu-modal-head">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 0.2rem;">COMPLETE DIARY · ALL 25 CATEGORIES · ZERO PRICING</span>
+          <h3 class="full-menu-heading" style="margin: 0;">Explore Every Pour, Bake &amp; Kitchen Creation</h3>
+        </div>
+        <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
+          <input type="search" id="fullMenuSearchInput" class="full-menu-search" placeholder="Search Biscoff, Matcha, Pasta, Pizza, Pannuozzo..." aria-label="Search full menu">
+          <button type="button" id="closeFullMenuModalBtn" class="full-menu-close-btn" aria-label="Close full menu">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="full-menu-cat-strip" id="fullMenuCategoryTabs" role="tablist" aria-label="Full Menu Categories"></div>
+
+      <div class="full-menu-modal-scroll">
+        <div class="full-menu-grid" id="fullMenuCatalogGrid"></div>
+        <div class="full-menu-more-wrap" id="fullMenuShowMoreWrap" style="display: none;">
+          <button type="button" id="fullMenuShowMoreBtn" class="btn-show-more-menu">
+            <span>Show All Matching Creations ↓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
-  <script src="script.js"></script>
+  <script src="script.js?v=8"></script>
+  <script src="assets/sbc-cms-live.js?v=8"></script>
+  <script type="module" src="assets/sbc-menu-lineup.js?v=8"></script>
 </body>
 </html>

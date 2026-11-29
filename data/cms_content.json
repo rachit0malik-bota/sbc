@@ -1,0 +1,75 @@
+{
+  "hero": {
+    "motto": "Coffee, But Better.",
+    "scrollLabel": "Explore Story"
+  },
+  "menu": {
+    "title": "What We Brew & Bake",
+    "eyebrow": "CRAFTED DAILY",
+    "subtitle": "Small-batch espresso extractions, cold brews steeped for 18 hours, artisanal wood-fired panuozzos, and fresh morning pastries."
+  },
+  "links": {
+    "swiggy": "https://www.swiggy.com",
+    "zomato": "https://www.zomato.com",
+    "instagram": "https://www.instagram.com/sectionbcoffee.india/"
+  },
+  "story": {
+    "title": "From a Classroom Daydream to Specialty Craft.",
+    "eyebrow": "EST. 2021 · BORN IN SECTION-B"
+  },
+  "footer": {
+    "desc": "Born in a classroom daydream, roasted for coffee enthusiasts across Delhi-NCR and Bangalore. Single-origin estate beans, unhurried extraction, and genuine hospitality.",
+    "motto": "\"Coffee, But Better.\""
+  },
+  "closing": {
+    "eyebrow": "THE DOOR IS ALWAYS OPEN",
+    "subtitle": "Sanctuaries across Delhi-NCR and Bangalore. Sourced with obsessively high standards, roasted in small micro-batches, and poured without pretension.",
+    "headingLine1": "PULL UP",
+    "headingLine2": "A CHAIR."
+  },
+  "origins": {
+    "title": "The Western Ghats to Your Cup",
+    "eyebrow": "DIRECT ESTATE SOURCING",
+    "subtitle": "Every bean is harvested by hand at peak ripeness, measured to tenth-of-a-gram precision, and roasted in small micro-batches every Tuesday and Friday."
+  },
+  "campuses": {
+    "title": "Two Twin Campuses. One Shared Craft.",
+    "eyebrow": "VISIT OUR SANCTUARIES",
+    "subtitle": "Sunlit corner desks, high-speed WiFi, warm acoustic playlists, and freshly roasted beans brewed fresh every day.",
+    "indirapuram": {
+      "name": "Indirapuram Sanctuary",
+      "vibe": "Sunlit Garden Cafe & Slow Bar",
+      "hours": "Open Daily · 12:00 PM – 11:00 PM",
+      "address": "854, Niti Khand-1, Indirapuram, Ghaziabad, UP 201014",
+      "mapsUrl": "https://maps.app.goo.gl/aEAJmoLQ8FcPe38f6",
+      "amenities": "High-Speed WiFi · Dedicated Laptop Plugs · Outdoor Seating"
+    },
+    "rajendraNagar": {
+      "name": "Rajendra Nagar Sanctuary",
+      "vibe": "Roastery Express & Neighborhood Cafe",
+      "hours": "Open Daily · 11:00 AM – 11:00 PM",
+      "address": "Sector 5, Dr. Zakir Hussain Marg, Rajendra Nagar, Sahibabad, Ghaziabad, UP 201005",
+      "mapsUrl": "https://maps.app.goo.gl/k2Q1hN9V92wE2M3j6",
+      "amenities": "Warm Oak Interior · Quiet Reading Lounge · Express Bar"
+    }
+  },
+  "delivery": {
+    "title": "Sip Anywhere. Fresh on Swiggy & Zomato.",
+    "eyebrow": "DOORSTEP CRAFT DELIVERY",
+    "subtitle": "Our varsity mascot makes sure your iced lattes, Biscoff cold brews, and fresh bakes arrive ice-cold, sealed, and leak-free."
+  },
+  "updatedAt": "2026-11-29T16:15:30.905Z",
+  "customText": {},
+  "customMedia": {
+    "videos": {},
+    "images": {},
+    "links": {}
+  },
+  "announcement": {
+    "text": "18-Hour Chikmagalur Biscoff Cold Brew & Sculpted Teddy Bear Lattes open daily till 11 PM!",
+    "badge": "NOW POURING",
+    "ctaHref": "#menu",
+    "ctaText": "Explore Menu",
+    "enabled": false
+  }
+}

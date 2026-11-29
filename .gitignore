@@ -3,3 +3,6 @@ node_modules/
 *.log
 shots/
 .vercel/
+.env
+.env.local
+.env*.local
