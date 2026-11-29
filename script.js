@@ -224,12 +224,16 @@ document.addEventListener('DOMContentLoaded', () => {
         heroVideo.volume = 0.8;
         if (heroSoundIcon) heroSoundIcon.textContent = '🔊';
         if (heroSoundText) heroSoundText.textContent = 'Sound On';
+        heroSoundToggle.classList.add('is-unmuted');
         heroSoundToggle.style.background = 'rgba(200, 125, 50, 0.95)';
+        heroSoundToggle.style.color = '#FFFFFF';
       } else {
         heroVideo.muted = true;
         if (heroSoundIcon) heroSoundIcon.textContent = '🔇';
         if (heroSoundText) heroSoundText.textContent = 'Muted';
-        heroSoundToggle.style.background = 'rgba(10, 77, 52, 0.88)';
+        heroSoundToggle.classList.remove('is-unmuted');
+        heroSoundToggle.style.background = 'rgba(250, 248, 242, 0.85)';
+        heroSoundToggle.style.color = 'var(--color-espresso)';
       }
     });
   }
@@ -854,13 +858,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. GSAP Animations (Subtle & Resilient)
   // -------------------------------------------------------------------------
   if (hasGsap && !prefersReducedMotion) {
-    // Reveal Bottom Wide Capsule
-    gsap.from('.hero-wide-capsule', {
-      y: 40,
+    // Reveal Bottom Brand Scroll Cue & Sound Toggle
+    gsap.from('.hero-scroll-cue, .hero-sound-pill', {
+      y: 30,
       opacity: 0,
-      duration: 1.1,
+      duration: 1.0,
       ease: 'power3.out',
       delay: 0.3,
+      stagger: 0.1,
     });
 
     if (hasScrollTrigger) {
