@@ -11,30 +11,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // -------------------------------------------------------------------------
-  // 2. Initialize Lenis Smooth Momentum Scroll
+  // 2. Initialize Lenis Smooth Momentum Scroll (Trackpad & Mouse Optimized)
   // -------------------------------------------------------------------------
+  window._sbcIsScrolling = false;
+  window._sbcScrollY = window.scrollY || 0;
+  let scrollIdleTimer = null;
+  function markScrollActive(pos) {
+    window._sbcScrollY = typeof pos === 'number' ? pos : window.scrollY;
+    window._sbcIsScrolling = true;
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      window._sbcIsScrolling = false;
+    }, 140);
+  }
+  window.addEventListener('scroll', () => markScrollActive(), { passive: true });
+
   let lenis = null;
   if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
     try {
       lenis = new Lenis({
-        duration: 1.2,
+        duration: 0.72,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 2,
+        wheelMultiplier: 1.05,
+        touchMultiplier: 1.6,
         infinite: false,
       });
 
-      // Connect Lenis to GSAP ScrollTrigger via GSAP Ticker (avoids double-rAF stutter)
+      // Connect Lenis to GSAP ScrollTrigger via GSAP Ticker (lagSmoothing 0 avoids stutter)
       if (typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
-        lenis.on('scroll', ScrollTrigger.update);
+        lenis.on('scroll', (e) => {
+          markScrollActive(e?.scroll);
+          ScrollTrigger.update();
+        });
         gsap.ticker.add((time) => {
           lenis.raf(time * 1000);
         });
-        gsap.ticker.lagSmoothing(500, 33);
+        gsap.ticker.lagSmoothing(0);
       } else {
+        lenis.on('scroll', (e) => markScrollActive(e?.scroll));
         function raf(time) {
           lenis.raf(time);
           requestAnimationFrame(raf);
@@ -78,11 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------------------
   const siteHeader = document.getElementById('siteHeader');
   if (siteHeader) {
+    let lastScrolled = null;
     const handleScrollNav = () => {
-      if (window.scrollY > 40) {
-        siteHeader.classList.add('scrolled');
-      } else {
-        siteHeader.classList.remove('scrolled');
+      const next = (window._sbcScrollY || window.scrollY) > 40;
+      if (next !== lastScrolled) {
+        lastScrolled = next;
+        siteHeader.classList.toggle('scrolled', next);
       }
     };
     window.addEventListener('scroll', handleScrollNav, { passive: true });
@@ -315,12 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, {
-      rootMargin: '120px 0px',
-      threshold: 0.15
+      rootMargin: '80px 0px',
+      threshold: 0.1
     });
 
     document.querySelectorAll(
-      '.story-theater-media, .notebook-thumb-video, .delivery-video, .reel-card--tall .reel-video'
+      '.hero-bg-video, .story-theater-media, .notebook-thumb-video, .delivery-video, .reel-card--tall .reel-video'
     ).forEach((v) => {
       if (v.tagName === 'VIDEO') {
         videoScrollObserver.observe(v);
@@ -391,11 +409,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: 'high-performance',
       });
-      const isMobileDevice = window.innerWidth < 768;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.15 : 1.25));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
       scene = new THREE.Scene();
@@ -788,8 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const isMobileResize = window.innerWidth < 768;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileResize ? 1.5 : 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.2));
         renderer.setSize(window.innerWidth, window.innerHeight);
         camera.right = window.innerWidth;
         camera.bottom = -window.innerHeight;
@@ -798,22 +814,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 150);
     });
 
-    // Animation & Scroll Loop
-    let lastScrollY = window.scrollY;
+    // Animation & Scroll Loop (renders full-rate during active scroll, throttled when idle)
+    let lastScrollY = window._sbcScrollY || window.scrollY;
     let scrollVelocity = 0;
+    let lastRenderTs = 0;
 
     function render(now) {
       requestAnimationFrame(render);
 
-      // Skip frame processing when tab is hidden or full-bleed 3D menu stage owns WebGL budget
-      if (document.hidden || window._sbcMenuStageActive) return;
+      // Skip frame processing when tab is hidden, modal covers viewport, or 2.5D lineup owns GPU budget
+      if (document.hidden || window._sbcMenuStageActive || document.body.style.overflow === 'hidden') return;
+
+      const currentScrollY = window._sbcScrollY !== undefined ? window._sbcScrollY : window.scrollY;
+      const deltaScroll = Math.abs(currentScrollY - lastScrollY);
+
+      if (!window._sbcIsScrolling && deltaScroll < 0.25 && scrollVelocity < 0.15 && now - lastRenderTs < 34) {
+        return;
+      }
+      lastRenderTs = now;
 
       const time = now * 0.001;
       uniforms.uTime.value = time;
 
-      const currentScrollY = window.scrollY;
-      const deltaScroll = Math.abs(currentScrollY - lastScrollY);
-      scrollVelocity += (deltaScroll - scrollVelocity) * 0.12;
+      scrollVelocity += (deltaScroll - scrollVelocity) * 0.14;
       lastScrollY = currentScrollY;
 
       uniforms.uScrollVelocity.value = scrollVelocity;
@@ -1720,6 +1743,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (vid) {
         if (isActive) {
           vid.play().catch(() => {});
+        } else if (!vid.paused) {
+          vid.pause();
         }
       }
     });

@@ -530,7 +530,20 @@ class SbcDepthShowcase25D {
 
     this.isPaused = false;
     this.elapsed = 0;
+    this.lastIdleRender = 0;
+    this.stageWidth = this.canvas.clientWidth || window.innerWidth;
+    this.stageRect = this.canvas.getBoundingClientRect();
     this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const refreshStageMetrics = () => {
+      this.stageWidth = this.canvas.clientWidth || window.innerWidth;
+      this.stageRect = this.canvas.getBoundingClientRect();
+    };
+    window.addEventListener('resize', refreshStageMetrics, { passive: true });
+    if ('ResizeObserver' in window) {
+      this.resizeObserver = new ResizeObserver(refreshStageMetrics);
+      this.resizeObserver.observe(this.canvas);
+    }
 
     this.buildCupNodes();
     this.bindUIControls();
@@ -544,7 +557,7 @@ class SbcDepthShowcase25D {
             window._sbcMenuStageActive = !this.isPaused;
           });
         },
-        { rootMargin: '200px 0px', threshold: 0.01 }
+        { rootMargin: '120px 0px', threshold: 0.01 }
       );
       this.observer.observe(this.stage);
     }
@@ -565,7 +578,7 @@ class SbcDepthShowcase25D {
       node.innerHTML = `
         <div class="sbc-25d-card">
           <div class="sbc-25d-face">
-            <img src="${d.cutout}" alt="${d.name}" loading="${i < 6 ? 'eager' : 'lazy'}" draggable="false">
+            <img src="${d.cutout}" alt="${d.name}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
             <div class="sbc-25d-contact-shadow"></div>
             <div class="sbc-25d-glare"></div>
           </div>
@@ -604,6 +617,7 @@ class SbcDepthShowcase25D {
         drink: d,
         el: node,
         tilt: INSTANCE_TILTS[i % INSTANCE_TILTS.length],
+        prev: {},
       });
     }
   }
@@ -767,8 +781,9 @@ class SbcDepthShowcase25D {
     window.addEventListener(
       'pointermove',
       (e) => {
-        const rect = this.canvas.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
+        if (this.isPaused && !this.isDragging) return;
+        const rect = this.stageRect;
+        if (rect && rect.width > 0 && rect.height > 0) {
           const nx = ((getX(e) - rect.left) / rect.width) * 2 - 1;
           const ny = ((getY(e) - rect.top) / rect.height) * 2 - 1;
           this.pxTarget = Math.max(-1, Math.min(1, nx));
@@ -782,7 +797,7 @@ class SbcDepthShowcase25D {
         const dx = x - this.dragLastX;
         if (Math.abs(x - this.dragStartX) > 6) this.dragMoved = true;
 
-        const w = this.canvas.clientWidth || window.innerWidth;
+        const w = this.stageWidth || window.innerWidth;
         const stepPx = Math.max(120, w * (w <= 900 ? 0.30 : 0.14));
         const dSlots = -dx / stepPx;
 
@@ -818,12 +833,14 @@ class SbcDepthShowcase25D {
     this.stage.addEventListener(
       'wheel',
       (e) => {
+        const absX = Math.abs(e.deltaX);
+        const absY = Math.abs(e.deltaY);
+        const isHoriz = absX > absY * 1.05 && absX > 1.5;
+        const isShiftWheel = e.shiftKey && absY > 1.5;
+        if (!isHoriz && !isShiftWheel) return;
+
         // Allow native horizontal scrolling inside the pill bar itself
         if (e.target.closest('#lineupDotTrack')) return;
-
-        const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.05 && Math.abs(e.deltaX) > 1.5;
-        const isShiftWheel = e.shiftKey && Math.abs(e.deltaY) > 1.5;
-        if (!isHoriz && !isShiftWheel) return;
 
         e.preventDefault();
         e.stopPropagation();
@@ -902,7 +919,29 @@ class SbcDepthShowcase25D {
     requestAnimationFrame((t) => this.tick(t));
     const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
     this.lastTime = now;
-    if (this.isPaused) return;
+    if (this.isPaused || document.body.style.overflow === 'hidden') return;
+
+    const springSettled =
+      !this.isDragging &&
+      Math.abs(this.carTarget - this.carPos) < 0.002 &&
+      Math.abs(this.carVel) < 0.002;
+    const parallaxSettled =
+      Math.abs(this.pxTarget - this.pxCurr) < 0.002 &&
+      Math.abs(this.pyTarget - this.pyCurr) < 0.002;
+    const modeSettled =
+      Math.abs((this.mode === 'craft' ? 1 : 0) - this.wCraft) < 0.005 &&
+      Math.abs((this.mode === 'lineup' ? 1 : 0) - this.wLineup) < 0.005;
+
+    // During active page scroll, yield GPU frame time completely when stage is idle
+    if (window._sbcIsScrolling && springSettled && modeSettled) {
+      return;
+    }
+
+    // Throttle subtle idle float to ~25fps when nothing is dragging/moving
+    if (springSettled && parallaxSettled && modeSettled) {
+      if (now - this.lastIdleRender < 40) return;
+      this.lastIdleRender = now;
+    }
 
     this.elapsed += dt;
 
@@ -910,7 +949,7 @@ class SbcDepthShowcase25D {
     const pEase = this.reducedMotion ? 1 : 1 - Math.exp(-7 * dt);
     this.pxCurr += (this.pxTarget - this.pxCurr) * pEase;
     this.pyCurr += (this.pyTarget - this.pyCurr) * pEase;
-    if (!this.reducedMotion) {
+    if (!this.reducedMotion && !parallaxSettled) {
       this.canvas.style.setProperty('--px', this.pxCurr.toFixed(3));
       this.canvas.style.setProperty('--py', this.pyCurr.toFixed(3));
     }
@@ -933,25 +972,44 @@ class SbcDepthShowcase25D {
     this.wCraft += ((this.mode === 'craft' ? 1 : 0) - this.wCraft) * wEase;
     this.wLineup += ((this.mode === 'lineup' ? 1 : 0) - this.wLineup) * wEase;
 
-    const w = this.canvas.clientWidth || window.innerWidth;
+    const w = this.stageWidth || window.innerWidth;
     const isDesktop = w > 900;
     const centerShiftX = isDesktop ? w * 0.155 : 0;
     const stepX = isDesktop ? w * 0.20 : w * 0.44;
 
     for (let i = 0; i < this.totalDrinks; i++) {
       const it = this.items[i];
+      const prev = it.prev;
 
       if (this.wLineup > 0.5) {
         // Espresso Lineup: ALL 24 Drinks cleanly receding along deep diagonal Z perspective!
-        // Modular slot distance u in [0..totalDrinks) with wrap ahead of slot 0
         let u = (i - this.carPos) % this.totalDrinks;
         if (u < -1.2) u += this.totalDrinks;
         if (u > this.totalDrinks - 1.2) u -= this.totalDrinks;
 
-        const isLead = Math.abs(u) < 0.45;
-        it.el.classList.toggle('is-center', isLead);
+        const visible = u >= -0.45 && u <= 11.5;
+        if (!visible) {
+          if (prev.vis !== 'hidden') {
+            it.el.style.visibility = 'hidden';
+            it.el.style.opacity = '0';
+            it.el.style.pointerEvents = 'none';
+            prev.vis = 'hidden';
+            prev.op = '0';
+            prev.pe = 'none';
+          }
+          if (prev.c) {
+            it.el.classList.remove('is-center');
+            prev.c = false;
+          }
+          continue;
+        }
 
-        // Deep dramatic perspective: bigger lead drink + steep diagonal recession & horizon rise!
+        const isLead = Math.abs(u) < 0.45;
+        if (prev.c !== isLead) {
+          it.el.classList.toggle('is-center', isLead);
+          prev.c = isLead;
+        }
+
         const luX =
           (isDesktop ? -w * 0.01 : -w * 0.22) +
           u * (isDesktop ? w * 0.105 : w * 0.175) +
@@ -962,16 +1020,35 @@ class SbcDepthShowcase25D {
         const luScale = Math.max(0.24, (isDesktop ? 1.12 : 0.86) * Math.pow(0.895, Math.max(0, u)));
         const luRotY = isLead ? this.pxCurr * 7 : -16 + (this.reducedMotion ? 0 : Math.sin(u * 0.65 + this.elapsed * 0.75) * 5);
 
-        // Progressive depth atmosphere (crisp lead foreground -> softer darker far horizon!)
-        const bright = Math.max(0.56, 1.04 - Math.max(0, u) * 0.045);
-        const depthBlur = u > 6 ? Math.min(1.6, (u - 6) * 0.25) : 0;
+        const opNum = u < 0 ? Math.max(0, 1 + u * 2.4) : u > 8.5 ? Math.max(0.18, 1 - (u - 8.5) * 0.26) : 1;
+        const zStr = String(Math.round(140 - u * 6));
+        const opStr = opNum.toFixed(2);
+        const tfStr = `translate(-50%, -50%) translate3d(${luX.toFixed(1)}px, ${luY.toFixed(1)}px, ${luZ.toFixed(1)}px) scale(${luScale.toFixed(3)}) rotateY(${luRotY.toFixed(1)}deg)`;
 
-        const visible = u >= -0.45 && u <= 11.5;
-        it.el.style.zIndex = String(Math.round(140 - u * 6));
-        it.el.style.opacity = !visible ? '0' : u < 0 ? String(Math.max(0, 1 + u * 2.4)) : u > 9 ? String(Math.max(0, 1 - (u - 9) * 0.4)) : '1';
-        it.el.style.pointerEvents = visible ? 'auto' : 'none';
-        it.el.style.filter = depthBlur > 0.05 ? `brightness(${bright.toFixed(2)}) blur(${depthBlur.toFixed(2)}px)` : `brightness(${bright.toFixed(2)})`;
-        it.el.style.transform = `translate(-50%, -50%) translate3d(${luX.toFixed(1)}px, ${luY.toFixed(1)}px, ${luZ.toFixed(1)}px) scale(${luScale.toFixed(3)}) rotateY(${luRotY.toFixed(1)}deg)`;
+        if (prev.vis !== 'visible') {
+          it.el.style.visibility = 'visible';
+          prev.vis = 'visible';
+        }
+        if (prev.z !== zStr) {
+          it.el.style.zIndex = zStr;
+          prev.z = zStr;
+        }
+        if (prev.op !== opStr) {
+          it.el.style.opacity = opStr;
+          prev.op = opStr;
+        }
+        if (prev.pe !== 'auto') {
+          it.el.style.pointerEvents = 'auto';
+          prev.pe = 'auto';
+        }
+        if (prev.flt !== '') {
+          it.el.style.filter = '';
+          prev.flt = '';
+        }
+        if (prev.tf !== tfStr) {
+          it.el.style.transform = tfStr;
+          prev.tf = tfStr;
+        }
       } else {
         // 02 Studio Arc Carousel / 03 180° Craft Card Flip
         let d = (i - this.carPos) % this.totalDrinks;
@@ -980,23 +1057,59 @@ class SbcDepthShowcase25D {
 
         const absD = Math.abs(d);
         const isCenter = absD < 0.45;
-        it.el.classList.toggle('is-center', isCenter);
+        if (prev.c !== isCenter) {
+          it.el.classList.toggle('is-center', isCenter);
+          prev.c = isCenter;
+        }
 
         const hideFar = absD > 4.2 || (this.wCraft > 0.35 && !isCenter);
-        const x = hideFar
-          ? centerShiftX + Math.sign(d || 1) * w * 1.1
-          : centerShiftX + d * stepX + (isCenter ? this.pxCurr * 12 : 0);
+        if (hideFar) {
+          if (prev.vis !== 'hidden') {
+            it.el.style.visibility = 'hidden';
+            it.el.style.opacity = '0';
+            it.el.style.pointerEvents = 'none';
+            prev.vis = 'hidden';
+            prev.op = '0';
+            prev.pe = 'none';
+          }
+          continue;
+        }
+
+        const x = centerShiftX + d * stepX + (isCenter ? this.pxCurr * 12 : 0);
         const y = (isCenter ? 0 : -22) + (this.reducedMotion ? 0 : Math.sin(this.elapsed * 1.1 + i * 1.5) * 4);
         const z = -absD * 195;
         const sc = isCenter ? (this.wCraft > 0.4 ? 1.16 : 1.10) : Math.max(0.46, 0.78 - absD * 0.11);
         const rotZ = isCenter ? 0 : it.tilt;
         const rotY = isCenter ? this.pxCurr * 8 : -d * 11;
 
-        it.el.style.zIndex = String(Math.round(70 - absD * 10));
-        it.el.style.opacity = hideFar ? '0' : String(Math.max(0.20, 1 - absD * 0.18));
-        it.el.style.pointerEvents = hideFar ? 'none' : 'auto';
-        it.el.style.filter = isCenter ? 'none' : 'brightness(0.86)';
-        it.el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${sc.toFixed(3)}) rotateZ(${rotZ.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+        const zStr = String(Math.round(70 - absD * 10));
+        const opStr = Math.max(0.20, 1 - absD * 0.18).toFixed(2);
+        const tfStr = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) scale(${sc.toFixed(3)}) rotateZ(${rotZ.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+
+        if (prev.vis !== 'visible') {
+          it.el.style.visibility = 'visible';
+          prev.vis = 'visible';
+        }
+        if (prev.z !== zStr) {
+          it.el.style.zIndex = zStr;
+          prev.z = zStr;
+        }
+        if (prev.op !== opStr) {
+          it.el.style.opacity = opStr;
+          prev.op = opStr;
+        }
+        if (prev.pe !== 'auto') {
+          it.el.style.pointerEvents = 'auto';
+          prev.pe = 'auto';
+        }
+        if (prev.flt !== '') {
+          it.el.style.filter = '';
+          prev.flt = '';
+        }
+        if (prev.tf !== tfStr) {
+          it.el.style.transform = tfStr;
+          prev.tf = tfStr;
+        }
       }
     }
   }

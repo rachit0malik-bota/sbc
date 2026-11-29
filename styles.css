@@ -218,18 +218,14 @@ button {
   right: 0;
   z-index: 1000;
   background-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border-bottom: 1px solid transparent;
   padding: 1.25rem 2.25rem;
-  transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+  transition: background-color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   box-shadow: none;
 }
 
 .site-header.scrolled {
-  background-color: rgba(251, 248, 242, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(251, 248, 242, 0.98);
   padding: 0.85rem 2.25rem;
   box-shadow: 0 4px 24px rgba(52, 30, 21, 0.08);
   border-bottom: 1px solid rgba(10, 77, 52, 0.08);
@@ -430,9 +426,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(10, 77, 52, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(10, 77, 52, 0.95);
   color: #FFFFFF;
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
@@ -884,9 +878,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
-  background: rgba(250, 248, 242, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(250, 248, 242, 0.96);
   border: 1.5px solid rgba(52, 30, 21, 0.22);
   border-radius: var(--radius-pill);
   padding: 0.65rem 1.45rem;
@@ -955,9 +947,7 @@ button {
   gap: 0.45rem;
   padding: 0.55rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: rgba(250, 248, 242, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(250, 248, 242, 0.95);
   border: 1.5px solid rgba(52, 30, 21, 0.2);
   color: var(--color-espresso);
   font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -2277,8 +2267,7 @@ button {
   position: absolute;
   top: 1.25rem;
   left: 1.25rem;
-  background: rgba(10, 77, 52, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 77, 52, 0.94);
   color: #FFFFFF;
   padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
@@ -2358,6 +2347,7 @@ button {
   position: relative;
   background-color: var(--color-bg-alt);
   padding: 3rem 0 3.5rem;
+  contain: layout style;
 }
 
 .campuses-grid {
@@ -2409,8 +2399,7 @@ button {
   position: absolute;
   top: 1.25rem;
   left: 1.25rem;
-  background: rgba(10, 77, 52, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 77, 52, 0.94);
   color: #FFFFFF;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
@@ -4710,7 +4699,7 @@ button {
 }
 
 .badge-cat {
-  background: rgba(10, 77, 52, 0.9);
+  background: rgba(10, 77, 52, 0.95);
   color: #FFFFFF;
   font-size: 0.72rem;
   font-weight: 800;
@@ -4718,17 +4707,15 @@ button {
   letter-spacing: 0.06em;
   padding: 4px 10px;
   border-radius: 999px;
-  backdrop-filter: blur(4px);
 }
 
 .badge-time {
-  background: rgba(52, 30, 21, 0.85);
+  background: rgba(52, 30, 21, 0.92);
   color: #FAF8F2;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-  backdrop-filter: blur(4px);
 }
 
 .journal-card-body {
@@ -5317,14 +5304,13 @@ button {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  background: rgba(10, 77, 52, 0.9);
+  background: rgba(10, 77, 52, 0.95);
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: 999px;
-  backdrop-filter: blur(4px);
   z-index: 4;
   border: 1px solid rgba(255, 255, 255, 0.25);
   white-space: nowrap;
@@ -6598,7 +6584,7 @@ button {
   top: 50%;
   width: clamp(390px, 37vw, 560px);
   transform-style: preserve-3d;
-  will-change: transform, opacity, filter;
+  will-change: transform;
   cursor: pointer;
 }
 
@@ -6631,8 +6617,11 @@ button {
   max-height: clamp(410px, 64vh, 610px);
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 32px 38px rgba(18, 6, 2, 0.42));
   pointer-events: none;
+}
+
+.sbc-25d-cup.is-center .sbc-25d-face img {
+  filter: drop-shadow(0 22px 26px rgba(18, 6, 2, 0.36));
 }
 
 .sbc-25d-contact-shadow {

@@ -1,6 +1,10 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
+
+const GZIP_CACHE = new Map();
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt']);
 
 // Auto-load local .env / .env.local variables if present
 for (const envFile of ['.env', '.env.local']) {
@@ -163,6 +167,7 @@ async function handleRequest(req, res) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const range = req.headers.range;
+    const etag = `W/"${stats.size}-${Math.trunc(stats.mtimeMs)}"`;
 
     if (range && (ext === '.mp4' || ext === '.webm')) {
       const parts = range.replace(/bytes=/, '').split('-');
@@ -178,18 +183,70 @@ async function handleRequest(req, res) {
           'Accept-Ranges': 'bytes',
           'Content-Length': chunksize,
           'Content-Type': contentType,
-          'Cache-Control': 'public, max-age=3600',
+          'Cache-Control': 'public, max-age=86400',
         });
       }
       file.pipe(res);
     } else {
+      const isCodeOrDoc = ext === '.html' || ext === '.js' || ext === '.mjs' || ext === '.css';
+      const cacheControl = isCodeOrDoc ? 'public, max-age=60, must-revalidate' : 'public, max-age=86400';
+
+      if (req.headers['if-none-match'] === etag) {
+        res.writeHead(304, { ETag: etag, 'Cache-Control': cacheControl });
+        res.end();
+        return;
+      }
+
+      const acceptsGzip = /\bgzip\b/i.test(req.headers['accept-encoding'] || '');
+      if (acceptsGzip && COMPRESSIBLE_EXTS.has(ext) && stats.size > 1024) {
+        const cached = GZIP_CACHE.get(filePath);
+        const sendGz = (gzBuf) => {
+          if (res.headersSent || res.writableEnded || res.destroyed) return;
+          res.writeHead(200, {
+            'Content-Type': contentType,
+            'Content-Encoding': 'gzip',
+            'Content-Length': gzBuf.length,
+            'Vary': 'Accept-Encoding',
+            ETag: etag,
+            'Cache-Control': cacheControl,
+          });
+          res.end(gzBuf);
+        };
+        if (cached && cached.etag === etag) {
+          sendGz(cached.buf);
+          return;
+        }
+        fs.readFile(filePath, (readErr, rawBuf) => {
+          if (readErr) {
+            if (!res.headersSent) {
+              res.writeHead(500);
+              res.end('Read error');
+            }
+            return;
+          }
+          zlib.gzip(rawBuf, { level: 6 }, (gzErr, gzBuf) => {
+            if (gzErr) {
+              if (!res.headersSent) {
+                res.writeHead(200, { 'Content-Length': rawBuf.length, 'Content-Type': contentType });
+                res.end(rawBuf);
+              }
+              return;
+            }
+            if (GZIP_CACHE.size > 200) GZIP_CACHE.clear();
+            GZIP_CACHE.set(filePath, { etag, buf: gzBuf });
+            sendGz(gzBuf);
+          });
+        });
+        return;
+      }
+
       if (!res.headersSent) {
-        const isCodeOrDoc = ext === '.html' || ext === '.js' || ext === '.mjs' || ext === '.css';
         res.writeHead(200, {
           'Content-Length': stats.size,
           'Content-Type': contentType,
           'Accept-Ranges': 'bytes',
-          'Cache-Control': isCodeOrDoc ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600',
+          ETag: etag,
+          'Cache-Control': cacheControl,
         });
       }
       const file = fs.createReadStream(filePath);
