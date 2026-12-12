@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "npm install --omit=dev",
+  "buildCommand": "node scripts/build.js",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "crons": [
     {

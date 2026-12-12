@@ -1,6 +1,5 @@
 # Development & Test files
 tests/
-scripts/
 docs/
 shots/
 *.log
