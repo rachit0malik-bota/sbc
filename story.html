@@ -3,294 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Story · Born in Classroom Desk 14 | Section-B Coffee (SBC)</title>
-  <meta name="description" content="Discover the complete chronicle of Section-B Coffee (SBC): born in classroom Desk 14 in 2021, tracing Western Ghats Arabica back to 1670, and roasting at 204°C for pure caramel sweetness.">
-  <link rel="canonical" href="http://localhost:3005/story">
+  <title>About — Section-B Coffee (SBC)</title>
+  <meta name="description" content="About Section-B Coffee: our two co-founders, the seven people behind the brand, our two Ghaziabad cafes, and our optional coffee story archive.">
+  <link rel="canonical" href="https://sectionbcoffee.com/story">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Our Story · Born in Classroom Desk 14 | Section-B Coffee">
-  <meta property="og:description" content="From classroom margin daydreams to Western Ghats heritage lots and 9.2-bar slow-bar craft. The full story of SBC.">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="http://localhost:3005/story">
-  <meta property="og:image" content="http://localhost:3005/coffee-heritage-1670.jpg">
+  <meta property="og:title" content="About — Section-B Coffee (SBC)">
+  <meta property="og:description" content="Independent specialty coffee in Indirapuram and Rajendra Nagar. Meet the seven people behind Section-B Coffee.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/storefront.jpg">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/styles.css?v=10">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=11">
 
   <style>
-    /* Dedicated Story Page Enhancements */
-    .story-hero-section {
-      position: relative;
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9rem 2rem 5rem;
-      background: #1C120C;
-      color: #FBF8F2;
-      overflow: hidden;
-      text-align: center;
-    }
-    .story-hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.38;
-      filter: saturate(1.1) brightness(0.85);
-    }
-    .story-hero-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(28, 18, 12, 0.4) 0%, rgba(28, 18, 12, 0.95) 100%);
-    }
-    .story-hero-content {
-      position: relative;
-      z-index: 5;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .story-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(200, 125, 50, 0.22);
-      border: 1px solid var(--color-caramel);
-      color: #E89E58;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.45rem 1.15rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-    .story-hero-title {
-      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin: 0 0 1.5rem;
-      color: #FFFFFF;
-    }
-    .story-hero-title span {
-      color: var(--color-caramel);
-      font-style: italic;
-    }
-    .story-hero-lead {
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
-      line-height: 1.6;
-      color: rgba(251, 248, 242, 0.85);
-      margin: 0 auto 2.5rem;
-      max-width: 720px;
-    }
-    .story-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    @media (max-width: 768px) {
-      .story-stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .story-stat-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 1rem 0.75rem;
-    }
-    .stat-val {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #FFF;
-      display: block;
-      margin-bottom: 2px;
-    }
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-caramel);
+    .about-page {
+      background: #F6F1E7;
+      color: #1B1512;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
-    /* Chapter Reading Layout */
-    .story-content-wrap {
-      background: var(--color-cream);
-      padding: 5rem 1.5rem;
-      position: relative;
+    /* Editorial Split Hero — quiet, real photography, zero slop */
+    .about-hero {
+      padding: 8.2rem 2rem 4.75rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
     }
-    .story-chapter {
-      max-width: 1040px;
-      margin: 0 auto 6rem;
-      background: #FFFFFF;
-      border: 2px solid var(--color-espresso);
-      border-radius: 20px;
-      padding: 3.5rem 3.5rem 4rem;
-      box-shadow: 6px 8px 0px rgba(52, 30, 21, 0.12);
-      position: relative;
+    .about-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0D4B32;
+      margin-bottom: 1.15rem;
     }
-    @media (max-width: 768px) {
-      .story-chapter {
-        padding: 2.25rem 1.5rem 2.5rem;
-        margin-bottom: 4rem;
-      }
+    .about-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #1B1512;
+      margin: 0 0 1.4rem;
     }
-    .chapter-tag {
+    .about-title em {
+      font-style: italic;
+      color: #0D4B32;
+    }
+    .about-lead {
+      font-size: clamp(1rem, 1.25vw, 1.1rem);
+      line-height: 1.72;
+      color: #4F4239;
+      margin: 0 0 2rem;
+      max-width: 500px;
+    }
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .about-btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--color-forest);
-      background: rgba(10, 77, 52, 0.08);
-      border-radius: 999px;
-      padding: 4px 12px;
-      margin-bottom: 1rem;
-    }
-    .chapter-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--color-espresso);
-      margin: 0 0 1.5rem;
-      letter-spacing: -0.02em;
-    }
-    .chapter-lead-quote {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      color: #1E40AF;
-      border-left: 3px solid var(--color-caramel);
-      padding-left: 1.25rem;
-      margin: 1.5rem 0 2rem;
-      line-height: 1.4;
-    }
-    .chapter-prose p {
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: #4A3A31;
-      margin-bottom: 1.35rem;
-    }
-    .chapter-media-box {
-      margin: 2.5rem 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--color-espresso);
-      box-shadow: 4px 5px 0px rgba(52, 30, 21, 0.1);
-      position: relative;
-    }
-    .chapter-media-box img,
-    .chapter-media-box video {
-      width: 100%;
-      height: auto;
-      max-height: 480px;
-      object-fit: cover;
-      display: block;
-    }
-    .chapter-caption {
-      background: #FAF8F2;
-      padding: 0.85rem 1.25rem;
-      font-size: 0.82rem;
-      color: #6E5C54;
-      border-top: 1px solid rgba(52, 30, 21, 0.08);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .chapter-highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-    @media (max-width: 768px) {
-      .chapter-highlight-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .chapter-highlight-card {
-      background: #FAF8F2;
-      border: 1.5px solid rgba(52, 30, 21, 0.15);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-    .chapter-highlight-card h4 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--color-espresso);
-      margin: 0 0 6px;
-    }
-    .chapter-highlight-card p {
+      gap: 0.5rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 6px;
+      background: #0D4B32;
+      color: #F6F1E7;
       font-size: 0.85rem;
-      line-height: 1.5;
-      color: #6E5C54;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .about-btn-primary:hover {
+      background: #093724;
+      transform: translateY(-1px);
+    }
+    .about-btn-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1B1512;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 21, 18, 0.35);
+      padding-bottom: 3px;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .about-btn-link:hover {
+      color: #0D4B32;
+      border-color: #0D4B32;
+    }
+    .about-meta-line {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(27, 21, 18, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      font-size: 0.8rem;
+      color: #6B5C52;
+    }
+    .about-meta-line strong {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1B1512;
+      margin-bottom: 2px;
+    }
+    .about-hero-media {
       margin: 0;
     }
-    .stamp-pinned {
-      position: absolute;
-      top: 2rem;
-      right: 2.5rem;
-      transform: rotate(6deg);
+    .about-hero-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid rgba(27, 21, 18, 0.12);
     }
-    @media (max-width: 768px) {
-      .stamp-pinned {
-        display: none;
-      }
+    .about-hero-caption {
+      margin-top: 0.65rem;
+      font-size: 0.76rem;
+      color: #6B5C52;
+      letter-spacing: 0.01em;
     }
-    .story-navigation-footer {
-      background: #FFFFFF;
-      border: 2px solid var(--color-espresso);
-      border-radius: 20px;
-      padding: 3rem;
-      text-align: center;
-      max-width: 1040px;
+
+    /* Two Real Cafes Band */
+    .about-spaces {
+      max-width: 1200px;
       margin: 0 auto;
-      box-shadow: 6px 8px 0px rgba(52, 30, 21, 0.12);
+      padding: 4.5rem 2rem;
+      border-bottom: 1px solid rgba(18, 42, 31, 0.1);
     }
-    .story-cta-btns {
+    .about-section-head {
       display: flex;
-      justify-content: center;
-      gap: 1rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
       flex-wrap: wrap;
-      margin-top: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .about-h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+      color: #1B1512;
+    }
+    .about-sub-note {
+      font-size: 0.86rem;
+      color: #5C4E45;
+      margin: 0;
+      max-width: 360px;
+      line-height: 1.55;
+    }
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .space-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid rgba(27, 21, 18, 0.1);
+    }
+    .space-card-body {
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .space-card-body h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1B1512;
+    }
+    .space-card-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #5C4E45;
+      line-height: 1.55;
+    }
+    .space-card-link {
+      margin-top: 0.35rem;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0D4B32;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(13, 75, 50, 0.35);
+      padding-bottom: 2px;
+    }
+
+    /* Optional On-Demand Coffee Story Accordion (Collapsed by Default) */
+    .story-archive {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 5rem 2rem 5.5rem;
+    }
+    .story-archive-head {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+    .story-accordion {
+      border-top: 1px solid rgba(27, 21, 18, 0.16);
+    }
+    .story-acc-item {
+      border-bottom: 1px solid rgba(27, 21, 18, 0.16);
+    }
+    .story-acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.4rem 0.25rem;
+      display: grid;
+      grid-template-columns: 52px 1fr 28px;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: #1B1512;
+      transition: color 0.2s ease;
+    }
+    .story-acc-trigger:hover {
+      color: #0D4B32;
+    }
+    .story-acc-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #7D6450;
+    }
+    .story-acc-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .story-acc-icon {
+      font-size: 1.35rem;
+      font-weight: 400;
+      text-align: right;
+      color: #0D4B32;
+      transition: transform 0.25s ease;
+    }
+    .story-acc-item.is-open .story-acc-icon {
+      transform: rotate(45deg);
+    }
+    .story-acc-panel {
+      display: none;
+      padding: 0 0.25rem 1.85rem calc(52px + 1rem);
+      color: #4A3E36;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+    .story-acc-item.is-open .story-acc-panel {
+      display: block;
+    }
+    .story-acc-panel p {
+      margin: 0 0 1rem;
+      max-width: 68ch;
+    }
+    .story-acc-panel p:last-child {
+      margin-bottom: 0;
+    }
+    .story-acc-photo {
+      margin-top: 1.25rem;
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid rgba(27, 21, 18, 0.1);
+    }
+
+    @media (max-width: 860px) {
+      .about-hero {
+        grid-template-columns: 1fr;
+        padding: 6.8rem 1.25rem 3.5rem;
+      }
+      .about-spaces {
+        padding: 3.5rem 1.25rem;
+      }
+      .spaces-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-archive {
+        padding: 3.75rem 1.25rem 4.25rem;
+      }
+      .story-acc-panel {
+        padding-left: 0;
+      }
     }
   </style>
 </head>
-<body class="page-story">
+<body class="page-story about-page">
 
-  <!-- =========================================================================
-       STICKY MINIMALIST NAVIGATION BAR
-       ========================================================================= -->
-  <header id="siteHeader" class="site-header scrolled" role="banner" style="background-color: rgba(251, 248, 242, 0.96); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(10, 77, 52, 0.08); box-shadow: 0 4px 24px rgba(52, 30, 21, 0.08);">
+  <!-- Minimal Sticky Header -->
+  <header id="siteHeader" class="site-header scrolled" role="banner" style="background-color: rgba(246, 241, 231, 0.98); border-bottom: 1px solid rgba(18, 42, 31, 0.1); box-shadow: none;">
     <div class="nav-container">
-      
-      <!-- Brand Wordmark -->
       <a href="/" class="nav-brand" aria-label="SBC — Section-B Coffee Home">
-        <span class="nav-logo-bold" style="color: var(--color-espresso); text-shadow: none;">SBC</span>
-        <span class="nav-brand-sep" style="color: var(--color-caramel);" aria-hidden="true">/</span>
-        <span class="nav-logo-sub" style="color: var(--color-forest); text-shadow: none;">SECTION-B COFFEE</span>
+        <span class="nav-logo-bold" style="color: #1B1512; text-shadow: none;">SBC</span>
+        <span class="nav-brand-sep" style="color: #0D4B32;" aria-hidden="true">/</span>
+        <span class="nav-logo-sub" style="color: #0D4B32; text-shadow: none;">SECTION-B COFFEE</span>
       </a>
 
-      <!-- 4 Curated Anchors -->
       <nav class="nav-menu" aria-label="Primary Navigation">
-        <a href="/story" class="nav-link active" style="color: var(--color-caramel); font-weight: 800;">Story</a>
-        <a href="/#menu" class="nav-link" style="color: var(--color-espresso); text-shadow: none;">Menu</a>
-        <a href="/journal" class="nav-link" style="color: var(--color-espresso); text-shadow: none;">Journal</a>
-        <a href="/#campuses" class="nav-link" style="color: var(--color-espresso); text-shadow: none;">Campuses</a>
+        <a href="/story" class="nav-link active" style="color: #0D4B32; font-weight: 700;">About</a>
+        <a href="/#menu" class="nav-link" style="color: #1B1512; text-shadow: none;">Menu</a>
+        <a href="/journal" class="nav-link" style="color: #1B1512; text-shadow: none;">Journal</a>
+        <a href="/#campuses" class="nav-link" style="color: #1B1512; text-shadow: none;">Campuses</a>
       </nav>
 
-      <!-- Right: Order Online Dropdown + Mobile Toggle -->
       <div class="nav-actions">
         <div class="nav-order-dropdown" id="navOrderDropdown">
           <button type="button" class="nav-order-trigger" id="navOrderBtn" aria-expanded="false" aria-haspopup="true">
@@ -300,7 +339,6 @@
           </button>
           <div class="nav-order-popover" id="navOrderPopover" role="menu" aria-hidden="true">
             <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-popover-item" role="menuitem">
-              <span class="popover-icon">🍽️</span>
               <div class="popover-meta">
                 <span class="popover-title">Zomato · Indirapuram</span>
                 <small class="popover-sub">Niti Khand-1 · Fresh Brews &amp; Bakes</small>
@@ -308,7 +346,6 @@
               <span class="popover-arrow">↗</span>
             </a>
             <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-popover-item" role="menuitem">
-              <span class="popover-icon">🍽️</span>
               <div class="popover-meta">
                 <span class="popover-title">Zomato · Rajendra Nagar</span>
                 <small class="popover-sub">Sahibabad · Express Bar &amp; Kitchen</small>
@@ -317,10 +354,9 @@
             </a>
             <div class="nav-popover-divider"></div>
             <a href="/download-menu" class="nav-popover-item" role="menuitem">
-              <span class="popover-icon">📥</span>
               <div class="popover-meta">
                 <span class="popover-title">Official Menu (PDF)</span>
-                <small class="popover-sub">Direct Download · 44.95 MB</small>
+                <small class="popover-sub">Direct Download</small>
               </div>
               <span class="popover-arrow">↓</span>
             </a>
@@ -328,12 +364,11 @@
         </div>
 
         <button id="mobileMenuBtn" class="mobile-toggle-btn" aria-label="Toggle navigation drawer" aria-expanded="false">
-          <span class="hamburger-bar" style="background-color: var(--color-espresso);"></span>
-          <span class="hamburger-bar" style="background-color: var(--color-espresso);"></span>
-          <span class="hamburger-bar" style="background-color: var(--color-espresso);"></span>
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
         </button>
       </div>
-
     </div>
   </header>
 
@@ -349,426 +384,336 @@
     </div>
     <nav class="drawer-links" aria-label="Mobile Menu Links">
       <a href="/" class="drawer-link">Home</a>
-      <a href="/story" class="drawer-link" style="color: var(--color-caramel); font-weight: 800;">Our Story</a>
-      <a href="/#menu" class="drawer-link">Menu Signatures</a>
-      <a href="/journal" class="drawer-link">Journal &amp; Dispatches</a>
-      <a href="/#gallery" class="drawer-link">Community Gallery</a>
-      <a href="/#alumni" class="drawer-link">Alumni Reviews</a>
-      <a href="/#campuses" class="drawer-link">Our Campuses</a>
+      <a href="/story" class="drawer-link" style="color: #0D4B32; font-weight: 800;">About</a>
+      <a href="/#menu" class="drawer-link">Menu</a>
+      <a href="/journal" class="drawer-link">Journal</a>
+      <a href="/#campuses" class="drawer-link">Campuses</a>
     </nav>
     <div class="drawer-delivery">
-      <p class="drawer-delivery-title">ORDER DOORSTEP CRAFT</p>
+      <p class="drawer-delivery-title">ORDER ON ZOMATO</p>
       <div class="drawer-delivery-grid">
         <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
-          <span>🍽️ Zomato · Indirapuram</span>
+          <span>Zomato · Indirapuram</span>
         </a>
         <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
-          <span>🍽️ Zomato · Rajendra Nagar</span>
+          <span>Zomato · Rajendra Nagar</span>
         </a>
       </div>
     </div>
   </aside>
 
-  <!-- =========================================================================
-       HERO BANNER
-       ========================================================================= -->
-  <section class="story-hero-section">
-    <img src="/coffee-heritage-1670.jpg" alt="Section-B Archival History" class="story-hero-bg">
-    <div class="story-hero-vignette"></div>
-    <div class="story-hero-content">
-      <div class="story-badge">
-        <span>✏️ THE ARCHIVAL CHRONICLE</span>
-        <span>·</span>
-        <span>DESK 14 TO SANCTUARY</span>
-      </div>
-      <h1 class="story-hero-title">Born in Section-B. <span>Crafted Without Pretension.</span></h1>
-      <p class="story-hero-lead">
-        In October 2021, two friends sat at the back of Classroom Desk 14, tired of burnt commercial chains and pretentious specialty snobbery. We daydreamed about a cafe that treated extraction as a joyful science and hospitality as genuine sanctuary.
-      </p>
-      <div class="story-stats-grid">
-        <div class="story-stat-box">
-          <span class="stat-val">2021</span>
-          <span class="stat-label">Founded</span>
-        </div>
-        <div class="story-stat-box">
-          <span class="stat-val">1670 AD</span>
-          <span class="stat-label">Origin Heritage</span>
-        </div>
-        <div class="story-stat-box">
-          <span class="stat-val">204°C</span>
-          <span class="stat-label">First Crack Roast</span>
-        </div>
-        <div class="story-stat-box">
-          <span class="stat-val">9.2 Bar</span>
-          <span class="stat-label">Slow Bar Dial-In</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       CHAPTER NARRATIVE
-       ========================================================================= -->
-  <main class="story-content-wrap">
-
-    <!-- CHAPTER 01 -->
-    <article class="story-chapter" id="chapter1">
-      <div class="chapter-tag">CHAPTER 01 · OCTOBER 2021</div>
-      <h2 class="chapter-title">The Daydream at Desk 14: Escaping the Rote Curriculum</h2>
-      
-      <div class="chapter-lead-quote">
-        "While the lecture moved through textbook chemistry formulas, we were sketching portafilter pressure hydraulics and sucrose caramelization curves in our notebook margins."
-      </div>
-
-      <div class="chapter-prose">
-        <p>
-          Section-B wasn’t conceived in a venture capitalist boardroom or an upscale design studio. It was born at <strong>Desk 14 in Section-B</strong> of a Delhi college lecture hall in October 2021.
+  <main>
+    <!-- 1. Editorial Split Hero -->
+    <section class="about-hero" aria-label="About Section-B Coffee">
+      <div>
+        <div class="about-eyebrow">About Section-B Coffee · Est. 2021</div>
+        <h1 class="about-title">Built around the cup, <em>not the hype.</em></h1>
+        <p class="about-lead">
+          Started by two co-founders with a simple idea: serve honest, carefully roasted specialty coffee in spaces where people actually want to sit, read, and stay awhile.
         </p>
-        <p>
-          Our two co-founders and their close circle found themselves caught between two extremes in the Indian coffee landscape: on one side, massive multinational chains serving over-extracted, hyper-sweetened commodity coffee with zero bean traceability; on the other side, third-wave specialty roasteries that felt intimidating, clinical, and pretentious for anyone who didn’t speak fluent barista jargon.
-        </p>
-        <p>
-          We asked a simple question that became our permanent north star: <em>Why can’t world-class specialty coffee be as welcoming as your high-school classroom common room?</em>
-        </p>
-      </div>
-
-      <div class="chapter-media-box">
-        <video autoplay muted loop playsinline preload="metadata">
-          <source src="/videos/student-reach.mp4" type="video/mp4">
-        </video>
-        <div class="chapter-caption">
-          <span>✏️</span>
-          <span>Archival Recording: Classroom Desk 14, where extraction math was daydreamed on ruled notebooks.</span>
+        <div class="about-actions">
+          <a href="#team" class="about-btn-primary">Meet the team</a>
+          <button type="button" class="about-btn-link" id="openCoffeeStoryBtn">Read our coffee story →</button>
+        </div>
+        <div class="about-meta-line">
+          <div><strong>2 Cafes</strong>Indirapuram &amp; Rajendra Nagar</div>
+          <div><strong>2 Co-Founders</strong>Seven people on the core team</div>
+          <div><strong>Daily</strong>Open till 11:00 PM</div>
         </div>
       </div>
 
-      <div class="chapter-highlight-grid">
-        <div class="chapter-highlight-card">
-          <h4>No Pretentious Jargon</h4>
-          <p>We explain origin, acidity, and processing methods in plain, friendly English that invites questions rather than intimidating guests.</p>
-        </div>
-        <div class="chapter-highlight-card">
-          <h4>Study-First Ergonomics</h4>
-          <p>Every table at our sanctuaries features power outlets, natural oak grain, comfortable seating, and ambient acoustics suited for deep work.</p>
-        </div>
-        <div class="chapter-highlight-card">
-          <h4>Collegiate Culture</h4>
-          <p>Section-B honours the energy of school and college friendships — unpretentious, collaborative, and endlessly curious.</p>
-        </div>
-      </div>
+      <figure class="about-hero-media">
+        <img src="/storefront.jpg" alt="Section-B Coffee exterior storefront" class="about-hero-photo">
+        <figcaption class="about-hero-caption">Section-B Coffee storefront · Ghaziabad, Delhi-NCR</figcaption>
+      </figure>
+    </section>
 
-      <div class="school-stamp stamp-pinned" aria-hidden="true">
-        <div class="stamp-border">
-          <span class="stamp-title">CLASS OF '21</span>
-          <span class="stamp-sub">DESK 14 CERTIFIED</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- CHAPTER 02 -->
-    <article class="story-chapter" id="chapter2">
-      <div class="chapter-tag">CHAPTER 02 · 1670 HERITAGE & TERROIR</div>
-      <h2 class="chapter-title">The Seven Smuggled Seeds: Tracing Western Ghats Provenance</h2>
-      
-      <div class="chapter-lead-quote">
-        "India's coffee history didn't start with corporate imports. It began in 1670 with seven smuggled seeds hidden across a pilgrim's chest into the misty Baba Budan Hills."
-      </div>
-
-      <div class="chapter-prose">
-        <p>
-          To roast extraordinary coffee, we had to go back to where Indian specialty coffee originated. In 1670 AD, the legendary Sufi saint <strong>Baba Budan</strong> journeyed on a pilgrimage through Yemen. Deeply moved by the aromatic clarity of Coffea Arabica, and knowing the Ottoman Empire strictly forbade exporting raw beans, he wrapped seven viable seeds around his waist.
-        </p>
-        <p>
-          He planted those seven seeds in the fertile volcanic red soils of the Chandragiri range in Chikmagalur, Karnataka. Today, that mountain range bears his name: the <strong>Baba Budan Giri Hills</strong>.
-        </p>
-        <p>
-          Unlike industrial coffee plantations around the globe, Indian specialty Arabica is grown entirely under <strong>biodiverse double canopy shade</strong>. High-altitude silver oak, wild jackfruit, and black pepper vines filter the tropical sun, allowing coffee cherries to ripen at 1,200 meters elevation across 9 unhurried months. The result is an estate cup with naturally sweet sucrose, low bitterness, and wild chocolate-toffee notes.
-        </p>
-      </div>
-
-      <div class="chapter-media-box">
-        <img src="/coffee-heritage-1670.jpg" alt="Botanical exploration map of Baba Budan Hills 1670" loading="lazy">
-        <div class="chapter-caption">
-          <span>⚜️</span>
-          <span>Archival Botanical Map: Baba Budan Hills Chikmagalur lot heritage, preserved at Section-B roastery library.</span>
-        </div>
-      </div>
-
-      <div class="chapter-highlight-grid">
-        <div class="chapter-highlight-card">
-          <h4>1,200m High Elevation</h4>
-          <p>Slow cherry maturation yields denser beans with complex natural sugar concentration and delicate floral aromatics.</p>
-        </div>
-        <div class="chapter-highlight-card">
-          <h4>Double Canopy Shade</h4>
-          <p>Native Western Ghats trees protect soil microbiology and foster sweet, balanced acidity without chemical fertilizers.</p>
-        </div>
-        <div class="chapter-highlight-card">
-          <h4>Direct Farm Partnerships</h4>
-          <p>We work directly with multigenerational estate growers in Chikmagalur and Coorg, ensuring living wages and lot traceability.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- CHAPTER 03 -->
-    <article class="story-chapter" id="chapter3">
-      <div class="chapter-tag">CHAPTER 03 · ROAST CHEMISTRY</div>
-      <h2 class="chapter-title">The 204°C First Crack: Sweetness Over Scorched Ash</h2>
-      
-      <div class="chapter-lead-quote">
-        "Anyone can roast coffee dark until it tastes like liquid barbecue coal. It takes precision thermochemistry to stop the drum at 204°C and keep the toffee intact."
-      </div>
-
-      <div class="chapter-prose">
-        <p>
-          Commercial coffee roasters often hide low-grade beans by incinerating them into deep Italian or French roasts past 225°C. At that temperature, all natural bean sugars are carbonized into harsh ash and smoky bitterness, forcing consumers to mask the taste with excess sugar and artificial syrups.
-        </p>
-        <p>
-          At Section-B, our roasting philosophy is strictly centered on <strong>sweetness preservation</strong>. We roast in small 12kg precision drum batches. As the drum hits 198°C, the moisture inside the cellular matrix rapidly expands until the beans pop like popcorn — the critical event known in specialty roasting as <em>First Crack</em>.
-        </p>
-        <p>
-          Rather than letting the roast run wild into second crack, our roastmaster arrests the drum at exactly <strong>204°C</strong> with immediate ambient air cooling. This freezes the Maillard reactions at peak sucrose caramelization, locking in notes of Belgian speculoos, hazelnut praline, and dark cacao.
-        </p>
-      </div>
-
-      <div class="chapter-media-box">
-        <video autoplay muted loop playsinline preload="metadata">
-          <source src="/videos/beans-roast-clip.mp4" type="video/mp4">
-        </video>
-        <div class="chapter-caption">
-          <span>🔥</span>
-          <span>Small-Batch Roasting Drum: Cooling tray discharge at 204°C first crack alchemy.</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- CHAPTER 04 -->
-    <article class="story-chapter" id="chapter4">
-      <div class="chapter-tag">CHAPTER 04 · BARISTA HYDRAULICS</div>
-      <h2 class="chapter-title">9.2-Bar Espresso Hydraulics &amp; The Mascot Meltdown</h2>
-      
-      <div class="chapter-lead-quote">
-        "A bottomless portafilter never lies. 18 grams in, 36 grams out in 27 seconds of golden tiger-stripe crema."
-      </div>
-
-      <div class="chapter-prose">
-        <p>
-          Behind our slow-bars, extraction is calibrated every morning before the doors open. We dial in temperature-stable dual boilers to 93°C water and 9.2-bar extraction pressure. Using precision 18-gram VST baskets and WDT needle distribution, our baristas eliminate micro-channeling for a syrupy, full-bodied extraction that coats the palate.
-        </p>
-        <p>
-          It was during an experimental summer slow-bar session in 2022 that our baristas created what would become our signature icon: the <strong>Sculpted Teddy Bear Latte</strong>. Handcrafting chilled double ristretto espresso into our collegiate mascot bear and placing it inside warm condensed milk and velvety steamed oat milk created an interactive, slowly melting dessert ritual loved across the NCR.
-        </p>
-      </div>
-
-      <div class="chapter-media-box">
-        <video autoplay muted loop playsinline preload="metadata">
-          <source src="/videos/espresso-pour-clip.mp4" type="video/mp4">
-        </video>
-        <div class="chapter-caption">
-          <span>☕</span>
-          <span>Bottomless Extraction: 9.2-bar dialed single-origin Chikmagalur extraction bloom.</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- CHAPTER 05 -->
-    <article class="story-chapter" id="chapter5">
-      <div class="chapter-tag">CHAPTER 05 · NEIGHBORHOOD SANCTUARIES</div>
-      <h2 class="chapter-title">Indirapuram &amp; Rajendra Nagar: Sanctuaries for the Curious</h2>
-      
-      <div class="chapter-prose">
-        <p>
-          Today, Section-B Coffee welcomes hundreds of daily regulars across our two flagship campuses in Ghaziabad &amp; Delhi NCR:
-        </p>
-        <ul>
-          <li><strong>Indirapuram Flagship Sanctuary:</strong> 854, Niti Khand-1 · Open 12:00 PM – 11:00 PM for late-night laptop study sessions, acoustic jams, and weekend cold brew meetups.</li>
-          <li><strong>Rajendra Nagar Sanctuary:</strong> Sector 5, Sahibabad · Open 11:00 AM – 11:00 PM with leafy sunlit windows, fresh sourdough toasties, and slow-bar pourovers.</li>
-        </ul>
-        <p>
-          Whether you visit for an 18-hour cold brew on your Sunday morning 5K run debrief, or settle into a corner booth with your laptop until 11 PM, Section-B is your campus away from campus. Welcome to Section-B.
-        </p>
-      </div>
-    </article>
-
-    <!-- LEADERSHIP & CORE TEAM (7 PROFILES) -->
-    <section id="team" class="team-section" style="margin: 3.5rem -1.5rem 2rem; border-radius: 22px; padding-left: 1.5rem; padding-right: 1.5rem;" aria-label="Leadership and Core Team">
-      <header class="team-header">
-        <span class="team-eyebrow-pill">✦ About The Team · Desk 14</span>
-        <h2 class="team-section-title">The Seven Minds Behind Section-B</h2>
-        <p class="team-section-subtitle">
-          Built from a shared back-bench conviction into a craft coffee house. Hover any portrait to reveal and copy their direct Section-B email.
-        </p>
-        <div class="team-cofounder-strip">
-          <span class="team-cofounder-dot" aria-hidden="true"></span>
-          <span>Founded by Two Co-Founders · Est. 2021</span>
-        </div>
-      </header>
-
-      <div class="team-grid team-grid--exec">
-        <article class="team-card" role="button" tabindex="0" data-copy-email="jatin@sectionbcoffee.com" aria-label="Jatin Tomar, CEO — click to copy jatin@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">01</span>
-            <span class="team-monogram-mark">JT</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Jatin Tomar monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">jatin@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
+    <!-- 2. Equal-Size 7-Member Leadership & Core Team -->
+    <section id="team" class="team-section" aria-label="Leadership and Core Team">
+      <div class="container">
+        <header class="team-header">
+          <span class="team-eyebrow-pill">The People</span>
+          <h2 class="team-section-title" style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.2rem);">Seven people running <span style="white-space: nowrap;">Section-B.</span></h2>
+          <p class="team-section-subtitle">
+            Hover any profile card to reveal the direct email address and click to copy it to your clipboard.
+          </p>
+          <div class="team-cofounder-strip">
+            <span class="team-cofounder-dot" aria-hidden="true"></span>
+            <span>Founded by two co-founders · Est. 2021</span>
           </div>
-          <div class="team-card-body">
-            <span class="team-role-badge">Chief Executive Officer · CEO</span>
-            <h3 class="team-member-name">Jatin Tomar</h3>
-            <p class="team-member-email">jatin@sectionbcoffee.com</p>
+        </header>
+
+        <div class="team-grid-unified">
+          <article class="team-card" role="button" tabindex="0" data-copy-email="jatin@sectionbcoffee.com" aria-label="Jatin Tomar, CEO — click to copy jatin@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">01</span>
+              <span class="team-monogram-plate" aria-hidden="true">JT</span>
+              <img src="" alt="Jatin Tomar black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">jatin@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">CEO</span>
+              <h3 class="team-member-name">Jatin Tomar</h3>
+              <p class="team-member-email">jatin@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="prince@sectionbcoffee.com" aria-label="Prince Malik, Legal Head — click to copy prince@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">02</span>
+              <span class="team-monogram-plate" aria-hidden="true">PM</span>
+              <img src="" alt="Prince Malik black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">prince@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">Legal Head</span>
+              <h3 class="team-member-name">Prince Malik</h3>
+              <p class="team-member-email">prince@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="rachit@sectionbcoffee.com" aria-label="Rachit Malik, Tech Head — click to copy rachit@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">03</span>
+              <span class="team-monogram-plate" aria-hidden="true">RM</span>
+              <img src="" alt="Rachit Malik black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">rachit@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">Tech Head</span>
+              <h3 class="team-member-name">Rachit Malik</h3>
+              <p class="team-member-email">rachit@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivamm@sectionbcoffee.com" aria-label="Shivam Malik, Leadership & Core Team — click to copy shivamm@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">04</span>
+              <span class="team-monogram-plate" aria-hidden="true">SM</span>
+              <img src="" alt="Shivam Malik black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivamm@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivam Malik</h3>
+              <p class="team-member-email">shivamm@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivamd@sectionbcoffee.com" aria-label="Shivam Dhama, Leadership & Core Team — click to copy shivamd@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">05</span>
+              <span class="team-monogram-plate" aria-hidden="true">SD</span>
+              <img src="" alt="Shivam Dhama black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivamd@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivam Dhama</h3>
+              <p class="team-member-email">shivamd@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="arpit@sectionbcoffee.com" aria-label="Arpit Malik, Leadership & Core Team — click to copy arpit@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">06</span>
+              <span class="team-monogram-plate" aria-hidden="true">AM</span>
+              <img src="" alt="Arpit Malik black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">arpit@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Arpit Malik</h3>
+              <p class="team-member-email">arpit@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivesh@sectionbcoffee.com" aria-label="Shivesh Tomar, Leadership & Core Team — click to copy shivesh@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">07</span>
+              <span class="team-monogram-plate" aria-hidden="true">ST</span>
+              <img src="" alt="Shivesh Tomar black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivesh@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivesh Tomar</h3>
+              <p class="team-member-email">shivesh@sectionbcoffee.com</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real Spaces (Indirapuram & Rajendra Nagar) -->
+    <section class="about-spaces" aria-label="Our Cafes">
+      <div class="about-section-head">
+        <div>
+          <div class="about-eyebrow" style="margin-bottom: 0.45rem;">Our Spaces</div>
+          <h2 class="about-h2">Two neighborhood cafes.</h2>
+        </div>
+        <p class="about-sub-note">Real tables, dependable espresso, WiFi that holds up, and fresh bakes every morning.</p>
+      </div>
+
+      <div class="spaces-grid">
+        <article class="space-card">
+          <img src="/assets/sbc-interior-2.jpg" alt="Section-B Coffee Indirapuram cafe interior" loading="lazy" decoding="async">
+          <div class="space-card-body">
+            <h3>Indirapuram</h3>
+            <p>854, Niti Khand-1, Indirapuram, Ghaziabad · Open daily 12:00 PM – 11:00 PM</p>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link">Order on Zomato ↗</a>
           </div>
         </article>
 
-        <article class="team-card" role="button" tabindex="0" data-copy-email="prince@sectionbcoffee.com" aria-label="Prince Malik, Legal Head — click to copy prince@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">02</span>
-            <span class="team-monogram-mark">PM</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Prince Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">prince@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge">Legal Head</span>
-            <h3 class="team-member-name">Prince Malik</h3>
-            <p class="team-member-email">prince@sectionbcoffee.com</p>
-          </div>
-        </article>
-
-        <article class="team-card" role="button" tabindex="0" data-copy-email="rachit@sectionbcoffee.com" aria-label="Rachit Malik, Tech Head — click to copy rachit@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">03</span>
-            <span class="team-monogram-mark">RM</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Rachit Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">rachit@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge">Tech Head</span>
-            <h3 class="team-member-name">Rachit Malik</h3>
-            <p class="team-member-email">rachit@sectionbcoffee.com</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="team-grid team-grid--core">
-        <article class="team-card" role="button" tabindex="0" data-copy-email="shivamm@sectionbcoffee.com" aria-label="Shivam Malik, Leadership & Core Team — click to copy shivamm@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">04</span>
-            <span class="team-monogram-mark">SM</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Shivam Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">shivamm@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
-            <h3 class="team-member-name">Shivam Malik</h3>
-            <p class="team-member-email">shivamm@sectionbcoffee.com</p>
-          </div>
-        </article>
-
-        <article class="team-card" role="button" tabindex="0" data-copy-email="shivamd@sectionbcoffee.com" aria-label="Shivam Dhama, Leadership & Core Team — click to copy shivamd@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">05</span>
-            <span class="team-monogram-mark">SD</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Shivam Dhama monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">shivamd@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
-            <h3 class="team-member-name">Shivam Dhama</h3>
-            <p class="team-member-email">shivamd@sectionbcoffee.com</p>
-          </div>
-        </article>
-
-        <article class="team-card" role="button" tabindex="0" data-copy-email="arpit@sectionbcoffee.com" aria-label="Arpit Malik, Leadership & Core Team — click to copy arpit@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">06</span>
-            <span class="team-monogram-mark">AM</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Arpit Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">arpit@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
-            <h3 class="team-member-name">Arpit Malik</h3>
-            <p class="team-member-email">arpit@sectionbcoffee.com</p>
-          </div>
-        </article>
-
-        <article class="team-card" role="button" tabindex="0" data-copy-email="shivesh@sectionbcoffee.com" aria-label="Shivesh Tomar, Leadership & Core Team — click to copy shivesh@sectionbcoffee.com">
-          <div class="team-portrait-frame">
-            <span class="team-index-mark">07</span>
-            <span class="team-monogram-mark">ST</span>
-            <img src="/assets/team/portrait-bw.svg" alt="Shivesh Tomar monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
-            <div class="team-copy-overlay" aria-hidden="true">
-              <span class="team-copy-email-text">shivesh@sectionbcoffee.com</span>
-              <span class="team-copy-cta">Copy</span>
-            </div>
-          </div>
-          <div class="team-card-body">
-            <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
-            <h3 class="team-member-name">Shivesh Tomar</h3>
-            <p class="team-member-email">shivesh@sectionbcoffee.com</p>
+        <article class="space-card">
+          <img src="/interior.jpg" alt="Section-B Coffee Rajendra Nagar emerald-tiled counter" loading="lazy" decoding="async">
+          <div class="space-card-body">
+            <h3>Rajendra Nagar</h3>
+            <p>Sector 5, Dr. Zakir Hussain Marg, Sahibabad, Ghaziabad · Open daily 11:00 AM – 11:00 PM</p>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link">Order on Zomato ↗</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- STORY CTA FOOTER -->
-    <div class="story-navigation-footer">
-      <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--color-espresso); margin: 0 0 0.5rem;">Experience the Section-B Ritual</h3>
-      <p style="color: #6E5C54; font-size: 1.05rem; margin: 0 auto; max-width: 600px;">Explore what we brew and bake, browse dispatches on our journal, or find your way to our nearest sanctuary.</p>
-      <div class="story-cta-btns">
-        <a href="/#menu" class="btn btn-primary" style="background: var(--color-forest); color: #FFF; padding: 0.8rem 1.75rem; border-radius: 999px; text-decoration: none; font-weight: 700;">Explore The Menu →</a>
-        <a href="/journal" class="btn btn-secondary" style="background: #FAF8F2; border: 2px solid var(--color-espresso); color: var(--color-espresso); padding: 0.8rem 1.75rem; border-radius: 999px; text-decoration: none; font-weight: 700;">Read The Journal 📖</a>
-        <a href="/download-menu" class="btn" style="background: var(--color-caramel); color: #FFF; padding: 0.8rem 1.75rem; border-radius: 999px; text-decoration: none; font-weight: 700;">Download Official Menu (PDF) 📥</a>
+    <!-- 4. Optional On-Demand Coffee Story Archive (Collapsed by Default) -->
+    <section id="coffee-story" class="story-archive" aria-label="Optional Coffee Story Archive">
+      <div class="story-archive-head">
+        <div class="about-eyebrow" style="margin-bottom: 0.5rem;">Coffee Story · Optional Read</div>
+        <h2 class="about-h2">Curious how we roast and source?</h2>
+        <p class="about-sub-note" style="margin: 0.75rem auto 0; max-width: 480px;">
+          Select any chapter below to expand the story behind our coffee.
+        </p>
       </div>
-    </div>
 
+      <div class="story-accordion" id="coffeeStoryAccordion">
+        <div class="story-acc-item">
+          <button type="button" class="story-acc-trigger" aria-expanded="false">
+            <span class="story-acc-num">01</span>
+            <span class="story-acc-title">How Desk 14 began (October 2021)</span>
+            <span class="story-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="story-acc-panel">
+            <p>
+              Section-B began at Desk 14 of a college lecture hall in October 2021. Our two co-founders wanted an alternative between bitter commercial chains and intimidating specialty coffee bars — a place serving carefully sourced coffee without the jargon.
+            </p>
+            <p>
+              That classroom bench became the blueprint for how our cafes feel today: welcoming tables, honest recipes, and unhurried time for anyone working, reading, or catching up with friends.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-acc-item">
+          <button type="button" class="story-acc-trigger" aria-expanded="false">
+            <span class="story-acc-num">02</span>
+            <span class="story-acc-title">Baba Budan Giri &amp; Western Ghats Arabica</span>
+            <span class="story-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="story-acc-panel">
+            <p>
+              India’s specialty coffee heritage traces back to 1670 in the Baba Budan Giri hills of Chikmagalur, Karnataka. Grown beneath native silver oak, jackfruit, and pepper canopies around 1,200–1,450m elevation, shade-grown Arabica matures slowly and develops natural chocolate, toffee, and nutty sweetness.
+            </p>
+            <img src="/coffee-heritage-1670.jpg" alt="Botanical map of Baba Budan Giri coffee heritage" class="story-acc-photo" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="story-acc-item">
+          <button type="button" class="story-acc-trigger" aria-expanded="false">
+            <span class="story-acc-num">03</span>
+            <span class="story-acc-title">Small-batch roasting at 204°C</span>
+            <span class="story-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="story-acc-panel">
+            <p>
+              Rather than roasting dark to hide defects, we pull our medium roast curves right around first crack (204°C). That preserves caramel sweetness, cacao warmth, and gentle acidity without harsh bitterness — whether served over ice in a cold brew or paired with textured milk.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-acc-item">
+          <button type="button" class="story-acc-trigger" aria-expanded="false">
+            <span class="story-acc-num">04</span>
+            <span class="story-acc-title">Brewing standards &amp; daily craft</span>
+            <span class="story-acc-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="story-acc-panel">
+            <p>
+              Every espresso shot is weighed and pulled on calibrated 9.2-bar groups, cold brews steep for 18 hours for clean smoothness, and pastries and sourdough toasties are prepped fresh daily across Indirapuram and Rajendra Nagar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- =========================================================================
-       FOOTER
-       ========================================================================= -->
-  <footer class="site-footer" style="background: #1C120C; color: #FAF8F2; padding: 4rem 2rem 2rem;">
+  <!-- Minimal Dark Footer -->
+  <footer class="site-footer" style="background: #17120E; color: #F4F0E8; padding: 3.5rem 2rem 2rem;">
     <div class="container" style="max-width: 1200px; margin: 0 auto; text-align: center;">
-      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 1.5rem;">
-        <span style="font-size: 1.8rem; font-weight: 800; color: #FFF;">SBC</span>
-        <span style="color: var(--color-caramel);">/</span>
-        <span style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.14em; color: #4ADE80;">SECTION-B COFFEE</span>
+      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 1rem;">
+        <span style="font-size: 1.5rem; font-weight: 800; color: #FFF;">SBC</span>
+        <span style="color: #8CA89A;">/</span>
+        <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: #9AC4B0;">SECTION-B COFFEE</span>
       </div>
-      <p style="color: rgba(255,255,255,0.7); max-width: 520px; margin: 0 auto 2rem; font-size: 0.95rem;">
-        Specialty coffee roasters &amp; collegiate study sanctuaries in Delhi NCR. Single-origin Arabica, 204°C micro roasts, and zero pretension.
-      </p>
-      <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; font-size: 0.88rem; font-weight: 700;">
-        <a href="/" style="color: rgba(255,255,255,0.85); text-decoration: none;">Home</a>
-        <a href="/story" style="color: var(--color-caramel); text-decoration: none;">Our Story</a>
-        <a href="/#menu" style="color: rgba(255,255,255,0.85); text-decoration: none;">Menu</a>
-        <a href="/journal" style="color: rgba(255,255,255,0.85); text-decoration: none;">The Journal</a>
-        <a href="/#campuses" style="color: rgba(255,255,255,0.85); text-decoration: none;">Campuses</a>
-        <a href="/download-menu" style="color: rgba(255,255,255,0.85); text-decoration: none;">Download Menu PDF</a>
+      <div style="display: flex; justify-content: center; gap: 1.75rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; font-size: 0.84rem; font-weight: 600;">
+        <a href="/" style="color: rgba(244,240,232,0.8); text-decoration: none;">Home</a>
+        <a href="/story" style="color: #E8C98F; text-decoration: none;">About</a>
+        <a href="/#menu" style="color: rgba(244,240,232,0.8); text-decoration: none;">Menu</a>
+        <a href="/journal" style="color: rgba(244,240,232,0.8); text-decoration: none;">Journal</a>
+        <a href="/#campuses" style="color: rgba(244,240,232,0.8); text-decoration: none;">Campuses</a>
       </div>
-      <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.5);">
-        © 2021–2026 Section-B Coffee (SBC). All rights reserved. · <span id="stealthAdminTrigger" style="cursor: pointer;">Built at Desk 14</span>.
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem; font-size: 0.76rem; color: rgba(244,240,232,0.48);">
+        © 2021–2026 Section-B Coffee (SBC). All rights reserved.
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="/script.js?v=10"></script>
+  <script src="/script.js?v=11" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.story-acc-item');
+      items.forEach((item) => {
+        const trigger = item.querySelector('.story-acc-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      const openBtn = document.getElementById('openCoffeeStoryBtn');
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          const archive = document.getElementById('coffee-story');
+          if (archive) archive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const first = items[0];
+          if (first && !first.classList.contains('is-open')) {
+            first.classList.add('is-open');
+            first.querySelector('.story-acc-trigger')?.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
