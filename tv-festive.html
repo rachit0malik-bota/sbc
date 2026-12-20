@@ -102,7 +102,7 @@
         rgba(255, 255, 255, 0) 100%
       );
       transform: skewX(-18deg) translate3d(-12vw, 0, 0);
-      animation: sunSweep 11s ease-in-out infinite;
+      animation: sunSweep 14s ease-in-out infinite;
     }
     @keyframes sunSweep {
       0%, 100% { transform: skewX(-18deg) translate3d(-12vw, 0, 0); opacity: 0.45; }
@@ -336,7 +336,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.75s var(--ease), visibility 0.75s var(--ease);
+      transition: opacity 0.95s var(--ease), visibility 0.95s var(--ease);
     }
     .clip.is-active {
       opacity: 1;
@@ -433,13 +433,13 @@
       background: linear-gradient(90deg, transparent, var(--berry), var(--gold), var(--emerald), transparent);
     }
 
-    /* ── Main Hero Drink Stage (BIGGER Products!) ── */
+    /* ── Main Hero Drink Stage (Smaller refined text, HUGE hero cup!) ── */
     .drink-copy {
       position: absolute;
-      left: 5vw;
+      left: 4.8vw;
       top: 52%;
-      width: 39vw;
-      max-width: 740px;
+      width: 28vw;
+      max-width: 540px;
       transform: translate3d(0, -50%, 0);
       z-index: 28;
       pointer-events: none;
@@ -448,88 +448,88 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.7vw;
-      margin-bottom: 1.5vh;
+      gap: 0.55vw;
+      margin-bottom: 1.3vh;
     }
     .must-try-ribbon {
       display: inline-flex;
       align-items: center;
-      gap: 0.35vw;
-      padding: 0.58vh 1.1vw;
+      gap: 0.3vw;
+      padding: 0.45vh 0.85vw;
       border-radius: 999px;
       background: var(--berry);
       color: #FFFDF8;
-      font-size: clamp(10px, 0.85vw, 15px);
+      font-size: clamp(9px, 0.72vw, 13px);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(168, 35, 46, 0.28);
+      box-shadow: 0 6px 16px rgba(168, 35, 46, 0.24);
       transform: rotate(-1.5deg);
-      animation: badgeGlow 2.4s ease-in-out infinite;
+      animation: badgeGlow 3.2s ease-in-out infinite;
     }
     .must-try-ribbon.is-hidden { display: none; }
-    .must-try-ribbon.is-winter { background: var(--emerald); box-shadow: 0 8px 20px rgba(10, 77, 52, 0.24); }
+    .must-try-ribbon.is-winter { background: var(--emerald); box-shadow: 0 6px 16px rgba(10, 77, 52, 0.22); }
     @keyframes badgeGlow {
       0%, 100% { transform: rotate(-1.5deg) scale(1); }
-      50% { transform: rotate(-0.5deg) scale(1.05); }
+      50% { transform: rotate(-0.5deg) scale(1.04); }
     }
     .drink-cat-badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.55vh 1vw;
+      padding: 0.42vh 0.82vw;
       border-radius: 999px;
-      border: 1.5px solid rgba(10, 77, 52, 0.28);
-      background: rgba(255, 253, 248, 0.86);
-      font-size: clamp(10px, 0.82vw, 15px);
+      border: 1.5px solid rgba(10, 77, 52, 0.24);
+      background: rgba(255, 253, 248, 0.88);
+      font-size: clamp(9px, 0.70vw, 13px);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--emerald);
     }
     .drink-counter {
-      font-size: clamp(11px, 0.92vw, 17px);
+      font-size: clamp(10px, 0.76vw, 14px);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--ink-mute);
     }
-    .drink-name-wrap { overflow: hidden; padding: 0.1vh 0 0.6vh; }
+    .drink-name-wrap { overflow: hidden; padding: 0.1vh 0 0.5vh; }
     .drink-name {
       font-family: var(--disp);
-      font-size: clamp(50px, 6.2vw, 118px);
-      line-height: 0.95;
+      font-size: clamp(36px, 4.15vw, 78px);
+      line-height: 0.96;
       letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--ink);
-      transition: transform 0.6s var(--ease), opacity 0.45s var(--ease);
+      transition: transform 0.95s var(--ease), opacity 0.75s var(--ease);
     }
-    .drink-name.is-swap { opacity: 0; transform: translate3d(0, 26px, 0); }
+    .drink-name.is-swap { opacity: 0; transform: translate3d(0, 22px, 0); }
     .drink-subtitle {
-      margin-top: 1.5vh;
-      font-size: clamp(15px, 1.44vw, 27px);
-      line-height: 1.46;
+      margin-top: 1.3vh;
+      font-size: clamp(13px, 1.08vw, 20px);
+      line-height: 1.48;
       font-weight: 600;
       color: var(--ink-soft);
-      max-width: 33ch;
-      transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+      max-width: 31ch;
+      transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
     }
-    .drink-subtitle.is-swap { opacity: 0; transform: translate3d(0, 12px, 0); }
+    .drink-subtitle.is-swap { opacity: 0; transform: translate3d(0, 10px, 0); }
     .drink-notes {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6vw;
-      margin-top: 2.3vh;
-      transition: opacity 0.5s var(--ease);
+      gap: 0.45vw;
+      margin-top: 1.8vh;
+      transition: opacity 0.75s var(--ease);
     }
     .drink-notes.is-swap { opacity: 0; }
     .note-pill {
-      padding: 0.68vh 1.15vw;
+      padding: 0.5vh 0.9vw;
       border-radius: 999px;
-      border: 1.5px solid rgba(10, 77, 52, 0.22);
-      background: rgba(255, 253, 248, 0.88);
-      font-size: clamp(11px, 0.92vw, 17px);
+      border: 1.25px solid rgba(10, 77, 52, 0.22);
+      background: rgba(255, 253, 248, 0.90);
+      font-size: clamp(10px, 0.74vw, 14px);
       font-weight: 700;
       color: var(--ink);
-      box-shadow: 0 4px 14px rgba(8, 51, 33, 0.07);
+      box-shadow: 0 3px 10px rgba(8, 51, 33, 0.06);
     }
     .note-pill.is-primary {
       background: var(--emerald);
@@ -539,89 +539,89 @@
     .drink-specs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.3vw;
-      margin-top: 2.8vh;
-      padding-top: 1.9vh;
+      gap: 1.0vw;
+      margin-top: 2.1vh;
+      padding-top: 1.5vh;
       border-top: 1.5px solid rgba(198, 139, 46, 0.34);
-      transition: opacity 0.5s var(--ease);
+      transition: opacity 0.75s var(--ease);
     }
     .drink-specs.is-swap { opacity: 0; }
     .spec-label {
-      font-size: clamp(9px, 0.72vw, 13px);
+      font-size: clamp(8.5px, 0.62vw, 11.5px);
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--berry);
-      margin-bottom: 0.3vh;
+      margin-bottom: 0.25vh;
     }
     .spec-val {
-      font-size: clamp(12px, 1.04vw, 19px);
+      font-size: clamp(11px, 0.85vw, 16px);
       font-weight: 700;
       color: var(--ink);
     }
 
     .drink-footer-note {
       position: absolute;
-      left: 11.2vw;
-      bottom: 4vh;
+      left: 11vw;
+      bottom: 3.4vh;
       z-index: 28;
       display: flex;
       align-items: center;
-      gap: 0.9vw;
-      font-size: clamp(10px, 0.82vw, 15px);
+      gap: 0.8vw;
+      font-size: clamp(9.5px, 0.72vw, 13px);
       font-weight: 800;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-mute);
     }
     .footer-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--berry);
     }
 
-    /* Right 2.5D Studio Arc Stage — Clean mask + BIG commanding hero cup! */
+    /* Right 2.5D Studio Arc Stage — Clean mask + MASSIVE commanding hero product! */
     .arc-stage-wrap {
       position: absolute;
       inset: 0;
-      perspective: 1450px;
+      perspective: 1550px;
       overflow: hidden;
       z-index: 16;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, rgba(0,0,0,0.35) 45%, #000 51%, #000 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, rgba(0,0,0,0.35) 45%, #000 51%, #000 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, rgba(0,0,0,0.3) 34%, #000 39%, #000 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, rgba(0,0,0,0.3) 34%, #000 39%, #000 100%);
     }
 
     .arc-pedestal {
       position: absolute;
-      left: 66.5vw;
-      top: 84.5vh;
-      width: clamp(320px, 29vw, 560px);
-      height: clamp(48px, 5.2vh, 92px);
+      left: 62vw;
+      top: 89vh;
+      width: clamp(390px, 36vw, 700px);
+      height: clamp(50px, 5.2vh, 92px);
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      border: 1.5px solid rgba(198, 139, 46, 0.42);
+      border: 1.5px solid rgba(198, 139, 46, 0.44);
       background:
-        radial-gradient(ellipse 54% 48% at 50% 48%, rgba(8, 51, 33, 0.30) 0%, rgba(8, 51, 33, 0) 76%),
-        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(246, 224, 178, 0.36) 56%, transparent 78%);
-      box-shadow: 0 0 64px 12px var(--accent-glow);
-      transition: box-shadow 0.9s var(--ease-soft);
+        radial-gradient(ellipse 56% 48% at 50% 48%, rgba(8, 51, 33, 0.34) 0%, rgba(8, 51, 33, 0) 76%),
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.88) 0%, rgba(246, 224, 178, 0.38) 56%, transparent 78%);
+      box-shadow: 0 0 82px 16px var(--accent-glow);
+      transition: box-shadow 1.2s var(--ease-soft);
       pointer-events: none;
     }
 
     .arc-cup {
       position: absolute;
-      left: 66.5vw;
-      top: 52.5vh;
-      height: clamp(410px, 70vh, 790px);
-      width: clamp(300px, 38vw, 680px);
+      left: 62vw;
+      top: 49vh;
+      height: clamp(560px, 92vh, 1010px);
+      width: clamp(420px, 50vw, 900px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 1.5vh;
-      transform-origin: center center;
+      padding-bottom: 1.8vh;
+      transform-origin: center bottom;
       will-change: transform, opacity;
-      transition: transform 1.0s var(--ease), opacity 0.75s var(--ease);
+      transition: transform 1.35s var(--ease), opacity 0.95s var(--ease);
     }
     .arc-cup img {
       max-height: 100%;
@@ -636,12 +636,12 @@
       z-index: 22;
     }
     .arc-cup.is-hero img {
-      filter: drop-shadow(0 28px 34px rgba(8, 51, 33, 0.24));
-      animation: heroFloat 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 30px 36px rgba(8, 51, 33, 0.25));
+      animation: heroFloat 6.6s ease-in-out infinite;
     }
     @keyframes heroFloat {
       0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(0, -10px, 0) scale(1.018); }
+      50% { transform: translate3d(0, -10px, 0) scale(1.015); }
     }
 
     /* ── Festive Real Indirapuram Photos Showcase ── */
@@ -1082,18 +1082,51 @@
       yuzu: { text: '★ REFRESHING PICK', winter: true },
     };
 
+    const CATEGORY_ORDER = [
+      'Signatures',
+      'Cold Coffee',
+      'Iced Espresso',
+      'Hot Slow Bar',
+      'Matcha Bar',
+      'Ice Tea',
+      'Artisan Shakes',
+      'Sparkling Coolers',
+    ];
+
+    function inferCategory(d) {
+      if (d.category) return d.category;
+      const ch = (d.chapter || '').toLowerCase();
+      if (ch.includes('matcha')) return 'Matcha Bar';
+      if (ch.includes('ice tea')) return 'Ice Tea';
+      if (ch.includes('shake')) return 'Artisan Shakes';
+      if (ch.includes('sparkling') || ch.includes('mocktail')) return 'Sparkling Coolers';
+      if (ch.includes('hot') || ch.includes('slow bar')) return 'Hot Slow Bar';
+      if (ch.includes('cold coffee')) return 'Cold Coffee';
+      if (ch.includes('iced')) return 'Iced Espresso';
+      return 'Signatures';
+    }
+
     function waitForDrinks(timeoutMs = 1500) {
       return new Promise((resolve) => {
-        const pick = () =>
-          window.SBC_LINEUP_DRINKS.filter((d) => d.id !== 'v60_pourover'); // Exclude V60 pour-over as requested
+        const pickAndSort = () => {
+          const list = window.SBC_LINEUP_DRINKS
+            .filter((d) => d.id !== 'v60_pourover')
+            .map((d) => ({ ...d, category: inferCategory(d) }));
+          // Sort cleanly into 8 cohesive cafe menu chapters (zero bouncing!)
+          return list.sort((a, b) => {
+            const ai = CATEGORY_ORDER.indexOf(a.category);
+            const bi = CATEGORY_ORDER.indexOf(b.category);
+            return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+          });
+        };
         if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
-          return resolve(pick());
+          return resolve(pickAndSort());
         }
         const t0 = performance.now();
         const id = setInterval(() => {
           if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
             clearInterval(id);
-            resolve(pick());
+            resolve(pickAndSort());
           } else if (performance.now() - t0 > timeoutMs) {
             clearInterval(id);
             resolve([]);
@@ -1189,7 +1222,7 @@
 
     function buildTimeline(drinks) {
       const segments = [];
-      segments.push({ type: 'intro', duration: 2.2, label: 'HOLIDAY REEL' });
+      segments.push({ type: 'intro', duration: 2.8, label: 'HOLIDAY REEL' });
 
       let lastCat = '';
       let chapNum = 0;
@@ -1211,7 +1244,7 @@
           lastCat = cat;
           segments.push({
             type: 'bumper',
-            duration: 2.1,
+            duration: 2.6,
             chapterNum: chapNum,
             title: cat,
             glowTint: catGlow[cat] || 'rgba(200, 125, 50, 0.26)',
@@ -1220,7 +1253,7 @@
         }
         segments.push({
           type: 'drink',
-          duration: 4.1,
+          duration: 5.4,
           drinkIndex: idx,
           drink: d,
           category: cat,
@@ -1228,8 +1261,8 @@
         });
       });
 
-      segments.push({ type: 'xmas', duration: 5.8, glowTint: 'rgba(168, 35, 46, 0.20)', label: 'HOLIDAY FEATURE' });
-      segments.push({ type: 'outro', duration: 4.8, glowTint: 'rgba(10, 77, 52, 0.18)', label: 'ORDER ON ZOMATO' });
+      segments.push({ type: 'xmas', duration: 7.2, glowTint: 'rgba(168, 35, 46, 0.20)', label: 'HOLIDAY FEATURE' });
+      segments.push({ type: 'outro', duration: 6.0, glowTint: 'rgba(10, 77, 52, 0.18)', label: 'ORDER ON ZOMATO' });
 
       let t = 0;
       segments.forEach((s) => {
@@ -1254,7 +1287,7 @@
     function positionArc(nodes, activeIdx) {
       const total = nodes.length;
       const vw = window.innerWidth;
-      const stepX = Math.min(vw * 0.165, 290);
+      const stepX = Math.min(vw * 0.185, 330);
 
       for (let i = 0; i < total; i++) {
         const el = nodes[i];
@@ -1266,18 +1299,18 @@
         if (absD > 2.2) {
           el.style.opacity = '0';
           el.style.visibility = 'hidden';
-          el.style.transform = `translate3d(${(Math.sign(diff) * stepX * 2.5 - el.offsetWidth / 2).toFixed(1)}px, -50%, -480px) scale(0.38)`;
+          el.style.transform = `translate3d(${(Math.sign(diff) * stepX * 2.4 - el.offsetWidth / 2).toFixed(1)}px, -50%, -480px) scale(0.36)`;
           el.classList.remove('is-hero');
           continue;
         }
         el.style.visibility = 'visible';
         const tx = diff * stepX;
-        const tz = -absD * 200;
+        const tz = -absD * 220;
         const ry = -diff * 15;
         const rotZ = diff === 0 ? 0 : diff > 0 ? 4.5 : -4.5;
-        const sc = diff === 0 ? 1.09 : absD === 1 ? 0.60 : 0.40;
-        const ty = diff === 0 ? -50 : -53 + absD * 3;
-        const op = diff === 0 ? 1 : absD === 1 ? 0.48 : 0.22;
+        const sc = diff === 0 ? 1.14 : absD === 1 ? 0.54 : 0.34;
+        const ty = diff === 0 ? -50 : -52 + absD * 2;
+        const op = diff === 0 ? 1 : absD === 1 ? 0.42 : 0.18;
 
         el.style.opacity = op.toFixed(2);
         el.style.zIndex = String(Math.round(30 - absD * 6));
