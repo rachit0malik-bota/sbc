@@ -663,8 +663,7 @@ button {
   position: fixed;
   inset: 0;
   background-color: rgba(6, 51, 34, 0.65);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
   z-index: 1050;
   opacity: 0;
   pointer-events: none;
@@ -1135,8 +1134,7 @@ button {
   gap: 0.45rem;
   padding: 0.35rem 0.95rem;
   background: rgba(254, 252, 248, 0.94);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(200, 125, 50, 0.35);
+border: 1px solid rgba(200, 125, 50, 0.35);
   border-radius: 9999px;
   box-shadow: 0 4px 14px rgba(52, 30, 21, 0.08);
   font-family: 'Caveat', cursive, sans-serif;
@@ -1806,8 +1804,7 @@ button {
   left: 0.85rem;
   right: 0.85rem;
   background: rgba(250, 248, 242, 0.95);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid var(--color-espresso);
+border: 1.5px solid var(--color-espresso);
   box-shadow: 2px 2px 0px var(--color-espresso);
   border-radius: 8px;
   padding: 0.55rem 0.85rem;
@@ -2040,8 +2037,7 @@ button {
   right: 24px;
   width: 74px;
   height: 20px;
-  backdrop-filter: blur(2px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
   z-index: 12;
   pointer-events: none;
   clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
@@ -2125,8 +2121,7 @@ button {
   bottom: 8px;
   right: 8px;
   background: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(6px);
-  color: #FFF;
+color: #FFF;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2510,8 +2505,7 @@ button {
   position: absolute;
   inset: 0;
   background-color: rgba(6, 51, 34, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
 }
 
 .cinema-container {
@@ -2793,8 +2787,7 @@ button {
   padding: 0.45rem 0.9rem;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+border: 1px solid rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
   font-size: 0.82rem;
   font-weight: 700;
@@ -2960,8 +2953,7 @@ button {
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  color: rgba(251, 248, 242, 0.85);
+color: rgba(251, 248, 242, 0.85);
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 600;
@@ -3671,7 +3663,6 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(10, 77, 52, 0.7);
-  backdrop-filter: blur(8px);
 }
 
 .franchise-modal-box {
@@ -3937,8 +3928,7 @@ button {
   top: 10px;
   left: 10px;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(4px);
-  color: var(--color-forest);
+color: var(--color-forest);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -5004,8 +4994,7 @@ button {
   position: absolute;
   height: 18px;
   background: rgba(235, 222, 195, 0.75);
-  backdrop-filter: blur(1px);
-  border: 1px dashed rgba(170, 140, 100, 0.4);
+border: 1px dashed rgba(170, 140, 100, 0.4);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
   z-index: 10;
 }
@@ -5453,7 +5442,6 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(52, 30, 21, 0.9);
-  backdrop-filter: blur(8px);
 }
 
 .lightbox-container {
@@ -5631,7 +5619,6 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(52, 30, 21, 0.85);
-  backdrop-filter: blur(6px);
 }
 
 .review-modal-box {
@@ -6104,8 +6091,7 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(6, 26, 17, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
 }
 
 .easter-egg-box {
@@ -7176,7 +7162,6 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(20, 10, 6, 0.72);
-  backdrop-filter: blur(8px);
 }
 
 .full-menu-modal-sheet {
@@ -8158,7 +8143,133 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   text-transform: uppercase;
 }
 
+/* ==========================================================================
+   FLAGSHIP UN-SLOP POLISH & 60FPS SECTION CONTAINMENT
+   Preserves core colors (#0A4D34, #FBF8F2, #341E15, #C87D32) & all fun assets
+   ========================================================================== */
+.coffee-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
 
+.origins-section,
+.mascot-delivery-section,
+.reel-section,
+.journal-section,
+.alumni-section,
+.community-gallery-section,
+.quiz-guestbook-section,
+.final-brand-section,
+.campuses-section {
+  position: relative;
+  z-index: 2;
+}
 
+.site-footer {
+  position: relative;
+  z-index: 2;
+  contain: layout style;
+}
 
+/* Harmonized Anton Display Scale across homepage chapters */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: 0.015em;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+/* Subtle clean surface polish for Campus cards & refined pill buttons */
+.campus-card {
+  border: 1px solid rgba(10, 77, 52, 0.12);
+  box-shadow: 0 8px 28px rgba(52, 30, 21, 0.06);
+  border-radius: 16px;
+}
+
+.campus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(10, 77, 52, 0.13);
+}
+
+.campus-actions .nav-pill,
+.alumni-section .btn-primary,
+.alumni-section .btn-submit-review,
+#openReviewModalBtn {
+  border: 1px solid rgba(52, 30, 21, 0.12);
+  box-shadow: 0 4px 12px rgba(24, 18, 14, 0.08);
+  transition: transform 0.22s cubic-bezier(.22, 1, .36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.campus-actions .nav-pill:hover,
+#openReviewModalBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 18, 14, 0.14);
+}
+
+.campus-actions .pill-zomato {
+  background-color: #C92835;
+  border-color: rgba(201, 40, 53, 0.3);
+}
+
+.campus-actions .pill-zomato:hover {
+  background-color: #AE1F2B;
+}
+
+/* Keep the fun coffee stream cleanly readable behind section subtitles */
+.alumni-header,
+.campuses-section .text-center,
+.origins-section .text-center,
+.journal-header {
+  position: relative;
+  z-index: 3;
+}
+
+.alumni-header .section-subtitle,
+.campuses-section .section-subtitle {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border-radius: 10px;
+  background: transparent;
+}
+
+/* Crisp elevated modal backdrops without heavy live blur */
+.drawer-backdrop,
+.lightbox-backdrop,
+.review-modal-backdrop,
+.easter-egg-backdrop,
+.full-menu-modal-backdrop,
+.cinema-backdrop {
+  background-color: rgba(15, 22, 18, 0.82);
+}
+
+/* Keep hero scroll pill crisp & clean */
+.hero-scroll-cue {
+  border: 1px solid rgba(52, 30, 21, 0.16);
+  box-shadow: 0 8px 24px rgba(52, 30, 21, 0.14);
+}
+
+/* Reduce unnecessary paint cost on floating accents */
+.origins-floating-accent,
+.alumni-floating-mug-wrap {
+  filter: none;
+}
+
+/* Sleeker subtle shadows on sticky notes (keeps exact pinboard charm!) */
+.alumni-card.note-sticky {
+  box-shadow: 0 10px 26px rgba(52, 30, 21, 0.09);
+  border-color: rgba(52, 30, 21, 0.12);
+}
+
+/* Clean notebook card elevation */
+.notebook-spiral-card {
+  box-shadow: 0 10px 28px rgba(52, 30, 21, 0.07);
+}
 
