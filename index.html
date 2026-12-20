@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 
   <!-- Deferred Animation Libraries: GSAP, ScrollTrigger, Lenis & Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -189,17 +189,32 @@
         <div class="hero-top-vignette"></div>
       </div>
 
+      <!-- Warm LED Christmas Fairy String Lights across Hero Top -->
+      <div class="xmas-led-strand" aria-hidden="true">
+        <span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span>
+        <span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span>
+        <span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span>
+        <span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span>
+        <span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span><span class="xmas-led-bulb"></span>
+      </div>
+
       <!-- Tasteful Lightweight Christmas Snowfall (CSS transform-only, zero JS overhead) -->
       <div class="xmas-snow-layer" aria-hidden="true">
         <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
         <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
         <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
         <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
+        <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
+        <span class="xmas-flake"></span><span class="xmas-flake"></span><span class="xmas-flake"></span>
       </div>
 
-      <!-- Seasonal Christmas Greeting Pill -->
+      <!-- Seasonal Christmas Greeting Pill with Crisp Santa Hat Icon -->
       <div class="xmas-hero-pill" aria-label="Seasonal Christmas greeting">
-        <span class="xmas-hero-pill-dot" aria-hidden="true"></span>
+        <svg class="xmas-hero-santa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 16C5 9 11 5 18 8L20 13C17 11 13 11 9 13L7 16H4Z" fill="#C92835"/>
+          <rect x="3" y="15" width="14" height="3.2" rx="1.6" fill="#FFFFFF"/>
+          <circle cx="20.2" cy="13.5" r="2.1" fill="#FFFFFF"/>
+        </svg>
         <span>Christmas Edition · Season’s Greetings</span>
       </div>
 
@@ -548,10 +563,10 @@
 
         <div class="team-grid-unified">
           <article class="team-card" role="button" tabindex="0" data-copy-email="jatin@sectionbcoffee.com" aria-label="Jatin Tomar, CEO — click to copy jatin@sectionbcoffee.com">
-            <div class="team-portrait-frame">
+            <div class="team-portrait-frame has-photo">
               <span class="team-index-mark">01</span>
               <span class="team-monogram-plate" aria-hidden="true">JT</span>
-              <img id="teamPhoto-jatin" src="" alt="Jatin Tomar black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <img id="teamPhoto-jatin" src="assets/team/jatin-tomar.jpg" alt="Jatin Tomar black and white portrait" class="team-portrait-img has-studio-photo" loading="lazy" decoding="async">
               <div class="team-copy-overlay" aria-hidden="true">
                 <span class="team-copy-email-text">jatin@sectionbcoffee.com</span>
                 <span class="team-copy-cta">Copy</span>
@@ -589,10 +604,10 @@
           </article>
 
           <article class="team-card" aria-label="Shivam Malik, Leadership & Core Team">
-            <div class="team-portrait-frame">
+            <div class="team-portrait-frame has-photo">
               <span class="team-index-mark">04</span>
               <span class="team-monogram-plate" aria-hidden="true">SM</span>
-              <img id="teamPhoto-shivamm" src="" alt="Shivam Malik black and white portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <img id="teamPhoto-shivamm" src="assets/team/shivam-malik.jpg" alt="Shivam Malik black and white portrait" class="team-portrait-img has-studio-photo" loading="lazy" decoding="async">
             </div>
             <div class="team-card-body">
               <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
@@ -1675,7 +1690,7 @@
           <!-- Campus 1: Indirapuram -->
           <article class="campus-card">
             <div class="campus-img-wrap">
-              <img src="storefront.jpg" alt="Storefront of SBC Indirapuram Campus" class="campus-img" loading="lazy" decoding="async">
+              <img src="assets/outlets/indirapuram-0139.jpg" alt="Section-B Coffee Indirapuram outlet wide exterior shot decorated for Christmas" class="campus-img" loading="lazy" decoding="async">
               <span class="campus-num-badge">CAMPUS 01</span>
             </div>
             <div class="campus-body">
@@ -2642,6 +2657,21 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Minimal Seasonal Christmas Pine Accent (Bottom-Right, Desktop Only) -->
+  <div class="xmas-corner-tree" aria-hidden="true">
+    <svg width="42" height="50" viewBox="0 0 42 50" fill="none">
+      <path d="M21 3L22.5 7.5H27L23.3 10.2L24.7 14.5L21 11.8L17.3 14.5L18.7 10.2L15 7.5H19.5L21 3Z" fill="#E8C98F"/>
+      <path d="M21 10L11 24H31L21 10Z" fill="#146342"/>
+      <path d="M21 18L8 34H34L21 18Z" fill="#0D4B32"/>
+      <path d="M21 26L5 42H37L21 26Z" fill="#083623"/>
+      <rect x="18" y="42" width="6" height="6" rx="1" fill="#5A3928"/>
+      <circle cx="17" cy="24" r="1.8" fill="#C92835"/>
+      <circle cx="26" cy="30" r="1.8" fill="#E8C98F"/>
+      <circle cx="14" cy="36" r="1.9" fill="#E8C98F"/>
+      <circle cx="28" cy="38" r="1.7" fill="#C92835"/>
+    </svg>
   </div>
 
   <!-- Scripts -->

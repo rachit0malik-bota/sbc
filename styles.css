@@ -7985,6 +7985,28 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   pointer-events: none;
 }
 
+/* Real studio photos (already shot on emerald green depth) keep exact studio tone */
+.team-portrait-img.has-studio-photo {
+  filter: none;
+  object-fit: cover;
+  object-position: center 14%;
+}
+
+.team-card:hover .team-portrait-img.has-studio-photo,
+.team-card:focus-visible .team-portrait-img.has-studio-photo {
+  transform: scale(1.04);
+  filter: brightness(1.03);
+}
+
+.team-portrait-frame.has-photo .team-monogram-plate {
+  display: none;
+}
+
+.team-portrait-frame.has-photo::before,
+.team-portrait-frame.has-photo::after {
+  opacity: 0.18;
+}
+
 .team-portrait-img[src=""],
 .team-portrait-img:not([src]) {
   display: none;
@@ -8326,6 +8348,83 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
 .xmas-flake:nth-child(10) { left: 86%; animation-duration: 14s; animation-delay: -1.5s; }
 .xmas-flake:nth-child(11) { left: 93%; animation-duration: 10.5s; animation-delay: -4.5s; }
 .xmas-flake:nth-child(12) { left: 47%; animation-duration: 17s; animation-delay: -11s; }
+.xmas-flake:nth-child(13) { left: 9%;  animation-duration: 13.5s; animation-delay: -6.5s; }
+.xmas-flake:nth-child(14) { left: 28%; animation-duration: 11.8s; animation-delay: -3.2s; }
+.xmas-flake:nth-child(15) { left: 56%; animation-duration: 14.5s; animation-delay: -8.4s; }
+.xmas-flake:nth-child(16) { left: 74%; animation-duration: 12.2s; animation-delay: -2.7s; }
+.xmas-flake:nth-child(17) { left: 89%; animation-duration: 15.2s; animation-delay: -9.8s; }
+.xmas-flake:nth-child(18) { left: 37%; animation-duration: 10.8s; animation-delay: -5.4s; }
+
+/* Warm Christmas LED String Lights across top of Hero (zero JS, GPU opacity twinkle) */
+.xmas-led-strand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+  border-top: 1.5px solid rgba(40, 26, 18, 0.35);
+}
+
+.xmas-led-bulb {
+  position: relative;
+  width: 7px;
+  height: 11px;
+  margin-top: 10px;
+  border-radius: 50% 50% 60% 60%;
+  background: #FFD88A;
+  box-shadow: 0 0 10px 3px rgba(255, 210, 118, 0.65);
+  animation: xmasTwinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-led-bulb::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 1.5px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: rgba(34, 24, 18, 0.45);
+}
+
+.xmas-led-bulb:nth-child(4n+1) { background: #FFE29E; box-shadow: 0 0 11px 3px rgba(255, 216, 128, 0.72); animation-delay: 0s; margin-top: 14px; }
+.xmas-led-bulb:nth-child(4n+2) { background: #E4535E; box-shadow: 0 0 10px 3px rgba(228, 83, 94, 0.6); animation-delay: 0.9s; margin-top: 8px; }
+.xmas-led-bulb:nth-child(4n+3) { background: #48C78E; box-shadow: 0 0 10px 3px rgba(72, 199, 142, 0.55); animation-delay: 1.7s; margin-top: 16px; }
+.xmas-led-bulb:nth-child(4n)   { background: #FFF2CC; box-shadow: 0 0 12px 3px rgba(255, 238, 182, 0.7); animation-delay: 2.2s; margin-top: 11px; }
+
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 0.96; }
+  50%      { opacity: 0.52; }
+}
+
+.xmas-hero-santa {
+  display: inline-flex;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.xmas-corner-tree {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+
+@media (max-width: 768px) {
+  .xmas-led-bulb:nth-child(2n) { display: none; }
+  .xmas-corner-tree { display: none; }
+}
 
 @keyframes xmasFall {
   0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
