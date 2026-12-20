@@ -561,8 +561,9 @@ document.addEventListener('DOMContentLoaded', () => {
           { x: w * 0.70, y: alumniY },
           { x: w * 0.45, y: communityY - 150 },
           { x: w * 0.55, y: communityY + 300 },
-          { x: tailX + 48, y: tailY - 240 },
-          { x: tailX + 22, y: tailY - 90 },
+          { x: tailX + 18, y: tailY - 420 },
+          { x: tailX, y: tailY - 220 },
+          { x: tailX, y: tailY - 80 },
           { x: tailX, y: tailY }
         ];
       }
@@ -795,9 +796,41 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Rebuild whenever document height or doodle guy position shifts (e.g. lazy images, CMS content, fonts)
+    let lastKnownDocH = document.documentElement.scrollHeight;
+    let lastKnownTailY = 0;
+    let layoutSyncTimer = null;
+    function scheduleStreamSync() {
+      clearTimeout(layoutSyncTimer);
+      layoutSyncTimer = setTimeout(() => {
+        const curH = document.documentElement.scrollHeight;
+        const img = document.getElementById('doodleGuyImg');
+        const curTail = img ? img.getBoundingClientRect().top + window.scrollY : 0;
+        if (Math.abs(curH - lastKnownDocH) > 2 || Math.abs(curTail - lastKnownTailY) > 2) {
+          lastKnownDocH = curH;
+          lastKnownTailY = curTail;
+          buildStream();
+        }
+      }, 140);
+    }
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(scheduleStreamSync);
+      ro.observe(document.body);
+      const closingEl = document.getElementById('closing');
+      if (closingEl) ro.observe(closingEl);
+    }
+    const closingSection = document.getElementById('closing');
+    if (closingSection && 'IntersectionObserver' in window) {
+      const closingIO = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) scheduleStreamSync();
+      }, { rootMargin: '400px 0px' });
+      closingIO.observe(closingSection);
+    }
+
     // Rebuild on window load to ensure settled coordinates of doodle marker
     window.addEventListener('load', () => {
       setTimeout(buildStream, 200);
+      setTimeout(scheduleStreamSync, 900);
     });
 
     // Rebuild on window resize or layout change

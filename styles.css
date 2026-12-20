@@ -8175,7 +8175,7 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -8191,10 +8191,10 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   z-index: 2;
 }
 
-/* Keep the coffee stream flowing visibly into the doodle guy above the footer */
+/* Keep the coffee stream flowing visibly right over the dark green wall into the doodle guy's mouth */
 .final-brand-section {
   position: relative;
-  z-index: 0;
+  z-index: auto;
   background-color: var(--color-primary-dark);
 }
 
@@ -8202,7 +8202,8 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
 .final-brand-section .final-brand-content,
 .final-brand-section .final-brand-heading,
 .final-brand-section .final-brand-subtitle,
-.final-brand-section .final-cta-group {
+.final-brand-section .final-cta-group,
+.final-brand-section .coffee-tail-doodle-stage {
   position: relative;
   z-index: 3;
 }
