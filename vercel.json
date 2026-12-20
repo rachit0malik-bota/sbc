@@ -16,6 +16,14 @@
       "destination": "/story.html"
     },
     {
+      "source": "/about",
+      "destination": "/story.html"
+    },
+    {
+      "source": "/franchise",
+      "destination": "/franchise.html"
+    },
+    {
       "source": "/our-story",
       "destination": "/story.html"
     },

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franchise — Partner With Section-B Coffee (SBC)</title>
+  <meta name="description" content="Open a Section-B Coffee cafe in your city. Explore our Express Bar and Flagship Sanctuary formats, supply support, training, and submit a franchise inquiry.">
+  <link rel="canonical" href="https://sectionbcoffee.com/franchise">
+
+  <meta property="og:title" content="Franchise — Section-B Coffee (SBC)">
+  <meta property="og:description" content="Partner with Section-B Coffee. Specialty roasting supply, barista training, SOP playbook, and store launch support.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/storefront.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=12">
+
+  <style>
+    .franchise-page {
+      background: #F6F1E7;
+      color: #1B1512;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    .fr-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero */
+    .fr-hero {
+      padding: 8.2rem 2rem 4.75rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      border-bottom: 1px solid rgba(18, 42, 31, 0.12);
+    }
+    .fr-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0D4B32;
+      margin-bottom: 1rem;
+    }
+    .fr-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      line-height: 0.98;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #1B1512;
+      margin: 0 0 1.25rem;
+    }
+    .fr-hero-title span {
+      color: #0D4B32;
+    }
+    .fr-lead {
+      font-size: clamp(1rem, 1.22vw, 1.08rem);
+      line-height: 1.7;
+      color: #4F4239;
+      margin: 0 0 2rem;
+      max-width: 520px;
+    }
+    .fr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .fr-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 6px;
+      background: #0D4B32;
+      color: #F6F1E7;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .fr-btn-primary:hover {
+      background: #083322;
+      transform: translateY(-1px);
+    }
+    .fr-btn-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1B1512;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 21, 18, 0.35);
+      padding-bottom: 3px;
+    }
+    .fr-btn-link:hover {
+      color: #0D4B32;
+      border-color: #0D4B32;
+    }
+
+    .fr-hero-card {
+      background: #0D442E;
+      color: #F6F1E7;
+      border-radius: 10px;
+      padding: 2.5rem 2.25rem;
+      border: 1px solid rgba(13, 68, 46, 0.25);
+    }
+    .fr-hero-card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #C7D8CF;
+      margin-bottom: 1rem;
+    }
+    .fr-hero-card-title {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      line-height: 1.05;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin: 0 0 1.5rem;
+      color: #FFFFFF;
+    }
+    .fr-spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .fr-spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.84rem;
+    }
+    .fr-spec-list span:first-child {
+      color: rgba(246, 241, 231, 0.7);
+    }
+    .fr-spec-list strong {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Section Headings */
+    .fr-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(18, 42, 31, 0.12);
+    }
+    .fr-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: #1B1512;
+      margin: 0 0 0.65rem;
+    }
+    .fr-section-lead {
+      font-size: 0.98rem;
+      color: #5C4E45;
+      max-width: 560px;
+      line-height: 1.65;
+      margin: 0 0 2.75rem;
+    }
+
+    /* Store Formats */
+    .fr-formats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .fr-format-card {
+      background: #FCF9F4;
+      border: 1px solid rgba(18, 42, 31, 0.14);
+      border-radius: 10px;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fr-format-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #0D4B32;
+      margin-bottom: 0.75rem;
+    }
+    .fr-format-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      margin: 0 0 0.65rem;
+      color: #1B1512;
+    }
+    .fr-format-desc {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #52443B;
+      margin: 0 0 1.5rem;
+    }
+    .fr-format-points {
+      list-style: none;
+      margin: 0;
+      padding: 1.15rem 0 0;
+      border-top: 1px solid rgba(18, 42, 31, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      color: #3B3029;
+    }
+    .fr-format-points li::before {
+      content: '— ';
+      color: #0D4B32;
+      font-weight: 700;
+    }
+
+    /* Support Rows */
+    .fr-support-list {
+      border-top: 1px solid rgba(27, 21, 18, 0.16);
+    }
+    .fr-support-row {
+      display: grid;
+      grid-template-columns: 56px 260px 1fr;
+      gap: 1.25rem;
+      align-items: baseline;
+      padding: 1.45rem 0;
+      border-bottom: 1px solid rgba(27, 21, 18, 0.16);
+    }
+    .fr-support-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #7D6450;
+    }
+    .fr-support-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: #1B1512;
+      margin: 0;
+    }
+    .fr-support-copy {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #52443B;
+      margin: 0;
+    }
+
+    /* Process Steps */
+    .fr-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .fr-step {
+      padding-top: 1.25rem;
+      border-top: 2px solid #0D4B32;
+    }
+    .fr-step-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #0D4B32;
+      margin-bottom: 0.5rem;
+    }
+    .fr-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin: 0 0 0.45rem;
+      color: #1B1512;
+    }
+    .fr-step p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #5C4E45;
+    }
+
+    /* Inquiry Form */
+    .fr-apply-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .fr-direct-box {
+      margin-top: 2rem;
+      padding: 1.25rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(18, 42, 31, 0.14);
+      background: #FCF9F4;
+      font-size: 0.86rem;
+      color: #4F4239;
+      line-height: 1.6;
+    }
+    .fr-direct-box strong {
+      color: #1B1512;
+    }
+    .fr-form {
+      background: #FCF9F4;
+      border: 1px solid rgba(18, 42, 31, 0.14);
+      border-radius: 10px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+    .fr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .fr-field--full {
+      grid-column: 1 / -1;
+    }
+    .fr-field label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3D3129;
+    }
+    .fr-field input,
+    .fr-field select,
+    .fr-field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid rgba(27, 21, 18, 0.2);
+      background: #FFFFFF;
+      color: #1B1512;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .fr-field input:focus,
+    .fr-field select:focus,
+    .fr-field textarea:focus {
+      border-color: #0D4B32;
+    }
+    .fr-field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .fr-submit-status {
+      grid-column: 1 / -1;
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      background: #E8F3EC;
+      border: 1px solid #0D4B32;
+      color: #0A3C27;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .fr-hero,
+      .fr-formats-grid,
+      .fr-apply-grid {
+        grid-template-columns: 1fr;
+      }
+      .fr-support-row {
+        grid-template-columns: 42px 1fr;
+        gap: 0.6rem;
+      }
+      .fr-support-copy {
+        grid-column: 2;
+      }
+      .fr-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .fr-hero {
+        padding: 6.6rem 1.25rem 3.5rem;
+      }
+      .fr-container {
+        padding: 0 1.25rem;
+      }
+      .fr-form,
+      .fr-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .fr-form {
+        padding: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body class="franchise-page">
+
+  <!-- Minimal Sticky Header -->
+  <header id="siteHeader" class="site-header scrolled" role="banner" style="background-color: rgba(246, 241, 231, 0.98); border-bottom: 1px solid rgba(18, 42, 31, 0.1); box-shadow: none;">
+    <div class="nav-container">
+      <a href="/" class="nav-brand" aria-label="SBC — Section-B Coffee Home">
+        <span class="nav-logo-bold" style="color: #1B1512; text-shadow: none;">SBC</span>
+        <span class="nav-brand-sep" style="color: #0D4B32;" aria-hidden="true">/</span>
+        <span class="nav-logo-sub" style="color: #0D4B32; text-shadow: none;">SECTION-B COFFEE</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="/story" class="nav-link" style="color: #1B1512; text-shadow: none;">About</a>
+        <a href="/#menu" class="nav-link" style="color: #1B1512; text-shadow: none;">Menu</a>
+        <a href="/journal" class="nav-link" style="color: #1B1512; text-shadow: none;">Journal</a>
+        <a href="/#campuses" class="nav-link" style="color: #1B1512; text-shadow: none;">Campuses</a>
+        <a href="/franchise" class="nav-link active" style="color: #0D4B32; font-weight: 700;">Franchise</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-order-dropdown" id="navOrderDropdown">
+          <button type="button" class="nav-order-trigger" id="navOrderBtn" aria-expanded="false" aria-haspopup="true">
+            <span class="order-indicator-dot" aria-hidden="true"></span>
+            <span class="order-btn-label">Order Online</span>
+            <span class="order-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-order-popover" id="navOrderPopover" role="menu" aria-hidden="true">
+            <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-popover-item" role="menuitem">
+              <div class="popover-meta">
+                <span class="popover-title">Zomato · Indirapuram</span>
+                <small class="popover-sub">Niti Khand-1 · Fresh Brews &amp; Bakes</small>
+              </div>
+              <span class="popover-arrow">↗</span>
+            </a>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-popover-item" role="menuitem">
+              <div class="popover-meta">
+                <span class="popover-title">Zomato · Rajendra Nagar</span>
+                <small class="popover-sub">Sahibabad · Express Bar &amp; Kitchen</small>
+              </div>
+              <span class="popover-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <button id="mobileMenuBtn" class="mobile-toggle-btn" aria-label="Toggle navigation drawer" aria-expanded="false">
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
+          <span class="hamburger-bar" style="background-color: #1B1512;"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-logo-text">SBC</span>
+        <span class="drawer-logo-sub">SECTION-B COFFEE</span>
+      </div>
+      <button id="closeMobileDrawer" class="drawer-close-btn" aria-label="Close navigation drawer">✕</button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile Menu Links">
+      <a href="/" class="drawer-link">Home</a>
+      <a href="/story" class="drawer-link">About</a>
+      <a href="/#menu" class="drawer-link">Menu</a>
+      <a href="/journal" class="drawer-link">Journal</a>
+      <a href="/#campuses" class="drawer-link">Campuses</a>
+      <a href="/franchise" class="drawer-link" style="color: #0D4B32; font-weight: 800;">Franchise</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="fr-hero" aria-label="Section-B Coffee Franchise">
+      <div>
+        <div class="fr-eyebrow">Section-B Franchise Program</div>
+        <h1 class="fr-hero-title">Own a <span>Section-B</span> in your city.</h1>
+        <p class="fr-lead">
+          We partner with operator-minded founders who want to build a dependable neighborhood coffee business backed by consistent beans, clean recipes, training, and a recognizable brand.
+        </p>
+        <div class="fr-actions">
+          <a href="#apply" class="fr-btn-primary">Apply for Franchise</a>
+          <a href="#formats" class="fr-btn-link">Explore store formats ↓</a>
+        </div>
+      </div>
+
+      <aside class="fr-hero-card">
+        <div class="fr-hero-card-label">Program Snapshot</div>
+        <h2 class="fr-hero-card-title">Built for repeatable daily operations.</h2>
+        <ul class="fr-spec-list">
+          <li><span>Operating Cafes</span><strong>Indirapuram &amp; Rajendra Nagar</strong></li>
+          <li><span>Formats</span><strong>Express Bar · Flagship Cafe</strong></li>
+          <li><span>Coffee Supply</span><strong>Direct House Roasts</strong></li>
+          <li><span>Commercial Terms</span><strong>Shared on Qualification Call</strong></li>
+          <li><span>Direct Desk</span><strong>jatin@sectionbcoffee.com</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 2. Store Formats -->
+    <section id="formats" class="fr-section" aria-label="Franchise Store Formats">
+      <div class="fr-container">
+        <div class="fr-eyebrow">Store Formats</div>
+        <h2 class="fr-h2">Two focused formats.</h2>
+        <p class="fr-section-lead">Choose a footprint suited to your market, rent profile, and daily footfall.</p>
+
+        <div class="fr-formats-grid">
+          <article class="fr-format-card">
+            <div>
+              <div class="fr-format-num">FORMAT 01</div>
+              <h3 class="fr-format-title">Express Bar</h3>
+              <p class="fr-format-desc">
+                Compact takeaway and delivery-first counter built for high-street corners, business parks, campuses, and transit corridors.
+              </p>
+            </div>
+            <ul class="fr-format-points">
+              <li>Focused espresso, iced coffee, and cold brew menu</li>
+              <li>Grab-and-go bakes and fast ticket turnaround</li>
+              <li>Lean staff footprint and Zomato delivery setup</li>
+            </ul>
+          </article>
+
+          <article class="fr-format-card">
+            <div>
+              <div class="fr-format-num">FORMAT 02</div>
+              <h3 class="fr-format-title">Flagship Sanctuary</h3>
+              <p class="fr-format-desc">
+                Full sit-down neighborhood cafe designed for longer stays, collegiate study crowds, evening hangouts, and full kitchen pairings.
+              </p>
+            </div>
+            <ul class="fr-format-points">
+              <li>Complete beverage program plus bakery &amp; kitchen</li>
+              <li>Seating layout engineered for comfort and acoustics</li>
+              <li>Community programming, events, and dine-in + delivery</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Support -->
+    <section class="fr-section" aria-label="What Section-B Provides">
+      <div class="fr-container">
+        <div class="fr-eyebrow">Partner Support</div>
+        <h2 class="fr-h2">What we put behind every store.</h2>
+        <p class="fr-section-lead">Everything required to keep cup quality, service, and operations consistent from day one.</p>
+
+        <div class="fr-support-list">
+          <div class="fr-support-row">
+            <span class="fr-support-num">01</span>
+            <h3 class="fr-support-title">Coffee &amp; Vendor Supply</h3>
+            <p class="fr-support-copy">Centralized house espresso blends, cold brew lots, packaging, and vetted ingredient vendors.</p>
+          </div>
+          <div class="fr-support-row">
+            <span class="fr-support-num">02</span>
+            <h3 class="fr-support-title">Barista Training</h3>
+            <p class="fr-support-copy">Hands-on calibration for espresso extraction, milk texturing, cold brew steeping, and recipe consistency.</p>
+          </div>
+          <div class="fr-support-row">
+            <span class="fr-support-num">03</span>
+            <h3 class="fr-support-title">Menu &amp; SOP Playbook</h3>
+            <p class="fr-support-copy">Clear operating checklists, opening/closing routines, food prep standards, and seasonal beverage launches.</p>
+          </div>
+          <div class="fr-support-row">
+            <span class="fr-support-num">04</span>
+            <h3 class="fr-support-title">POS &amp; Digital Setup</h3>
+            <p class="fr-support-copy">Pre-configured billing workflow, online menu sync, Zomato onboarding guidance, and brand web presence.</p>
+          </div>
+          <div class="fr-support-row">
+            <span class="fr-support-num">05</span>
+            <h3 class="fr-support-title">Design Direction</h3>
+            <p class="fr-support-copy">Architectural guidelines, signage specs, emerald &amp; warm-cream material palette, and storefront review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Process -->
+    <section class="fr-section" aria-label="Franchise Launch Process">
+      <div class="fr-container">
+        <div class="fr-eyebrow">Process</div>
+        <h2 class="fr-h2">From first call to opening day.</h2>
+        <div class="fr-steps-grid" style="margin-top: 2.25rem;">
+          <div class="fr-step">
+            <div class="fr-step-num">STEP 01</div>
+            <h3>Inquiry</h3>
+            <p>Share your city, space status, and preferred store format using the form below.</p>
+          </div>
+          <div class="fr-step">
+            <div class="fr-step-num">STEP 02</div>
+            <h3>Discovery Call</h3>
+            <p>We walk through commercial structure, territory availability, and fit.</p>
+          </div>
+          <div class="fr-step">
+            <div class="fr-step-num">STEP 03</div>
+            <h3>Site Approval</h3>
+            <p>Joint review of location visibility, access, utilities, and floor layout.</p>
+          </div>
+          <div class="fr-step">
+            <div class="fr-step-num">STEP 04</div>
+            <h3>Build &amp; Launch</h3>
+            <p>Design sign-off, team training, dry run, and soft opening support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Inquiry Form -->
+    <section id="apply" class="fr-section" style="border-bottom: none;" aria-label="Franchise Application Form">
+      <div class="fr-container">
+        <div class="fr-apply-grid">
+          <div>
+            <div class="fr-eyebrow">Apply</div>
+            <h2 class="fr-h2">Start a conversation.</h2>
+            <p class="fr-section-lead" style="margin-bottom: 0;">
+              Tell us a little about the location you have in mind. We review every inquiry personally before scheduling a call.
+            </p>
+            <div class="fr-direct-box">
+              <strong>Direct Partnerships Desk</strong><br>
+              CEO Office · Jatin Tomar: <strong>jatin@sectionbcoffee.com</strong><br>
+              Legal &amp; Agreements · Prince Malik: <strong>prince@sectionbcoffee.com</strong>
+            </div>
+          </div>
+
+          <form id="franchiseInquiryForm" class="fr-form">
+            <div class="fr-field">
+              <label for="frName">Full Name</label>
+              <input id="frName" type="text" required placeholder="Your full name">
+            </div>
+            <div class="fr-field">
+              <label for="frPhone">Phone / WhatsApp</label>
+              <input id="frPhone" type="tel" required placeholder="+91 98XXXXXXXX">
+            </div>
+            <div class="fr-field">
+              <label for="frEmail">Email Address</label>
+              <input id="frEmail" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="fr-field">
+              <label for="frCity">Target City / Area</label>
+              <input id="frCity" type="text" required placeholder="e.g. Noida Sector 18">
+            </div>
+            <div class="fr-field">
+              <label for="frFormat">Preferred Format</label>
+              <select id="frFormat">
+                <option value="Express Bar">Express Bar</option>
+                <option value="Flagship Sanctuary">Flagship Sanctuary</option>
+                <option value="Undecided / Discuss">Undecided — Open to Discussion</option>
+              </select>
+            </div>
+            <div class="fr-field">
+              <label for="frSpace">Site Status</label>
+              <select id="frSpace">
+                <option value="Already have a space">Already have a space</option>
+                <option value="Shortlisting locations">Shortlisting locations</option>
+                <option value="Early exploration">Early exploration</option>
+              </select>
+            </div>
+            <div class="fr-field fr-field--full">
+              <label for="frNotes">Background &amp; Location Notes</label>
+              <textarea id="frNotes" placeholder="Tell us about your site, footfall, or hospitality experience."></textarea>
+            </div>
+            <div class="fr-field fr-field--full">
+              <button type="submit" class="fr-btn-primary" style="justify-content: center; width: 100%;">Send Franchise Inquiry</button>
+            </div>
+            <div id="frSubmitStatus" class="fr-submit-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="background: #17120E; color: #F4F0E8; padding: 3.5rem 2rem 2rem;">
+    <div class="container" style="max-width: 1180px; margin: 0 auto; text-align: center;">
+      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 1rem;">
+        <span style="font-family: var(--font-display); font-size: 1.65rem; letter-spacing: 0.02em; color: #FFF;">SBC</span>
+        <span style="color: #8CA89A;">/</span>
+        <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: #9AC4B0;">SECTION-B COFFEE</span>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 1.75rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; font-size: 0.84rem; font-weight: 600;">
+        <a href="/" style="color: rgba(244,240,232,0.8); text-decoration: none;">Home</a>
+        <a href="/story" style="color: rgba(244,240,232,0.8); text-decoration: none;">About</a>
+        <a href="/#menu" style="color: rgba(244,240,232,0.8); text-decoration: none;">Menu</a>
+        <a href="/journal" style="color: rgba(244,240,232,0.8); text-decoration: none;">Journal</a>
+        <a href="/franchise" style="color: #E8C98F; text-decoration: none;">Franchise</a>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem; font-size: 0.76rem; color: rgba(244,240,232,0.48);">
+        © 2021–2026 Section-B Coffee (SBC). All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=12" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('franchiseInquiryForm');
+      const statusEl = document.getElementById('frSubmitStatus');
+      if (!form || !statusEl) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('frName').value.trim();
+        const phone = document.getElementById('frPhone').value.trim();
+        const email = document.getElementById('frEmail').value.trim();
+        const city = document.getElementById('frCity').value.trim();
+        const format = document.getElementById('frFormat').value;
+        const space = document.getElementById('frSpace').value;
+        const notes = document.getElementById('frNotes').value.trim();
+
+        const subject = encodeURIComponent(`Section-B Franchise Inquiry — ${city} (${format})`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nTarget City: ${city}\nFormat: ${format}\nSite Status: ${space}\n\nNotes:\n${notes || '-'}`
+        );
+
+        statusEl.style.display = 'block';
+        statusEl.innerHTML = `Ready to send! Opening your email client to <strong>jatin@sectionbcoffee.com</strong> — or <a href="mailto:jatin@sectionbcoffee.com?subject=${subject}&body=${body}" style="color:#0D4B32;font-weight:700;">click here</a> to send directly.`;
+        window.location.href = `mailto:jatin@sectionbcoffee.com?subject=${subject}&body=${body}`;
+      });
+    });
+  </script>
+</body>
+</html>

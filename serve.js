@@ -100,12 +100,22 @@ async function handleRequest(req, res) {
     }
   }
 
-  // 1.8 Dedicated Story Page Route
-  if (urlPath === '/story' || urlPath === '/story/' || urlPath === '/our-story') {
+  // 1.8 Dedicated Story / About Page Route
+  if (urlPath === '/story' || urlPath === '/story/' || urlPath === '/our-story' || urlPath === '/about' || urlPath === '/about/') {
     const storyFile = path.join(__dirname, 'story.html');
     if (fs.existsSync(storyFile)) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(fs.readFileSync(storyFile, 'utf-8'));
+      return;
+    }
+  }
+
+  // 1.9 Dedicated Franchise Page Route
+  if (urlPath === '/franchise' || urlPath === '/franchise/') {
+    const franchiseFile = path.join(__dirname, 'franchise.html');
+    if (fs.existsSync(franchiseFile)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(fs.readFileSync(franchiseFile, 'utf-8'));
       return;
     }
   }

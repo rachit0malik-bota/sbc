@@ -14,8 +14,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=11">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=12">
 
   <style>
     .about-page {
@@ -43,16 +43,17 @@
       margin-bottom: 1.15rem;
     }
     .about-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.85rem, 5.2vw, 4.5rem);
-      line-height: 1.02;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.8vw, 5rem);
+      line-height: 0.99;
       font-weight: 400;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
       color: #1B1512;
       margin: 0 0 1.4rem;
     }
     .about-title em {
-      font-style: italic;
+      font-style: normal;
       color: #0D4B32;
     }
     .about-lead {
@@ -154,10 +155,12 @@
       margin-bottom: 2.25rem;
     }
     .about-h2 {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 3.8vw, 3.1rem);
       font-weight: 400;
-      line-height: 1.08;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      line-height: 1.04;
       margin: 0;
       color: #1B1512;
     }
@@ -250,10 +253,12 @@
       color: #7D6450;
     }
     .story-acc-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
       font-weight: 400;
-      line-height: 1.2;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      line-height: 1.15;
     }
     .story-acc-icon {
       font-size: 1.35rem;
@@ -328,6 +333,7 @@
         <a href="/#menu" class="nav-link" style="color: #1B1512; text-shadow: none;">Menu</a>
         <a href="/journal" class="nav-link" style="color: #1B1512; text-shadow: none;">Journal</a>
         <a href="/#campuses" class="nav-link" style="color: #1B1512; text-shadow: none;">Campuses</a>
+        <a href="/franchise" class="nav-link" style="color: #1B1512; text-shadow: none;">Franchise</a>
       </nav>
 
       <div class="nav-actions">
@@ -388,6 +394,7 @@
       <a href="/#menu" class="drawer-link">Menu</a>
       <a href="/journal" class="drawer-link">Journal</a>
       <a href="/#campuses" class="drawer-link">Campuses</a>
+      <a href="/franchise" class="drawer-link">Franchise</a>
     </nav>
     <div class="drawer-delivery">
       <p class="drawer-delivery-title">ORDER ON ZOMATO</p>
@@ -423,8 +430,14 @@
       </div>
 
       <figure class="about-hero-media">
-        <img src="/storefront.jpg" alt="Section-B Coffee exterior storefront" class="about-hero-photo">
-        <figcaption class="about-hero-caption">Section-B Coffee storefront · Ghaziabad, Delhi-NCR</figcaption>
+        <div style="background: #0D442E; border-radius: 10px; padding: 2.5rem 2.25rem; color: #F6F1E7; border: 1px solid rgba(13, 68, 46, 0.25);">
+          <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C7D8CF; margin-bottom: 1rem;">Brand Ledger · Ghaziabad</div>
+          <div style="font-family: var(--font-display); font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: 1.02; text-transform: uppercase; color: #FFFFFF; margin-bottom: 1.5rem;">Two cafes.<br>Two co-founders.<br>One standard.</div>
+          <div style="border-top: 1px solid rgba(255,255,255,0.16); padding-top: 1.15rem; font-size: 0.86rem; line-height: 1.65; color: rgba(246,241,231,0.85);">
+            Operating across Indirapuram and Rajendra Nagar, now welcoming franchise partners through our <a href="/franchise" style="color: #E8C98F; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(232,201,143,0.5);">Franchise Program →</a>
+          </div>
+        </div>
+        <figcaption class="about-hero-caption">Direct branch photos can be assigned anytime via /?edit=1</figcaption>
       </figure>
     </section>
 
@@ -433,7 +446,7 @@
       <div class="container">
         <header class="team-header">
           <span class="team-eyebrow-pill">The People</span>
-          <h2 class="team-section-title" style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.2rem);">Seven people running <span style="white-space: nowrap;">Section-B.</span></h2>
+          <h2 class="team-section-title">Seven people running <span style="white-space: nowrap;">Section-B.</span></h2>
           <p class="team-section-subtitle">
             Hover any profile card to reveal the direct email address and click to copy it to your clipboard.
           </p>
@@ -577,21 +590,23 @@
       </div>
 
       <div class="spaces-grid">
-        <article class="space-card">
-          <img src="/assets/sbc-interior-2.jpg" alt="Section-B Coffee Indirapuram cafe interior" loading="lazy" decoding="async">
-          <div class="space-card-body">
-            <h3>Indirapuram</h3>
-            <p>854, Niti Khand-1, Indirapuram, Ghaziabad · Open daily 12:00 PM – 11:00 PM</p>
-            <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link">Order on Zomato ↗</a>
+        <article class="space-card" style="background: #FCF9F4; border: 1px solid rgba(18,42,31,0.14); border-radius: 10px; padding: 2rem;">
+          <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0D4B32; margin-bottom: 0.5rem;">Outlet 01 · Ghaziabad</div>
+          <div class="space-card-body" style="padding-top: 0;">
+            <h3 style="font-family: var(--font-display); font-size: 2rem; font-weight: 400; letter-spacing: 0.015em; text-transform: uppercase;">Indirapuram</h3>
+            <p>854, Niti Khand-1, Indirapuram, Ghaziabad, UP 201014</p>
+            <p style="font-size: 0.82rem; color: #7D6450;">Open daily · 12:00 PM – 11:00 PM</p>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link" style="margin-top: 0.8rem;">Order on Zomato ↗</a>
           </div>
         </article>
 
-        <article class="space-card">
-          <img src="/interior.jpg" alt="Section-B Coffee Rajendra Nagar emerald-tiled counter" loading="lazy" decoding="async">
-          <div class="space-card-body">
-            <h3>Rajendra Nagar</h3>
-            <p>Sector 5, Dr. Zakir Hussain Marg, Sahibabad, Ghaziabad · Open daily 11:00 AM – 11:00 PM</p>
-            <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link">Order on Zomato ↗</a>
+        <article class="space-card" style="background: #FCF9F4; border: 1px solid rgba(18,42,31,0.14); border-radius: 10px; padding: 2rem;">
+          <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0D4B32; margin-bottom: 0.5rem;">Outlet 02 · Sahibabad</div>
+          <div class="space-card-body" style="padding-top: 0;">
+            <h3 style="font-family: var(--font-display); font-size: 2rem; font-weight: 400; letter-spacing: 0.015em; text-transform: uppercase;">Rajendra Nagar</h3>
+            <p>Sector 5, Dr. Zakir Hussain Marg, Rajendra Nagar, Sahibabad, Ghaziabad, UP 201005</p>
+            <p style="font-size: 0.82rem; color: #7D6450;">Open daily · 11:00 AM – 11:00 PM</p>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="space-card-link" style="margin-top: 0.8rem;">Order on Zomato ↗</a>
           </div>
         </article>
       </div>
@@ -681,6 +696,7 @@
         <a href="/#menu" style="color: rgba(244,240,232,0.8); text-decoration: none;">Menu</a>
         <a href="/journal" style="color: rgba(244,240,232,0.8); text-decoration: none;">Journal</a>
         <a href="/#campuses" style="color: rgba(244,240,232,0.8); text-decoration: none;">Campuses</a>
+        <a href="/franchise" style="color: rgba(244,240,232,0.8); text-decoration: none;">Franchise</a>
       </div>
       <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem; font-size: 0.76rem; color: rgba(244,240,232,0.48);">
         © 2021–2026 Section-B Coffee (SBC). All rights reserved.
