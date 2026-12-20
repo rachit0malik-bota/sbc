@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" fill="none" role="img" aria-label="Monochrome portrait placeholder">
+  <!-- Clean editorial flat-monochrome portrait silhouette (swappable via /?edit=1) -->
+  <!-- Subtle key-light rim silhouette behind head & shoulders -->
+  <path d="M180 96C218 96 244 128 244 176C244 218 225 247 204 260V279C268 296 322 350 330 440H28C36 350 90 296 154 279V260C133 247 114 218 114 176C114 128 140 96 180 96Z" fill="#051E14" opacity="0.28"/>
+
+  <!-- Tailored dark charcoal coat & shoulders -->
+  <path d="M30 440C38 352 92 298 156 281L180 318L204 281C268 298 322 352 330 440H30Z" fill="#171918"/>
+  <!-- Left shoulder crisp editorial highlight plane -->
+  <path d="M30 440C38 352 92 298 156 281L168 300C112 316 68 364 58 440H30Z" fill="#F2F2F2" opacity="0.16"/>
+  <!-- Minimalist white shirt collar -->
+  <path d="M156 281L180 356L204 281L192 276L180 326L168 276L156 281Z" fill="#EAEAEA"/>
+  <path d="M168 276L180 326L192 276H168Z" fill="#CFCFCF" opacity="0.45"/>
+
+  <!-- Clean geometric lapel lines -->
+  <path d="M156 281L136 312L180 388L180 356L156 281Z" fill="#232625"/>
+  <path d="M204 281L224 312L180 388L180 356L204 281Z" fill="#0F1110"/>
+
+  <!-- Neck (flat studio monochrome) -->
+  <path d="M156 244H204V279C204 291 193 300 180 300C167 300 156 291 156 279V244Z" fill="#D9D9D9"/>
+  <path d="M156 244H204V261C190 271 170 271 156 261V244Z" fill="#1A1A1A" opacity="0.18"/>
+
+  <!-- Subtle ears -->
+  <ellipse cx="122" cy="186" rx="10" ry="20" fill="#CFCFCF"/>
+  <ellipse cx="238" cy="186" rx="10" ry="20" fill="#B6B6B6"/>
+
+  <!-- Clean editorial head silhouette (flat monochrome planes) -->
+  <path d="M180 108C217 108 238 136 238 178C238 224 212 260 180 260C148 260 122 224 122 178C122 136 143 108 180 108Z" fill="#E6E6E6"/>
+  <!-- Soft architectural shadow half-plane -->
+  <path d="M180 108C217 108 238 136 238 178C238 224 212 260 180 260V108Z" fill="#BFBFBF" opacity="0.45"/>
+
+  <!-- Crisp tailored monochrome hair silhouette -->
+  <path d="M119 178C118 124 145 96 182 96C219 96 243 125 241 178C235 151 224 136 205 130C188 125 162 128 144 138C131 146 124 160 119 178Z" fill="#171918"/>
+  <!-- Minimalist white rim highlight along left crown -->
+  <path d="M132 138C144 114 162 103 184 103" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+</svg>

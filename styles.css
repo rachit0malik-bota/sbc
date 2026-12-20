@@ -7793,6 +7793,354 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   }
 }
 
+/* ==========================================================================
+   LEADERSHIP & CORE TEAM (Monochrome Portraits on Flat Emerald Depth)
+   Shared across index.html (#team) and story.html (#team)
+   ========================================================================== */
+.team-section {
+  position: relative;
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+  background: #F6F1E7;
+  border-top: 1px solid rgba(10, 77, 52, 0.08);
+  border-bottom: 1px solid rgba(10, 77, 52, 0.08);
+  contain: layout style;
+}
+
+.team-header {
+  max-width: 760px;
+  margin: 0 auto 3.25rem;
+  text-align: center;
+}
+
+.team-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  background: #0B3D29;
+  color: #E8C98F;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.team-section-title {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #1F140E;
+  margin: 0 0 0.85rem;
+}
+
+.team-section-subtitle {
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+  color: #5C493F;
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+.team-cofounder-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 140, 62, 0.42);
+  background: #FBF7EF;
+  color: #3A2518;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.team-cofounder-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0E5438;
+  flex-shrink: 0;
+}
+
+.team-grid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.team-grid--exec {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.team-grid--core {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.team-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #FCF9F3;
+  border: 1px solid rgba(11, 61, 41, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 10px 28px rgba(31, 20, 14, 0.06);
+  transition: transform 0.34s cubic-bezier(.22, 1, .36, 1),
+              box-shadow 0.34s cubic-bezier(.22, 1, .36, 1),
+              border-color 0.3s ease;
+}
+
+.team-card:hover,
+.team-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(200, 140, 62, 0.72);
+  box-shadow: 0 22px 44px rgba(11, 61, 41, 0.16), 0 0 0 1px rgba(200, 140, 62, 0.25);
+}
+
+.team-card.is-copied {
+  border-color: #0E5438;
+  box-shadow: 0 18px 36px rgba(14, 84, 56, 0.24), 0 0 0 2px rgba(232, 184, 107, 0.65);
+}
+
+/* Flat Emerald Green Depth Frame */
+.team-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.55;
+  background: #0C422C;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Layered flat-depth geometric planes (strictly flat green tonal depth) */
+.team-portrait-frame::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  width: 118%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #072F1F;
+  z-index: 0;
+}
+
+.team-portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 98, 66, 0.35) 0%, rgba(11, 61, 41, 0) 48%, rgba(6, 36, 24, 0.45) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.team-monogram-mark {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(232, 201, 143, 0.72);
+  padding: 0.28rem 0.56rem;
+  border: 1px solid rgba(232, 201, 143, 0.32);
+  border-radius: 6px;
+  z-index: 2;
+  background: rgba(7, 41, 27, 0.45);
+}
+
+.team-index-mark {
+  position: absolute;
+  top: 0.98rem;
+  left: 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.46);
+  z-index: 2;
+}
+
+.team-portrait-img {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(100%) contrast(1.08) brightness(0.98);
+  transition: transform 0.45s cubic-bezier(.22, 1, .36, 1), filter 0.35s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.team-card:hover .team-portrait-img,
+.team-card:focus-visible .team-portrait-img {
+  transform: scale(1.045) translateY(-4px);
+  filter: grayscale(100%) contrast(1.14) brightness(1.02);
+}
+
+/* Hover-to-Copy Email Ribbon inside Portrait Frame */
+.team-copy-overlay {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.56rem 0.72rem;
+  border-radius: 10px;
+  background: #07291B;
+  border: 1px solid rgba(232, 184, 107, 0.58);
+  color: #FAF6EE;
+  font-size: 0.73rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(.22, 1, .36, 1), background 0.25s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.team-card:hover .team-copy-overlay,
+.team-card:focus-visible .team-copy-overlay,
+.team-card.is-copied .team-copy-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-card.is-copied .team-copy-overlay {
+  background: #0E5438;
+  border-color: #E8C98F;
+  color: #FFF9EC;
+}
+
+.team-copy-email-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.71rem;
+  letter-spacing: 0.01em;
+}
+
+.team-copy-cta {
+  flex-shrink: 0;
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  background: #E8C98F;
+  color: #07291B;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.team-card.is-copied .team-copy-cta {
+  background: #FFFFFF;
+  color: #0B3D29;
+}
+
+/* Card Typography & Metadata */
+.team-card-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  background: #FCF9F3;
+  border-top: 2px solid #C89B54;
+}
+
+.team-role-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #0D5236;
+}
+
+.team-role-badge--core {
+  color: #8A6132;
+}
+
+.team-member-name {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1F140E;
+  line-height: 1.2;
+}
+
+.team-member-email {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6B564A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.team-grid--core .team-member-name {
+  font-size: 1.12rem;
+}
+
+@media (max-width: 1024px) {
+  .team-grid--exec {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .team-grid--core {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .team-grid--exec,
+  .team-grid--core {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .team-card-body {
+    padding: 0.9rem 0.95rem 1rem;
+  }
+  .team-member-name,
+  .team-grid--core .team-member-name {
+    font-size: 1.02rem;
+  }
+  .team-copy-overlay {
+    padding: 0.48rem 0.62rem;
+  }
+  .team-copy-email-text {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .team-grid--exec,
+  .team-grid--core {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+  .team-copy-email-text {
+    display: inline;
+  }
+}
+
 
 
 

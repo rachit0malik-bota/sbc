@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 
   <!-- Deferred Animation Libraries: GSAP, ScrollTrigger, Lenis & Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -59,7 +59,7 @@
 
       <!-- Right: Desk 14 Badge (Non-Loginable Story Anchor) + Order Online Dropdown + Mobile Toggle -->
       <div class="nav-actions">
-        <a href="#origin" class="nav-admin-link" title="Born at Desk 14 · Est. 2021">
+        <a href="#story" class="nav-admin-link" title="Born at Desk 14 · Est. 2021">
           <span class="nav-admin-star" aria-hidden="true">✦</span>
           <span>Desk 14</span>
         </a>
@@ -137,7 +137,7 @@
       <a href="#alumni" class="drawer-link">Alumni Reviews</a>
       <a href="/journal" class="drawer-link">Journal &amp; Dispatches</a>
       <a href="#campuses" class="drawer-link">Our Campuses</a>
-      <a href="#origin" class="drawer-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 · Our Classroom Story</a>
+      <a href="#story" class="drawer-link" style="color: var(--color-caramel); font-weight: 700;">✦ Desk 14 · Our Classroom Story</a>
     </nav>
 
     <div class="drawer-delivery">
@@ -310,14 +310,14 @@
                 </div>
                 <h3 class="manuscript-headline">The Section-B Obsession</h3>
                 <p class="manuscript-lead">
-                  While the rest of Section-B scribbled textbook formulas, our founder Arpit sat in the back row obsessing over Arabica extraction curves, bean origins, and the roasting arts.
+                  While the rest of Section-B scribbled textbook formulas, our two co-founders sat in the back row obsessing over Arabica extraction curves, bean origins, and the roasting arts.
                 </p>
                 <p class="manuscript-body">
                   Tired of bitter instant powders and burnt dark-roast chains, notebook margins turned into canvas for extraction yields, grind distributions, and estate elevation notes. A stubborn conviction formed: specialty coffee shouldn't be an elitist club — it should be an honest, unhurried ritual born right here.
                 </p>
                 <div class="student-note-block">
                   <p class="student-note-text">
-                    "Why settle for burnt robusta when shade-grown Arabica from Chikmagalur exists? Section-B deserves an authentic brew bar." — Arpit, Desk 14
+                    "Why settle for burnt robusta when shade-grown Arabica from Chikmagalur exists? Section-B deserves an authentic brew bar." — Co-Founders, Desk 14
                   </p>
                 </div>
                 <div class="manuscript-pills-row">
@@ -350,7 +350,7 @@
                 </p>
                 <div class="student-note-block">
                   <p class="student-note-text">
-                    "1,350m elevation + shaded forest canopy = natural caramel sweetness. Real coffee craft begins with the soil." — Arpit, Desk 14
+                    "1,350m elevation + shaded forest canopy = natural caramel sweetness. Real coffee craft begins with the soil." — Co-Founders, Desk 14
                   </p>
                 </div>
                 <div class="manuscript-pills-row">
@@ -514,6 +514,151 @@
     </section>
 
     <!-- =======================================================================
+         SECTION B2 — LEADERSHIP & CORE TEAM (The 7 People Behind Desk 14)
+         Monochrome editorial portraits on flat emerald depth + hover copy email
+         ======================================================================= -->
+    <section id="team" class="team-section" aria-label="Leadership and Core Team">
+      <div class="container">
+        <header class="team-header">
+          <span class="team-eyebrow-pill">✦ About The Team · Desk 14</span>
+          <h2 class="team-section-title">The Seven Minds Behind Section-B</h2>
+          <p class="team-section-subtitle">
+            Built from a shared back-bench conviction into a craft coffee house. Hover any portrait to reveal and copy their direct Section-B email.
+          </p>
+          <div class="team-cofounder-strip">
+            <span class="team-cofounder-dot" aria-hidden="true"></span>
+            <span>Founded by Two Co-Founders · Est. 2021</span>
+          </div>
+        </header>
+
+        <!-- Executive Row (3) -->
+        <div class="team-grid team-grid--exec">
+          <article class="team-card" role="button" tabindex="0" data-copy-email="jatin@sectionbcoffee.com" aria-label="Jatin Tomar, CEO — click to copy jatin@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">01</span>
+              <span class="team-monogram-mark">JT</span>
+              <img src="assets/team/portrait-bw.svg" alt="Jatin Tomar monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">jatin@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">Chief Executive Officer · CEO</span>
+              <h3 class="team-member-name">Jatin Tomar</h3>
+              <p class="team-member-email">jatin@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="prince@sectionbcoffee.com" aria-label="Prince Malik, Legal Head — click to copy prince@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">02</span>
+              <span class="team-monogram-mark">PM</span>
+              <img src="assets/team/portrait-bw.svg" alt="Prince Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">prince@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">Legal Head</span>
+              <h3 class="team-member-name">Prince Malik</h3>
+              <p class="team-member-email">prince@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="rachit@sectionbcoffee.com" aria-label="Rachit Malik, Tech Head — click to copy rachit@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">03</span>
+              <span class="team-monogram-mark">RM</span>
+              <img src="assets/team/portrait-bw.svg" alt="Rachit Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">rachit@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge">Tech Head</span>
+              <h3 class="team-member-name">Rachit Malik</h3>
+              <p class="team-member-email">rachit@sectionbcoffee.com</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Leadership & Core Team Row (4) -->
+        <div class="team-grid team-grid--core">
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivamm@sectionbcoffee.com" aria-label="Shivam Malik, Leadership & Core Team — click to copy shivamm@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">04</span>
+              <span class="team-monogram-mark">SM</span>
+              <img src="assets/team/portrait-bw.svg" alt="Shivam Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivamm@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivam Malik</h3>
+              <p class="team-member-email">shivamm@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivamd@sectionbcoffee.com" aria-label="Shivam Dhama, Leadership & Core Team — click to copy shivamd@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">05</span>
+              <span class="team-monogram-mark">SD</span>
+              <img src="assets/team/portrait-bw.svg" alt="Shivam Dhama monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivamd@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivam Dhama</h3>
+              <p class="team-member-email">shivamd@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="arpit@sectionbcoffee.com" aria-label="Arpit Malik, Leadership & Core Team — click to copy arpit@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">06</span>
+              <span class="team-monogram-mark">AM</span>
+              <img src="assets/team/portrait-bw.svg" alt="Arpit Malik monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">arpit@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Arpit Malik</h3>
+              <p class="team-member-email">arpit@sectionbcoffee.com</p>
+            </div>
+          </article>
+
+          <article class="team-card" role="button" tabindex="0" data-copy-email="shivesh@sectionbcoffee.com" aria-label="Shivesh Tomar, Leadership & Core Team — click to copy shivesh@sectionbcoffee.com">
+            <div class="team-portrait-frame">
+              <span class="team-index-mark">07</span>
+              <span class="team-monogram-mark">ST</span>
+              <img src="assets/team/portrait-bw.svg" alt="Shivesh Tomar monochrome portrait" class="team-portrait-img" loading="lazy" decoding="async">
+              <div class="team-copy-overlay" aria-hidden="true">
+                <span class="team-copy-email-text">shivesh@sectionbcoffee.com</span>
+                <span class="team-copy-cta">Copy</span>
+              </div>
+            </div>
+            <div class="team-card-body">
+              <span class="team-role-badge team-role-badge--core">Leadership &amp; Core Team</span>
+              <h3 class="team-member-name">Shivesh Tomar</h3>
+              <p class="team-member-email">shivesh@sectionbcoffee.com</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
          SECTION C — CHAPTER 3: ORIGIN JOURNEY & ROASTING CRAFT (Bento Grid)
          Using the new Caramel Flowing Video!
          ======================================================================= -->
@@ -592,7 +737,7 @@
               <!-- Handwritten Student Margin Note (Caveat Blue Ink) -->
               <div class="student-note-block">
                 <p class="student-note-text">
-                  ✦ Arpit's Note: "Tested during 1st period chem — 18hr slow drip yields pure cacao & speculoos. Zero bitterness."
+                  ✦ Desk 14 Note: "Tested during 1st period chem — 18hr slow drip yields pure cacao & speculoos. Zero bitterness."
                 </p>
               </div>
 
@@ -1391,7 +1536,7 @@
                 <div class="journal-card-body">
                   <div class="journal-card-author">
                     <span class="author-icon">✒️</span>
-                    <span class="author-name">Arpit · Founder (Desk 14)</span>
+                    <span class="author-name">Co-Founders (Desk 14)</span>
                     <span class="author-dot">·</span>
                     <span class="pub-date">October 2026</span>
                   </div>
@@ -1453,7 +1598,7 @@
                 <div class="journal-card-body">
                   <div class="journal-card-author">
                     <span class="author-icon">🏫</span>
-                    <span class="author-name">Arpit · Founder</span>
+                    <span class="author-name">Co-Founders · SBC</span>
                     <span class="author-dot">·</span>
                     <span class="pub-date">October 2026</span>
                   </div>
@@ -2186,7 +2331,7 @@
               <!-- Pre-seeded Note 1 -->
               <div class="desk-sticky-note" style="transform: rotate(-1.5deg);">
                 <div class="sticky-pin"></div>
-                <span class="sticky-author">ARPIT · FOUNDER</span>
+                <span class="sticky-author">CO-FOUNDERS · DESK 14</span>
                 <p class="sticky-message">"Started with doodles in notebook Section-B. Today we roast for Delhi-NCR & Bangalore. Coffee, but better."</p>
               </div>
 
@@ -2523,7 +2668,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
   <script src="assets/sbc-cms-live.js?v=9" defer></script>
   <script type="module" src="assets/sbc-menu-lineup.js?v=9"></script>
 </body>

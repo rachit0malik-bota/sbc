@@ -1310,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="journal-card-body">
                 <div class="journal-card-author">
                   <span class="author-icon">✒️</span>
-                  <span class="author-name">${post.author || 'Arpit · Founder (Desk 14)'}</span>
+                  <span class="author-name">${post.author || 'Co-Founders (Desk 14)'}</span>
                   <span class="author-dot">·</span>
                   <span class="pub-date">${new Date(post.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
                 </div>
@@ -2155,6 +2155,63 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // -------------------------------------------------------------------------
+  // 17. Leadership & Core Team — Hover & Click-to-Copy Email Interaction
+  // -------------------------------------------------------------------------
+  function copyTextFallback(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('execCommand copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  document.querySelectorAll('.team-card[data-copy-email]').forEach((card) => {
+    let resetTimer = null;
+    const email = card.getAttribute('data-copy-email');
+    const ctaEl = card.querySelector('.team-copy-cta');
+    const originalCta = ctaEl ? ctaEl.textContent : 'Copy';
+
+    const triggerCopy = (e) => {
+      if (e && e.target && e.target.closest('.cms-media-edit-btn')) return;
+      if (!email) return;
+      copyTextFallback(email)
+        .then(() => {
+          clearTimeout(resetTimer);
+          card.classList.add('is-copied');
+          if (ctaEl) ctaEl.textContent = '✓ Copied';
+          resetTimer = setTimeout(() => {
+            card.classList.remove('is-copied');
+            if (ctaEl) ctaEl.textContent = originalCta;
+          }, 2200);
+        })
+        .catch(() => {});
+    };
+
+    card.addEventListener('click', triggerCopy);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerCopy(e);
+      }
+    });
+  });
 
 });
 
