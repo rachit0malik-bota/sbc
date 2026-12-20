@@ -28,6 +28,14 @@
       "destination": "/tv.html"
     },
     {
+      "source": "/tv-festive",
+      "destination": "/tv-festive.html"
+    },
+    {
+      "source": "/holiday-tv",
+      "destination": "/tv-festive.html"
+    },
+    {
       "source": "/display",
       "destination": "/tv.html"
     },

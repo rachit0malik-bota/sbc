@@ -130,6 +130,16 @@ async function handleRequest(req, res) {
     }
   }
 
+  // 1.96 Festive Christmas Light Café TV Reel Route
+  if (urlPath === '/tv-festive' || urlPath === '/tv-festive/' || urlPath === '/holiday-tv') {
+    const tvFestiveFile = path.join(__dirname, 'tv-festive.html');
+    if (fs.existsSync(tvFestiveFile)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(fs.readFileSync(tvFestiveFile, 'utf-8'));
+      return;
+    }
+  }
+
   // 2. Dynamic SSR Journal & Blog Directory Routes (/journal, /blog)
   if (urlPath === '/journal' || urlPath === '/journal/' || urlPath === '/blog' || urlPath === '/blog/') {
     const html = renderBlogDirectory(host);
