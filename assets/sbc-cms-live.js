@@ -291,7 +291,7 @@
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'admin69', password: pass }),
+        body: JSON.stringify({ username: 'us@sectionbcoffee.com', password: pass }),
       });
       if (res.ok) {
         sessionStorage.setItem('sbc_admin_auth', 'verified');
