@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=17">
 
   <style>
     .franchise-page {
@@ -683,22 +683,46 @@
     </section>
   </main>
 
-  <footer class="site-footer" style="background: #17120E; color: #F4F0E8; padding: 3.5rem 2rem 2rem;">
-    <div class="container" style="max-width: 1180px; margin: 0 auto; text-align: center;">
-      <div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 1rem;">
-        <span style="font-family: var(--font-display); font-size: 1.65rem; letter-spacing: 0.02em; color: #FFF;">SBC</span>
-        <span style="color: #8CA89A;">/</span>
-        <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: #9AC4B0;">SECTION-B COFFEE</span>
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h4 class="footer-brand-title">SBC</h4>
+          <p class="footer-brand-motto">"Coffee, But Better."</p>
+          <p class="footer-desc">
+            Born in a classroom daydream, roasted for coffee enthusiasts across Delhi-NCR. Single-origin estate beans, unhurried extraction, and genuine hospitality.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">NAVIGATION</h5>
+          <div class="footer-links">
+            <a href="/" class="footer-link">Home</a>
+            <a href="/story" class="footer-link">About &amp; Team</a>
+            <a href="/#menu" class="footer-link">Menu</a>
+            <a href="/journal" class="footer-link">Journal</a>
+            <a href="/#campuses" class="footer-link">Campuses</a>
+            <a href="/franchise" class="footer-link">Franchise</a>
+            <a href="/download-menu" class="footer-link">Official Menu PDF</a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">OUTLET HOURS</h5>
+          <div class="footer-links">
+            <span class="footer-link">Indirapuram: 12:00 PM – 11:00 PM</span>
+            <span class="footer-link">Rajendra Nagar: 11:00 AM – 11:00 PM</span>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="footer-link">Zomato · Indirapuram ↗</a>
+            <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="footer-link">Zomato · Rajendra Nagar ↗</a>
+            <a href="https://www.instagram.com/sectionbcoffee.india/" target="_blank" rel="noopener noreferrer" class="footer-link" style="color: var(--color-caramel); font-weight: 700;">@sectionbcoffee.india ↗</a>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; justify-content: center; gap: 1.75rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; font-size: 0.84rem; font-weight: 600;">
-        <a href="/" style="color: rgba(244,240,232,0.8); text-decoration: none;">Home</a>
-        <a href="/story" style="color: rgba(244,240,232,0.8); text-decoration: none;">About</a>
-        <a href="/#menu" style="color: rgba(244,240,232,0.8); text-decoration: none;">Menu</a>
-        <a href="/journal" style="color: rgba(244,240,232,0.8); text-decoration: none;">Journal</a>
-        <a href="/franchise" style="color: #E8C98F; text-decoration: none;">Franchise</a>
-      </div>
-      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.25rem; font-size: 0.76rem; color: rgba(244,240,232,0.48);">
-        © 2021–2026 Section-B Coffee (SBC). All rights reserved. · <a href="/admin" class="footer-staff-login">Staff Login</a>
+
+      <div class="footer-bottom">
+        <div class="xmas-footer-note" aria-label="Holiday greeting">✦ Warm Christmas wishes from Section-B Coffee</div>
+        <p>© 2021–2026 SBC (Section-B Coffee) · All Rights Reserved. · <a href="/admin" class="footer-staff-login">Staff Login</a></p>
+        <p>Ghaziabad, Delhi-NCR · jatin@sectionbcoffee.com</p>
       </div>
     </div>
   </footer>
@@ -711,24 +735,41 @@
       const statusEl = document.getElementById('frSubmitStatus');
       if (!form || !statusEl) return;
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('frName').value.trim();
-        const phone = document.getElementById('frPhone').value.trim();
-        const email = document.getElementById('frEmail').value.trim();
-        const city = document.getElementById('frCity').value.trim();
-        const format = document.getElementById('frFormat').value;
-        const space = document.getElementById('frSpace').value;
-        const notes = document.getElementById('frNotes').value.trim();
+        const btn = form.querySelector('button[type="submit"]');
+        const payload = {
+          name: document.getElementById('frName').value.trim(),
+          phone: document.getElementById('frPhone').value.trim(),
+          email: document.getElementById('frEmail').value.trim(),
+          city: document.getElementById('frCity').value.trim(),
+          format: document.getElementById('frFormat').value,
+          spaceStatus: document.getElementById('frSpace').value,
+          notes: document.getElementById('frNotes').value.trim(),
+        };
 
-        const subject = encodeURIComponent(`Section-B Franchise Inquiry — ${city} (${format})`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nTarget City: ${city}\nFormat: ${format}\nSite Status: ${space}\n\nNotes:\n${notes || '-'}`
-        );
-
+        if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
         statusEl.style.display = 'block';
-        statusEl.innerHTML = `Ready to send! Opening your email client to <strong>jatin@sectionbcoffee.com</strong> — or <a href="mailto:jatin@sectionbcoffee.com?subject=${subject}&body=${body}" style="color:#0D4B32;font-weight:700;">click here</a> to send directly.`;
-        window.location.href = `mailto:jatin@sectionbcoffee.com?subject=${subject}&body=${body}`;
+        try {
+          const res = await fetch('/api/franchise/inquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (res.ok && data.inquiry) {
+            statusEl.innerHTML = `✓ Inquiry received (<strong>${data.inquiry.id}</strong>) for <strong>${payload.city}</strong>. Our team will reach out shortly.`;
+            form.reset();
+          } else {
+            throw new Error(data.error || 'Could not submit inquiry');
+          }
+        } catch (err) {
+          const subject = encodeURIComponent(`Section-B Franchise Inquiry — ${payload.city} (${payload.format})`);
+          const body = encodeURIComponent(`Name: ${payload.name}\nPhone: ${payload.phone}\nEmail: ${payload.email}\nCity: ${payload.city}\nFormat: ${payload.format}\n\nNotes:\n${payload.notes || '-'}`);
+          statusEl.innerHTML = `Saved fallback: please <a href="mailto:jatin@sectionbcoffee.com?subject=${subject}&body=${body}" style="color:#0D4B32;font-weight:700;">email jatin@sectionbcoffee.com directly</a>.`;
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Send Franchise Inquiry'; }
+        }
       });
     });
   </script>

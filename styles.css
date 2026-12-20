@@ -8164,15 +8164,30 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
 .alumni-section,
 .community-gallery-section,
 .quiz-guestbook-section,
-.final-brand-section,
 .campuses-section {
   position: relative;
   z-index: 2;
 }
 
+/* Keep the coffee stream flowing visibly into the doodle guy above the footer */
+.final-brand-section {
+  position: relative;
+  z-index: 0;
+  background-color: var(--color-primary-dark);
+}
+
+.final-brand-section .container,
+.final-brand-section .final-brand-content,
+.final-brand-section .final-brand-heading,
+.final-brand-section .final-brand-subtitle,
+.final-brand-section .final-cta-group {
+  position: relative;
+  z-index: 3;
+}
+
 .site-footer {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   contain: layout style;
 }
 
