@@ -8071,6 +8071,7 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
 
 /* Card Typography */
 .team-card-body {
+  flex: 1;
   padding: 1.05rem 1.1rem 1.15rem;
   display: flex;
   flex-direction: column;

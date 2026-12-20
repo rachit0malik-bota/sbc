@@ -606,9 +606,11 @@
       host.appendChild(chip);
     });
 
-    // 3. Mount "🖼️ Swap Photo" buttons directly onto editable section <img> photos
+    // 3. Mount "🖼️ Swap Photo" buttons directly onto editable section <img> photos (including empty team portrait slots)
     const imgEls = Array.from(document.querySelectorAll('img')).filter(
-      (img) => !img.closest('#fullMenuModal, .sbc-menu-stage, .nav-actions, .site-header') && (img.clientWidth > 80 || img.clientHeight > 80)
+      (img) =>
+        !img.closest('#fullMenuModal, .sbc-menu-stage, .nav-actions, .site-header') &&
+        (img.classList.contains('team-portrait-img') || img.clientWidth > 80 || img.clientHeight > 80)
     );
     imgEls.forEach((img) => {
       const host = img.parentElement;
@@ -617,9 +619,17 @@
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'cms-media-overlay-chip';
-      chip.style.top = 'auto';
-      chip.style.bottom = '10px';
-      chip.textContent = '🖼️ Replace Photo';
+      if (img.classList.contains('team-portrait-img')) {
+        chip.style.top = '10px';
+        chip.style.right = '10px';
+        chip.style.bottom = 'auto';
+        chip.style.left = 'auto';
+        chip.textContent = img.getAttribute('src') ? '🖼️ Change Photo' : '📷 Add Photo';
+      } else {
+        chip.style.top = 'auto';
+        chip.style.bottom = '10px';
+        chip.textContent = '🖼️ Replace Photo';
+      }
       chip.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();

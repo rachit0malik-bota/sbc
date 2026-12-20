@@ -2189,7 +2189,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const originalCta = ctaEl ? ctaEl.textContent : 'Copy';
 
     const triggerCopy = (e) => {
-      if (e && e.target && e.target.closest('.cms-media-edit-btn')) return;
+      if (document.body.classList.contains('cms-visual-edit-active')) return;
+      if (e && e.target && e.target.closest('.cms-media-overlay-chip')) return;
       if (!email) return;
       copyTextFallback(email)
         .then(() => {
