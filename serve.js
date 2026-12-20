@@ -120,6 +120,16 @@ async function handleRequest(req, res) {
     }
   }
 
+  // 1.95 Café TV Display Reel Route
+  if (urlPath === '/tv' || urlPath === '/tv/' || urlPath === '/display' || urlPath === '/display/') {
+    const tvFile = path.join(__dirname, 'tv.html');
+    if (fs.existsSync(tvFile)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(fs.readFileSync(tvFile, 'utf-8'));
+      return;
+    }
+  }
+
   // 2. Dynamic SSR Journal & Blog Directory Routes (/journal, /blog)
   if (urlPath === '/journal' || urlPath === '/journal/' || urlPath === '/blog' || urlPath === '/blog/') {
     const html = renderBlogDirectory(host);

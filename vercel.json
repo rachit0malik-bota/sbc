@@ -24,6 +24,14 @@
       "destination": "/franchise.html"
     },
     {
+      "source": "/tv",
+      "destination": "/tv.html"
+    },
+    {
+      "source": "/display",
+      "destination": "/tv.html"
+    },
+    {
       "source": "/our-story",
       "destination": "/story.html"
     },

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Section-B Coffee — Café TV Showcase Reel</title>
+  <meta name="description" content="Continuous looping 16:9 café TV digital menu showcase for Section-B Coffee — Indirapuram & Rajendra Nagar." />
+  <meta name="theme-color" content="#04160F" />
+  <link rel="icon" type="image/svg+xml" href="/coffee-bean.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "AntonLocal";
+      src: url("/assets/sbc-3d-cup/vendor/anton.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-deep: #03110B;
+      --bg-mid: #08291B;
+      --bg-edge: #010906;
+      --emerald: #0A4D34;
+      --cream: #FBF8F2;
+      --cream-soft: rgba(251, 248, 242, 0.78);
+      --cream-mute: rgba(251, 248, 242, 0.50);
+      --gold: #E8C98F;
+      --gold-dim: rgba(232, 201, 143, 0.28);
+      --accent: #C87D32;
+      --accent-glow: rgba(200, 125, 50, 0.36);
+      --disp: "AntonLocal", "Anton", Impact, sans-serif;
+      --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--cream);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    body.idle-cursor {
+      cursor: none;
+    }
+
+    /* ── Full-screen Studio Stage (Lemo-Opuscar Dark Emerald Glass Product) ── */
+    .tv-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 64% at 64% 48%, rgba(15, 72, 48, 0.52) 0%, rgba(4, 22, 15, 0) 68%),
+        radial-gradient(ellipse 90% 90% at 15% 88%, rgba(10, 56, 37, 0.45) 0%, transparent 62%),
+        linear-gradient(155deg, #052016 0%, #03110B 52%, #010906 100%);
+    }
+
+    /* Subtle dynamic accent halo behind the hero drink */
+    .studio-halo {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle 42vw at 64% 49%, var(--accent-glow) 0%, rgba(0, 0, 0, 0) 64%),
+        radial-gradient(ellipse 46% 14% at 64% 82%, var(--accent-glow) 0%, rgba(0, 0, 0, 0) 72%);
+      transition: background 1.1s var(--ease-soft);
+      opacity: 0.92;
+    }
+
+    /* Slowly drifting diagonal glass strip-light sweep (lemo-opuscar signature) */
+    .studio-strip-light {
+      position: absolute;
+      top: -25%;
+      left: -35%;
+      width: 34vw;
+      height: 160%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 248, 232, 0) 0%,
+        rgba(255, 244, 220, 0.045) 38%,
+        rgba(255, 250, 238, 0.085) 50%,
+        rgba(255, 244, 220, 0.03) 62%,
+        rgba(255, 248, 232, 0) 100%
+      );
+      transform: skewX(-18deg) translate3d(-10vw, 0, 0);
+      animation: stripSweep 14s ease-in-out infinite;
+    }
+
+    @keyframes stripSweep {
+      0%, 100% { transform: skewX(-18deg) translate3d(-12vw, 0, 0); opacity: 0.55; }
+      50% { transform: skewX(-18deg) translate3d(128vw, 0, 0); opacity: 0.95; }
+    }
+
+    /* Subtle dark studio vignette & architectural hairline grid */
+    .studio-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(ellipse 84% 80% at 50% 48%, transparent 52%, rgba(0, 6, 4, 0.68) 100%);
+    }
+
+    .studio-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 27vh;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(6, 30, 20, 0) 0%, rgba(4, 18, 12, 0.72) 55%, rgba(1, 8, 5, 0.96) 100%);
+      border-top: 1px solid rgba(232, 201, 143, 0.09);
+    }
+
+    /* Subtle winter snowfall (GPU transform only, toggleable) */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.5s ease;
+    }
+    body.snow-off .snow-layer { opacity: 0; }
+    .snow-flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(251, 248, 242, 0.75);
+      will-change: transform;
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      from { transform: translate3d(0, -4vh, 0); }
+      to { transform: translate3d(var(--drift, 28px), 106vh, 0); }
+    }
+
+    /* ── Persistent Brand Top Bar (TV Title-Safe 5.2vw / 5vh) ── */
+    .tv-header {
+      position: absolute;
+      top: 4.4vh;
+      left: 5vw;
+      right: 5vw;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .tv-brand {
+      display: flex;
+      align-items: center;
+      gap: 1vw;
+    }
+    .tv-brand-mark {
+      width: clamp(34px, 2.8vw, 52px);
+      height: clamp(34px, 2.8vw, 52px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 201, 143, 0.55);
+      background: #0A4D34;
+      display: grid;
+      place-items: center;
+      font-family: var(--disp);
+      font-size: clamp(14px, 1.25vw, 23px);
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
+    }
+    .tv-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tv-brand-name {
+      font-family: var(--disp);
+      font-size: clamp(19px, 1.75vw, 32px);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--cream);
+    }
+    .tv-brand-sub {
+      font-size: clamp(9px, 0.72vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .tv-header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.4vw;
+    }
+    .tv-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5vw;
+      padding: 0.55vh 1.05vw;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 143, 0.32);
+      background: rgba(4, 24, 16, 0.72);
+      font-size: clamp(9px, 0.74vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+    }
+    .tv-live-dot {
+      width: clamp(6px, 0.5vw, 9px);
+      height: clamp(6px, 0.5vw, 9px);
+      border-radius: 50%;
+      background: #E8C98F;
+      animation: livePulse 2.4s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .tv-clock {
+      font-family: var(--disp);
+      font-size: clamp(18px, 1.55vw, 28px);
+      letter-spacing: 0.06em;
+      color: var(--cream-soft);
+      min-width: 4.5ch;
+      text-align: right;
+    }
+
+    /* ── Declarative HyperFrames Clips (Layers) ── */
+    .clip {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease), visibility 0.85s var(--ease);
+    }
+    .clip.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ── Scene 0: Intro Hook ── */
+    .intro-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6vh 6vw 10vh;
+      text-align: center;
+    }
+    .intro-eyebrow {
+      font-size: clamp(11px, 1.05vw, 19px);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8vh;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.8s var(--ease) 0.12s, transform 0.85s var(--ease) 0.12s;
+    }
+    .intro-scene.is-active .intro-eyebrow { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .intro-headline {
+      position: relative;
+      font-family: var(--disp);
+      font-size: clamp(68px, 12.2vw, 224px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--cream);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.96);
+      transition: opacity 0.9s var(--ease) 0.22s, transform 1.05s var(--ease) 0.22s;
+    }
+    .intro-scene.is-active .intro-headline {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .intro-tagline {
+      margin-top: 2.2vh;
+      font-family: var(--disp);
+      font-size: clamp(28px, 3.8vw, 68px);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.8s var(--ease) 0.38s, transform 0.9s var(--ease) 0.38s;
+    }
+    .intro-scene.is-active .intro-tagline { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .intro-cups-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.2vw;
+      margin-top: 4vh;
+      height: 34vh;
+    }
+    .intro-cups-row img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+      opacity: 0;
+      transform: translate3d(0, 48px, 0) scale(0.92);
+      transition: opacity 0.95s var(--ease), transform 1.1s var(--ease);
+    }
+    .intro-scene.is-active .intro-cups-row img:nth-child(1) { transition-delay: 0.42s; opacity: 0.86; transform: translate3d(0, 14px, 0) rotate(-6deg) scale(0.86); }
+    .intro-scene.is-active .intro-cups-row img:nth-child(2) { transition-delay: 0.32s; opacity: 1; transform: translate3d(0, 0, 0) scale(1.06); }
+    .intro-scene.is-active .intro-cups-row img:nth-child(3) { transition-delay: 0.48s; opacity: 0.86; transform: translate3d(0, 14px, 0) rotate(6deg) scale(0.86); }
+
+    /* ── Category Bumper Card ── */
+    .bumper-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6vh 6vw;
+      text-align: center;
+      background: radial-gradient(circle 50vw at 50% 50%, var(--accent-glow) 0%, rgba(3, 17, 11, 0) 68%);
+    }
+    .bumper-index {
+      font-size: clamp(12px, 1.1vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5vh;
+    }
+    .bumper-title {
+      font-family: var(--disp);
+      font-size: clamp(64px, 10.5vw, 196px);
+      line-height: 0.94;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cream);
+      transform: scale(0.95);
+      transition: transform 1.2s var(--ease);
+    }
+    .bumper-scene.is-active .bumper-title {
+      transform: scale(1.02);
+    }
+    .bumper-rule {
+      width: 10vw;
+      height: 3px;
+      margin-top: 2.5vh;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── Main Studio Arc Drink Scene ── */
+    .arc-scene {
+      display: block;
+    }
+
+    /* Left editorial copy block (Title-Safe TV Margin) */
+    .drink-copy {
+      position: absolute;
+      left: 5vw;
+      top: 50%;
+      width: 40vw;
+      max-width: 760px;
+      transform: translate3d(0, -48%, 0);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .drink-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9vw;
+      margin-bottom: 1.6vh;
+    }
+    .drink-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45vw;
+      padding: 0.55vh 1vw;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 143, 0.38);
+      background: rgba(10, 77, 52, 0.55);
+      font-size: clamp(10px, 0.85vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .drink-counter {
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--cream-mute);
+    }
+    .drink-name-wrap {
+      overflow: hidden;
+      padding: 0.2vh 0 0.6vh;
+    }
+    .drink-name {
+      font-family: var(--disp);
+      font-size: clamp(48px, 6.2vw, 118px);
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.65s var(--ease), opacity 0.5s var(--ease);
+    }
+    .drink-name.is-swap {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+    }
+    .drink-subtitle {
+      margin-top: 1.8vh;
+      font-size: clamp(15px, 1.45vw, 27px);
+      line-height: 1.48;
+      font-weight: 500;
+      color: var(--cream-soft);
+      max-width: 34ch;
+      transition: opacity 0.55s var(--ease), transform 0.65s var(--ease);
+    }
+    .drink-subtitle.is-swap {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    .drink-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65vw;
+      margin-top: 2.6vh;
+      transition: opacity 0.55s var(--ease);
+    }
+    .drink-notes.is-swap { opacity: 0; }
+    .note-pill {
+      padding: 0.65vh 1.15vw;
+      border-radius: 999px;
+      border: 1.25px solid rgba(251, 248, 242, 0.24);
+      background: rgba(251, 248, 242, 0.06);
+      font-size: clamp(11px, 0.92vw, 17px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .note-pill.is-primary {
+      border-color: var(--accent);
+      background: rgba(232, 201, 143, 0.14);
+      color: var(--gold);
+    }
+
+    .drink-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4vw;
+      margin-top: 3.4vh;
+      padding-top: 2.2vh;
+      border-top: 1px solid rgba(232, 201, 143, 0.20);
+      transition: opacity 0.55s var(--ease);
+    }
+    .drink-specs.is-swap { opacity: 0; }
+    .spec-label {
+      font-size: clamp(9px, 0.72vw, 13px);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35vh;
+    }
+    .spec-val {
+      font-size: clamp(12px, 1.04vw, 19px);
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .drink-tagline-bar {
+      position: absolute;
+      left: 5vw;
+      bottom: 6.2vh;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 1.1vw;
+      font-size: clamp(10px, 0.85vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cream-mute);
+    }
+    .drink-tagline-sep {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* Right 2.5D Studio Arc Cup Stage — clean mask guarantees zero overlap with left text */
+    .arc-stage-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      perspective: 1450px;
+      overflow: hidden;
+      z-index: 15;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 41%, rgba(0,0,0,0.4) 46%, #000 52%, #000 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, transparent 41%, rgba(0,0,0,0.4) 46%, #000 52%, #000 100%);
+    }
+
+    /* Pedestal glow ellipse & grounded contact shadow directly beneath hero cup */
+    .arc-pedestal {
+      position: absolute;
+      left: 69vw;
+      top: 78.5vh;
+      width: clamp(270px, 26vw, 500px);
+      height: clamp(44px, 4.8vh, 84px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(232, 201, 143, 0.34);
+      background:
+        radial-gradient(ellipse 52% 48% at 50% 48%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 76%),
+        radial-gradient(ellipse at center, rgba(232, 201, 143, 0.22) 0%, rgba(10, 77, 52, 0.09) 56%, transparent 76%);
+      box-shadow: 0 0 72px 12px var(--accent-glow);
+      transition: box-shadow 1s var(--ease-soft);
+      pointer-events: none;
+    }
+
+    .arc-cup {
+      position: absolute;
+      left: 69vw;
+      top: 52.5vh;
+      height: clamp(340px, 60vh, 690px);
+      width: clamp(260px, 34vw, 600px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 2.5vh;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition: transform 1.05s var(--ease), opacity 0.8s var(--ease);
+    }
+    .arc-cup img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .arc-cup.is-hero {
+      z-index: 22;
+    }
+    .arc-cup.is-hero img {
+      animation: heroFloat 5.6s ease-in-out infinite;
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -8px, 0) scale(1.015); }
+    }
+    .arc-cup.is-near {
+      z-index: 16;
+    }
+    .arc-cup.is-far {
+      z-index: 12;
+    }
+
+    /* ── Festive Christmas Feature Scene ── */
+    .xmas-scene {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 11vh 5.5vw 10vh;
+      background:
+        radial-gradient(circle 40vw at 74% 48%, rgba(196, 46, 56, 0.24) 0%, transparent 66%),
+        radial-gradient(circle 34vw at 26% 52%, rgba(232, 201, 143, 0.16) 0%, transparent 68%);
+    }
+    .xmas-copy-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6vw;
+      padding: 0.65vh 1.2vw;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 143, 0.45);
+      background: rgba(145, 28, 36, 0.45);
+      font-size: clamp(10px, 0.9vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2vh;
+    }
+    .xmas-title {
+      font-family: var(--disp);
+      font-size: clamp(48px, 6.2vw, 118px);
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+    }
+    .xmas-desc {
+      margin-top: 2.2vh;
+      font-size: clamp(15px, 1.5vw, 28px);
+      line-height: 1.5;
+      color: var(--cream-soft);
+      max-width: 34ch;
+    }
+    .xmas-outlets {
+      margin-top: 3vh;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8vw;
+    }
+    .xmas-outlet-pill {
+      padding: 0.8vh 1.3vw;
+      border-radius: 999px;
+      border: 1.5px solid rgba(232, 201, 143, 0.45);
+      background: rgba(6, 36, 24, 0.82);
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .xmas-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6vw;
+      height: 66vh;
+      align-items: center;
+    }
+    .xmas-frame {
+      position: relative;
+      height: 100%;
+      border-radius: 1.4vw;
+      overflow: hidden;
+      border: 1.5px solid rgba(232, 201, 143, 0.42);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+      background: #072418;
+    }
+    .xmas-frame:last-child {
+      transform: translateY(3vh);
+    }
+    .xmas-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 6.8s ease-out;
+    }
+    .xmas-scene.is-active .xmas-frame img {
+      transform: scale(1.10);
+    }
+    .xmas-frame-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 3.5vh 1.1vw 1.6vh;
+      background: linear-gradient(180deg, transparent, rgba(2, 12, 8, 0.9));
+      font-size: clamp(10px, 0.8vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── Outro / Seamless Loop Bridge ── */
+    .outro-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8vh 6vw 10vh;
+    }
+    .outro-kicker {
+      font-size: clamp(11px, 1vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8vh;
+    }
+    .outro-title {
+      font-family: var(--disp);
+      font-size: clamp(58px, 9.2vw, 174px);
+      line-height: 0.93;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .outro-sub {
+      margin-top: 2vh;
+      font-size: clamp(16px, 1.55vw, 30px);
+      font-weight: 600;
+      color: var(--cream-soft);
+      letter-spacing: 0.04em;
+    }
+    .outro-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.1vw;
+      margin-top: 3.6vh;
+    }
+    .outro-pill {
+      padding: 1.1vh 1.9vw;
+      border-radius: 999px;
+      border: 1.5px solid rgba(232, 201, 143, 0.52);
+      background: rgba(10, 77, 52, 0.72);
+      font-size: clamp(12px, 1.05vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .outro-pill.is-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #04160F;
+    }
+
+    /* ── Always-on subtle bottom progress ribbon ── */
+    .tv-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      z-index: 60;
+      background: rgba(251, 248, 242, 0.09);
+    }
+    .tv-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0E7A50, #E8C98F 60%, var(--accent));
+      transition: width 0.25s linear;
+    }
+
+    /* ── Auto-Hiding TV Operator Controls ── */
+    .tv-controls {
+      position: absolute;
+      left: 50%;
+      bottom: 2.8vh;
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 143, 0.34);
+      background: rgba(4, 22, 15, 0.94);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    body.show-controls .tv-controls {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(251, 248, 242, 0.16);
+      background: rgba(251, 248, 242, 0.06);
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .ctrl-btn:hover {
+      background: rgba(232, 201, 143, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .ctrl-btn.is-on {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #04160F;
+    }
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(251, 248, 242, 0.16);
+      margin: 0 0.15rem;
+    }
+
+    @media (max-width: 900px) {
+      .drink-copy { width: 52vw; }
+      .arc-cup { left: 72vw; height: 42vh; }
+      .arc-pedestal { left: 72vw; }
+      .xmas-scene { grid-template-columns: 1fr; padding-top: 13vh; }
+      .xmas-photos { height: 34vh; }
+      .xmas-frame:last-child { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .studio-strip-light, .arc-cup.is-hero img, .snow-flake { animation: none; }
+    }
+  </style>
+</head>
+<body class="show-controls">
+  <main
+    class="tv-stage"
+    id="tvStage"
+    data-composition-id="sbc-cafe-tv"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="studio-halo" id="studioHalo"></div>
+    <div class="studio-strip-light" aria-hidden="true"></div>
+    <div class="studio-floor" aria-hidden="true"></div>
+    <div class="studio-vignette" aria-hidden="true"></div>
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+    <!-- Persistent TV Brand Header -->
+    <header class="tv-header">
+      <div class="tv-brand">
+        <div class="tv-brand-mark">SBC</div>
+        <div class="tv-brand-text">
+          <div class="tv-brand-name">SECTION-B COFFEE</div>
+          <div class="tv-brand-sub">Indirapuram &amp; Rajendra Nagar</div>
+        </div>
+      </div>
+      <div class="tv-header-right">
+        <div class="tv-live-pill">
+          <span class="tv-live-dot"></span>
+          <span id="tvHeaderChapter">NOW SHOWING</span>
+        </div>
+        <div class="tv-clock" id="tvClock">--:--</div>
+      </div>
+    </header>
+
+    <!-- Clip 0: Intro Hook -->
+    <section
+      class="clip intro-scene is-active"
+      id="clipIntro"
+      data-scene-type="intro"
+      data-start="0"
+      data-duration="5.5"
+    >
+      <div class="intro-eyebrow">Specialty Coffee &amp; Slow Bar · Open Daily Till 11 PM</div>
+      <h1 class="intro-headline">SECTION-B COFFEE</h1>
+      <div class="intro-tagline">Coffee, But Better.</div>
+      <div class="intro-cups-row">
+        <img src="assets/menu-cutouts/classic-matcha.png" alt="Uji Matcha Cloud Latte" loading="eager" />
+        <img src="assets/sbc-cup-cutout.png" alt="Biscoff Cold Coffee" loading="eager" />
+        <img src="assets/menu-cutouts/berry-espresso.png" alt="Cranberry Espresso" loading="eager" />
+      </div>
+    </section>
+
+    <!-- Clip 1: Dynamic Chapter Bumper -->
+    <section
+      class="clip bumper-scene"
+      id="clipBumper"
+      data-scene-type="bumper"
+      data-start="5.5"
+      data-duration="2.6"
+    >
+      <div class="bumper-index" id="bumperIndex">CHAPTER 01</div>
+      <h2 class="bumper-title" id="bumperTitle">SIGNATURES</h2>
+      <div class="bumper-rule"></div>
+    </section>
+
+    <!-- Clip 2: Upgraded 2.5D Studio Arc Drink Showcase -->
+    <section
+      class="clip arc-scene"
+      id="clipArc"
+      data-scene-type="studio-arc"
+      data-start="8.1"
+      data-duration="127.6"
+    >
+      <div class="drink-copy">
+        <div class="drink-meta-row">
+          <span class="drink-cat-badge" id="drinkCategory">Signatures</span>
+          <span class="drink-counter" id="drinkCounter">01 / 29</span>
+        </div>
+        <div class="drink-name-wrap">
+          <h2 class="drink-name" id="drinkName">Biscoff Cold Coffee</h2>
+        </div>
+        <p class="drink-subtitle" id="drinkSubtitle">
+          Slow-dripped Western Ghats Arabica crowned with crushed Lotus speculoos &amp; caramel drizzle.
+        </p>
+        <div class="drink-notes" id="drinkNotes"></div>
+        <div class="drink-specs" id="drinkSpecs">
+          <div>
+            <div class="spec-label">Origin &amp; Lot</div>
+            <div class="spec-val" id="drinkOrigin">Baba Budangiri · 1,350M Shade</div>
+          </div>
+          <div>
+            <div class="spec-label">Brew Method</div>
+            <div class="spec-val" id="drinkProcess">18-Hr Slow Cold Immersion</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arc-stage-wrap" id="arcStageWrap">
+        <div class="arc-pedestal"></div>
+        <!-- 5 reusable depth slots injected cleanly by JS -->
+      </div>
+
+      <div class="drink-tagline-bar">
+        <span>Freshly Pulled To Order</span>
+        <span class="drink-tagline-sep"></span>
+        <span>Zero Artificial Syrups</span>
+        <span class="drink-tagline-sep"></span>
+        <span>Ask Our Barista For Milk Options</span>
+      </div>
+    </section>
+
+    <!-- Clip 3: Seasonal Christmas Showcase (Real Indirapuram Outlet Photos) -->
+    <section
+      class="clip xmas-scene"
+      id="clipXmas"
+      data-scene-type="festive"
+      data-start="135.7"
+      data-duration="6.5"
+    >
+      <div>
+        <div class="xmas-copy-kicker">❄ Festive Season At Section-B</div>
+        <h2 class="xmas-title">Merry Christmas.<br />Season's Pours.</h2>
+        <p class="xmas-desc">
+          Warm stoneware, winter lights, and slow-brewed holiday comfort pouring nightly at our decorated Indirapuram counter.
+        </p>
+        <div class="xmas-outlets">
+          <span class="xmas-outlet-pill">Indirapuram Flagship</span>
+          <span class="xmas-outlet-pill">Rajendra Nagar Outlet</span>
+          <span class="xmas-outlet-pill">Open Till 11 PM</span>
+        </div>
+      </div>
+      <div class="xmas-photos">
+        <div class="xmas-frame">
+          <img src="assets/outlets/indirapuram-0139.jpg" alt="Section-B Coffee Indirapuram decorated for Christmas" loading="lazy" />
+          <div class="xmas-frame-cap">Indirapuram · Festive Exterior</div>
+        </div>
+        <div class="xmas-frame">
+          <img src="assets/outlets/indirapuram-0142.jpg" alt="Section-B Coffee Christmas window display" loading="lazy" />
+          <div class="xmas-frame-cap">Indirapuram · Holiday Window</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clip 4: Outro / Seamless Loop Bridge -->
+    <section
+      class="clip outro-scene"
+      id="clipOutro"
+      data-scene-type="outro"
+      data-start="142.2"
+      data-duration="5.8"
+    >
+      <div class="outro-kicker">Section-B Coffee · Ghaziabad</div>
+      <h2 class="outro-title">Order Fresh<br />On Zomato</h2>
+      <div class="outro-sub">Dine-In · Takeaway · Delivery Daily Till 11 PM</div>
+      <div class="outro-pills">
+        <span class="outro-pill is-gold">Zomato · Indirapuram</span>
+        <span class="outro-pill is-gold">Zomato · Rajendra Nagar</span>
+        <span class="outro-pill">sectionbcoffee.com</span>
+      </div>
+    </section>
+
+    <!-- Bottom continuous progress bar -->
+    <div class="tv-progress-track">
+      <div class="tv-progress-fill" id="tvProgressFill"></div>
+    </div>
+
+    <!-- Auto-hiding TV Operator Bar -->
+    <div class="tv-controls" id="tvControls" role="toolbar" aria-label="TV Display Controls">
+      <button type="button" class="ctrl-btn" id="btnPrev" title="Previous (Left Arrow)">‹ Prev</button>
+      <button type="button" class="ctrl-btn is-on" id="btnPlayPause" title="Play / Pause (Space)">❚❚ Playing</button>
+      <button type="button" class="ctrl-btn" id="btnNext" title="Next (Right Arrow)">Next ›</button>
+      <span class="ctrl-sep"></span>
+      <button type="button" class="ctrl-btn" id="btnJumpIntro">Intro</button>
+      <button type="button" class="ctrl-btn" id="btnJumpXmas">Christmas</button>
+      <button type="button" class="ctrl-btn" id="btnSpeed" title="Cycle Playback Speed">1×</button>
+      <button type="button" class="ctrl-btn is-on" id="btnSnow" title="Toggle Snow (S)">❄ Snow</button>
+      <button type="button" class="ctrl-btn" id="btnFullscreen" title="Fullscreen (F)">⛶ Fullscreen</button>
+      <a href="/" class="ctrl-btn" style="text-decoration:none;">← Site</a>
+    </div>
+  </main>
+
+  <script type="module" src="assets/sbc-menu-lineup.js?v=10"></script>
+  <script type="module">
+    const FALLBACK_DRINKS = [
+      {
+        id: 'biscoff',
+        category: 'Signatures',
+        name: 'Biscoff Cold Coffee',
+        subtitle: 'Slow-dripped Western Ghats Arabica crowned with crushed Lotus speculoos & caramel drizzle.',
+        origin: 'Baba Budangiri · 1,350M Shade',
+        process: '18-Hr Slow Cold Immersion',
+        notes: ['Caramel Toffee', 'Lotus Speculoos', 'Velvet Cream'],
+        cutout: 'assets/sbc-cup-cutout.png',
+        accentColor: '#C87D32',
+        glowTint: 'rgba(200, 125, 50, 0.36)',
+      },
+    ];
+
+    function waitForDrinks(timeoutMs = 1500) {
+      return new Promise((resolve) => {
+        if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
+          return resolve(window.SBC_LINEUP_DRINKS);
+        }
+        const start = performance.now();
+        const timer = setInterval(() => {
+          if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
+            clearInterval(timer);
+            resolve(window.SBC_LINEUP_DRINKS);
+          } else if (performance.now() - start > timeoutMs) {
+            clearInterval(timer);
+            resolve(FALLBACK_DRINKS);
+          }
+        }, 40);
+      });
+    }
+
+    function initSnow() {
+      const layer = document.getElementById('snowLayer');
+      if (!layer) return;
+      // Deterministic pseudo-random seed (HyperFrames rule: zero Math.random flicker)
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snow-flake';
+        const left = ((i * 37.3 + 11) % 98) + 1;
+        const size = 2.5 + ((i * 1.7) % 4);
+        const dur = 11 + ((i * 2.9) % 10);
+        const delay = -((i * 3.1) % 14);
+        const drift = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 9));
+        flake.style.left = `${left.toFixed(1)}%`;
+        flake.style.width = `${size.toFixed(1)}px`;
+        flake.style.height = `${size.toFixed(1)}px`;
+        flake.style.opacity = (0.28 + ((i * 0.11) % 0.42)).toFixed(2);
+        flake.style.animationDuration = `${dur.toFixed(1)}s`;
+        flake.style.animationDelay = `${delay.toFixed(1)}s`;
+        flake.style.setProperty('--drift', `${drift}px`);
+        layer.appendChild(flake);
+      }
+    }
+
+    function updateClock() {
+      const el = document.getElementById('tvClock');
+      if (!el) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      el.textContent = `${hh}:${mm}`;
+    }
+
+    function buildTimeline(drinks) {
+      const segments = [];
+      let cursor = 0;
+
+      // 1. Intro Hook
+      segments.push({ type: 'intro', duration: 5.5, label: 'OPENING REEL' });
+      cursor += 5.5;
+
+      // 2. Drink reel grouped smoothly by category with crisp bumpers
+      let lastCat = '';
+      let chapCount = 0;
+      const catAccents = {
+        'Signatures': '#C87D32',
+        'Cold Coffee': '#B8743B',
+        'Iced Espresso': '#C93A5C',
+        'Hot Slow Bar': '#D08C4A',
+        'Matcha Bar': '#2E7D4F',
+        'Ice Tea': '#DB793A',
+        'Artisan Shakes': '#B5893C',
+        'Sparkling Coolers': '#5DA646',
+      };
+
+      drinks.forEach((d, idx) => {
+        const cat = d.category || inferCategory(d);
+        if (cat !== lastCat) {
+          chapCount++;
+          lastCat = cat;
+          segments.push({
+            type: 'bumper',
+            duration: 2.5,
+            chapterNum: chapCount,
+            title: cat,
+            accentColor: catAccents[cat] || d.accentColor || '#C87D32',
+            glowTint: d.glowTint || 'rgba(200, 125, 50, 0.34)',
+            label: cat.toUpperCase(),
+          });
+        }
+        segments.push({
+          type: 'drink',
+          duration: 4.4,
+          drinkIndex: idx,
+          drink: d,
+          category: cat,
+          label: `${cat.toUpperCase()} · ${String(idx + 1).padStart(2, '0')}/${drinks.length}`,
+        });
+      });
+
+      // 3. Festive Christmas Moment (real Indirapuram photos)
+      segments.push({
+        type: 'xmas',
+        duration: 6.5,
+        accentColor: '#C93A5C',
+        glowTint: 'rgba(201, 58, 92, 0.34)',
+        label: 'HOLIDAY FEATURE',
+      });
+
+      // 4. Outro / Loop Bridge back into Intro
+      segments.push({
+        type: 'outro',
+        duration: 5.8,
+        accentColor: '#E8C98F',
+        glowTint: 'rgba(232, 201, 143, 0.30)',
+        label: 'ORDER ON ZOMATO',
+      });
+
+      let t = 0;
+      segments.forEach((seg) => {
+        seg.start = t;
+        t += seg.duration;
+        seg.end = t;
+      });
+      return { segments, totalDuration: t };
+    }
+
+    function inferCategory(d) {
+      const ch = (d.chapter || '').toLowerCase();
+      if (ch.includes('matcha')) return 'Matcha Bar';
+      if (ch.includes('ice tea')) return 'Ice Tea';
+      if (ch.includes('shake')) return 'Artisan Shakes';
+      if (ch.includes('sparkling') || ch.includes('mocktail')) return 'Sparkling Coolers';
+      if (ch.includes('hot') || ch.includes('slow bar')) return 'Hot Slow Bar';
+      if (ch.includes('cold coffee')) return 'Cold Coffee';
+      if (ch.includes('iced')) return 'Iced Espresso';
+      return 'Signatures';
+    }
+
+    function preloadImages(urls) {
+      urls.forEach((src) => {
+        if (!src) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    }
+
+    function setupArcSlots(drinks) {
+      const wrap = document.getElementById('arcStageWrap');
+      // Build one persistent GPU slot per drink? Wait: 29 imgs in transform-only arc is super light,
+      // and keeping all 29 mounted avoids ANY decode pop on Smart TVs!
+      const nodes = drinks.map((d, i) => {
+        const el = document.createElement('div');
+        el.className = 'arc-cup';
+        el.innerHTML = `<img src="${d.cutout}" alt="${d.name}" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />`;
+        wrap.appendChild(el);
+        return el;
+      });
+      return nodes;
+    }
+
+    function positionArc(nodes, activeIdx) {
+      const total = nodes.length;
+      const vw = window.innerWidth;
+      const isCompact = vw < 900;
+      const stepX = isCompact ? vw * 0.24 : Math.min(vw * 0.148, 255);
+
+      for (let i = 0; i < total; i++) {
+        const el = nodes[i];
+        let diff = (i - activeIdx) % total;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        const absD = Math.abs(diff);
+
+        if (absD > 2.2) {
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+          el.style.transform = `translate3d(${(Math.sign(diff) * stepX * 2.5 - el.offsetWidth / 2).toFixed(1)}px, -50%, -480px) scale(0.40)`;
+          el.classList.remove('is-hero', 'is-near', 'is-far');
+          continue;
+        }
+
+        el.style.visibility = 'visible';
+        const tx = diff * stepX;
+        const tz = -absD * 195;
+        const ry = -diff * 15;
+        const rotZ = diff === 0 ? 0 : (diff > 0 ? 4.5 : -4.5);
+        const sc = diff === 0 ? 1.06 : absD === 1 ? 0.64 : 0.44;
+        const ty = diff === 0 ? -50 : -52 + absD * 3;
+        const op = diff === 0 ? 1 : absD === 1 ? 0.54 : 0.24;
+
+        el.style.opacity = op.toFixed(2);
+        el.style.zIndex = String(Math.round(30 - absD * 6));
+        el.style.transform = `translate(-50%, ${ty}%) translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        el.classList.toggle('is-hero', diff === 0);
+        el.classList.toggle('is-near', absD === 1);
+        el.classList.toggle('is-far', absD >= 2);
+      }
+    }
+
+    async function boot() {
+      initSnow();
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      const drinks = await waitForDrinks();
+      const { segments, totalDuration } = buildTimeline(drinks);
+      const arcNodes = setupArcSlots(drinks);
+
+      const clipIntro = document.getElementById('clipIntro');
+      const clipBumper = document.getElementById('clipBumper');
+      const clipArc = document.getElementById('clipArc');
+      const clipXmas = document.getElementById('clipXmas');
+      const clipOutro = document.getElementById('clipOutro');
+      const progressFill = document.getElementById('tvProgressFill');
+      const headerChapter = document.getElementById('tvHeaderChapter');
+      const rootStyle = document.documentElement.style;
+
+      const elBumperIdx = document.getElementById('bumperIndex');
+      const elBumperTitle = document.getElementById('bumperTitle');
+      const elDrinkCat = document.getElementById('drinkCategory');
+      const elDrinkCounter = document.getElementById('drinkCounter');
+      const elDrinkName = document.getElementById('drinkName');
+      const elDrinkSub = document.getElementById('drinkSubtitle');
+      const elDrinkNotes = document.getElementById('drinkNotes');
+      const elDrinkOrigin = document.getElementById('drinkOrigin');
+      const elDrinkProcess = document.getElementById('drinkProcess');
+      const elDrinkSpecs = document.getElementById('drinkSpecs');
+
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnSpeed = document.getElementById('btnSpeed');
+      const btnSnow = document.getElementById('btnSnow');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnJumpIntro = document.getElementById('btnJumpIntro');
+      const btnJumpXmas = document.getElementById('btnJumpXmas');
+
+      let currentSegIdx = -1;
+      let currentDrinkIdx = 0;
+      let elapsed = 0;
+      let playing = true;
+      let speedIdx = 0;
+      const speeds = [
+        { mult: 1.0, label: '1×' },
+        { mult: 1.45, label: '1.4×' },
+        { mult: 0.72, label: 'Slow' },
+      ];
+      let swapTimer = null;
+
+      function setAccent(color, glow) {
+        if (color) rootStyle.setProperty('--accent', color);
+        if (glow) rootStyle.setProperty('--accent-glow', glow);
+      }
+
+      function renderDrinkCopy(d, idx, cat, immediate = false) {
+        const applyText = () => {
+          elDrinkCat.textContent = cat;
+          elDrinkCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${drinks.length}`;
+          elDrinkName.textContent = d.name;
+          elDrinkSub.textContent = d.subtitle || '';
+          elDrinkOrigin.textContent = d.origin || 'Chikmagalur & Coorg Reserve';
+          elDrinkProcess.textContent = d.process || 'Freshly Brewed To Order';
+          elDrinkNotes.innerHTML = (d.notes || [])
+            .slice(0, 3)
+            .map((n, i) => `<span class="note-pill${i === 0 ? ' is-primary' : ''}">${n}</span>`)
+            .join('');
+          elDrinkName.classList.remove('is-swap');
+          elDrinkSub.classList.remove('is-swap');
+          elDrinkNotes.classList.remove('is-swap');
+          elDrinkSpecs.classList.remove('is-swap');
+        };
+
+        if (immediate) {
+          applyText();
+          return;
+        }
+        clearTimeout(swapTimer);
+        elDrinkName.classList.add('is-swap');
+        elDrinkSub.classList.add('is-swap');
+        elDrinkNotes.classList.add('is-swap');
+        elDrinkSpecs.classList.add('is-swap');
+        swapTimer = setTimeout(applyText, 190);
+      }
+
+      function activateSegment(idx, immediate = false) {
+        const safeIdx = ((idx % segments.length) + segments.length) % segments.length;
+        const seg = segments[safeIdx];
+        currentSegIdx = safeIdx;
+
+        clipIntro.classList.toggle('is-active', seg.type === 'intro');
+        clipBumper.classList.toggle('is-active', seg.type === 'bumper');
+        clipArc.classList.toggle('is-active', seg.type === 'drink');
+        clipXmas.classList.toggle('is-active', seg.type === 'xmas');
+        clipOutro.classList.toggle('is-active', seg.type === 'outro');
+
+        headerChapter.textContent = seg.label || 'NOW SHOWING';
+
+        if (seg.type === 'intro') {
+          setAccent('#C87D32', 'rgba(200, 125, 50, 0.36)');
+          preloadImages(drinks.slice(0, 4).map((x) => x.cutout));
+        } else if (seg.type === 'bumper') {
+          elBumperIdx.textContent = `CHAPTER ${String(seg.chapterNum).padStart(2, '0')}`;
+          elBumperTitle.textContent = seg.title.toUpperCase();
+          setAccent(seg.accentColor, seg.glowTint);
+        } else if (seg.type === 'drink') {
+          currentDrinkIdx = seg.drinkIndex;
+          setAccent(seg.drink.accentColor, seg.drink.glowTint);
+          positionArc(arcNodes, currentDrinkIdx);
+          renderDrinkCopy(seg.drink, currentDrinkIdx, seg.category, immediate);
+          const upcoming = [1, 2, 3].map((k) => drinks[(currentDrinkIdx + k) % drinks.length]?.cutout);
+          preloadImages(upcoming);
+        } else if (seg.type === 'xmas') {
+          setAccent(seg.accentColor, seg.glowTint);
+        } else if (seg.type === 'outro') {
+          setAccent(seg.accentColor, seg.glowTint);
+        }
+      }
+
+      function seek(sec) {
+        elapsed = ((sec % totalDuration) + totalDuration) % totalDuration;
+        let found = 0;
+        for (let i = 0; i < segments.length; i++) {
+          if (elapsed + 1e-4 >= segments[i].start && elapsed + 1e-4 < segments[i].end) {
+            found = i;
+            break;
+          }
+        }
+        if (found !== currentSegIdx) {
+          activateSegment(found, true);
+        }
+        progressFill.style.width = `${((elapsed / totalDuration) * 100).toFixed(2)}%`;
+      }
+
+      function stepSegment(delta) {
+        const nextIdx = ((currentSegIdx + delta) % segments.length + segments.length) % segments.length;
+        elapsed = segments[nextIdx].start;
+        activateSegment(nextIdx, false);
+        progressFill.style.width = `${((elapsed / totalDuration) * 100).toFixed(2)}%`;
+      }
+
+      function setPlaying(next) {
+        playing = next;
+        btnPlayPause.textContent = playing ? '❚❚ Playing' : '▶ Paused';
+        btnPlayPause.classList.toggle('is-on', playing);
+      }
+
+      // Auto-hide controls & cursor after 3s idle for pure TV viewing
+      let idleTimer = null;
+      function wakeUI() {
+        document.body.classList.add('show-controls');
+        document.body.classList.remove('idle-cursor');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          document.body.classList.remove('show-controls');
+          document.body.classList.add('idle-cursor');
+        }, 3200);
+      }
+      ['mousemove', 'pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, wakeUI, { passive: true });
+      });
+      wakeUI();
+
+      // Bind operator controls
+      btnPlayPause.addEventListener('click', () => setPlaying(!playing));
+      btnPrev.addEventListener('click', () => stepSegment(-1));
+      btnNext.addEventListener('click', () => stepSegment(1));
+      btnJumpIntro.addEventListener('click', () => seek(0));
+      btnJumpXmas.addEventListener('click', () => {
+        const xs = segments.find((s) => s.type === 'xmas');
+        if (xs) seek(xs.start);
+      });
+      btnSpeed.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        btnSpeed.textContent = speeds[speedIdx].label;
+      });
+      btnSnow.addEventListener('click', () => {
+        const off = document.body.classList.toggle('snow-off');
+        btnSnow.classList.toggle('is-on', !off);
+      });
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setPlaying(!playing);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepSegment(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepSegment(-1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen.click();
+        } else if (e.key === 's' || e.key === 'S') {
+          btnSnow.click();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        positionArc(arcNodes, currentDrinkIdx);
+      }, { passive: true });
+
+      // Expose HyperFrames-compatible deterministic timeline handle
+      window.__timelines = window.__timelines || {};
+      window.__timelines['sbc-cafe-tv'] = {
+        duration: () => totalDuration,
+        segments: () => segments,
+        seek,
+        play: () => setPlaying(true),
+        pause: () => setPlaying(false),
+        next: () => stepSegment(1),
+        prev: () => stepSegment(-1),
+        jumpToDrink: (idx) => {
+          const s = segments.find((seg) => seg.type === 'drink' && seg.drinkIndex === idx);
+          if (s) seek(s.start + 0.05);
+        },
+        state: () => ({ elapsed, playing, segment: segments[currentSegIdx], drinkCount: drinks.length }),
+      };
+
+      // Boot at t=0 and loop forever via rAF
+      positionArc(arcNodes, 0);
+      activateSegment(0, true);
+
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.08, Math.max(0, (ts - lastTs) / 1000));
+        lastTs = ts;
+        if (playing) {
+          elapsed += dt * speeds[speedIdx].mult;
+          if (elapsed >= totalDuration) elapsed -= totalDuration;
+          let found = 0;
+          for (let i = 0; i < segments.length; i++) {
+            if (elapsed >= segments[i].start && elapsed < segments[i].end) {
+              found = i;
+              break;
+            }
+          }
+          if (found !== currentSegIdx) activateSegment(found, false);
+          progressFill.style.width = `${((elapsed / totalDuration) * 100).toFixed(2)}%`;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,17 +1,18 @@
 /**
- * Section-B Coffee (SBC) — 24-Drink Espresso Lineup & 2.5D Stereoscopic Depth Engine
+ * Section-B Coffee (SBC) — 29-Drink Studio Arc & Espresso Lineup Engine
  * - Default Mode: Espresso Lineup (Dark Roasted #2D150D Espresso Depth Stage)
- * - Strictly Drinks Only: 24 real transparent SBC beverage cutouts (zero food/plates)
- *   spanning Speciality Cold Coffee, Iced Coffee, Hot Slow Bar, Matcha, Ice Tea, Shakes & Coolers
- * - Stronger Z-Depth Separation, Atmospheric Falloff & Bigger Foreground Hero Presence
+ * - Strictly Drinks Only: 29 real transparent SBC beverage cutouts (zero mismatched labels)
+ *   spanning Signature Cold Coffee, Iced Espresso, Hot Slow Bar, Matcha, Ice Tea, Shakes & Coolers
+ * - Single-source-of-truth: exposes window.SBC_LINEUP_DRINKS for /tv Cafe Display showcase
  */
 
 const SBC_LINEUP_DRINKS = [
   {
     id: 'biscoff',
-    chapter: 'CHAPTER 01 / 25 · COLD BREW TOPPERS',
-    name: 'Biscoff Cold Brew',
-    subtitle: 'Slow-dripped Western Ghats Arabica topped with whipped Lotus speculoos & caramel drizzle.',
+    category: 'Signatures',
+    chapter: 'CHAPTER 01 · COLD BREW TOPPERS',
+    name: 'Biscoff Cold Coffee',
+    subtitle: 'Slow-dripped Western Ghats Arabica crowned with crushed Lotus speculoos & caramel drizzle.',
     origin: 'Baba Budangiri · 1,350M Shade',
     process: '18-Hr Slow Cold Immersion',
     roast: '204°C Medium · Speculoos Caramel',
@@ -28,9 +29,10 @@ const SBC_LINEUP_DRINKS = [
     glowTint: 'rgba(200, 125, 50, 0.34)',
   },
   {
-    id: 'teddylate',
-    chapter: 'CHAPTER 02 / 25 · SIGNATURE SPANISH LATTE',
-    name: 'Teddy Bear Spanish Latte',
+    id: 'spanish_hot',
+    category: 'Hot Slow Bar',
+    chapter: 'CHAPTER 02 · SIGNATURE SPANISH LATTE',
+    name: 'Spanish Velvet Latte',
     subtitle: 'Twin tight ristretto shots folded cleanly into glossy Spanish condensed milk microfoam.',
     origin: 'Chikmagalur Blend · Double Ristretto',
     process: '9.2-Bar Velvet Steam @ 60°C',
@@ -49,7 +51,8 @@ const SBC_LINEUP_DRINKS = [
   },
   {
     id: 'cranberry',
-    chapter: 'CHAPTER 05 / 25 · ICED ESPRESSO FRUIT',
+    category: 'Iced Espresso',
+    chapter: 'CHAPTER 03 · ICED ESPRESSO FRUIT',
     name: 'Cranberry Espresso',
     subtitle: 'Chilled crimson berry reduction layered cleanly beneath citrus-washed high-grown espresso.',
     origin: 'Kudremukh Estate · High Washed',
@@ -68,20 +71,42 @@ const SBC_LINEUP_DRINKS = [
     glowTint: 'rgba(201, 58, 92, 0.32)',
   },
   {
-    id: 'spanish',
-    chapter: 'CHAPTER 07 / 25 · SPECIALITY COLD COFFEE',
+    id: 'iced_spanish',
+    category: 'Signatures',
+    chapter: 'CHAPTER 04 · LAYERED ICED LATTE',
     name: 'Iced Spanish Latte',
-    subtitle: 'Condensed milk ribbons & house salted caramel swirling through chilled espresso.',
+    subtitle: 'Silky condensed milk layered cold over crystal ice beneath fresh double house espresso.',
+    origin: 'Chikmagalur & Coorg Reserve',
+    process: 'Two-Tone Espresso Float',
+    roast: '204°C Medium · Sweet Crema',
+    pairing: 'All-Day Sanctuary Staple',
+    deskNote: '"Crisp chilled milk & golden crema cascading softly in every clear glass."',
+    notes: ['Condensed Milk', 'Layered Espresso', 'Silk Crema'],
+    backRows: [
+      { title: '01 · ESTATE RESERVE', detail: 'Chikmagalur & Coorg house blend roasted daily to 204°C' },
+      { title: '02 · TWO-TONE POUR', detail: 'Fresh double shot floating over cold sweetened milk' },
+      { title: '03 · VELVET BALANCE', detail: 'Bold espresso softened naturally without heavy syrup' },
+    ],
+    cutout: 'assets/menu-cutouts/iced-latte.png',
+    accentColor: '#C98952',
+    glowTint: 'rgba(201, 137, 82, 0.34)',
+  },
+  {
+    id: 'caramel',
+    category: 'Cold Coffee',
+    chapter: 'CHAPTER 05 · SPECIALITY COLD COFFEE',
+    name: 'Salted Caramel Cold Coffee',
+    subtitle: 'House salted caramel ribbons swirling smoothly through creamy chilled espresso blend.',
     origin: 'Chikmagalur & Coorg Reserve',
     process: 'Twin Extraction Swirl Over Ice',
     roast: 'Medium-Dark · Molasses Caramel',
     pairing: 'All-Day Sanctuary Staple',
     deskNote: '"Thick golden caramel ribbons coat clear chilled SBC glass from rim to base."',
-    notes: ['Condensed Milk', 'Salted Caramel Drizzle', 'Silk Crema'],
+    notes: ['Salted Caramel', 'Thick Swirl', 'Ice Cold'],
     backRows: [
       { title: '01 · ESTATE RESERVE', detail: 'Chikmagalur & Coorg house blend roasted daily to 204°C' },
       { title: '02 · CARAMEL RIBBONS', detail: 'Hand-spun salted caramel tracing every chilled cup wall' },
-      { title: '03 · VELVET BALANCE', detail: 'Bold espresso softened naturally by condensed milk' },
+      { title: '03 · VELVET BALANCE', detail: 'Bold espresso balanced with buttery toasted caramel' },
     ],
     cutout: 'assets/menu-cutouts/caramel-cold-coffee.png',
     accentColor: '#C68041',
@@ -89,7 +114,8 @@ const SBC_LINEUP_DRINKS = [
   },
   {
     id: 'vietnamese',
-    chapter: 'CHAPTER 08 / 25 · ICED MOCHA & PHIN',
+    category: 'Iced Espresso',
+    chapter: 'CHAPTER 06 · ICED PHIN & BREW',
     name: 'Vietnamese Cold Brew',
     subtitle: 'Deep bittersweet cacao-roast coffee layered dramatically over chilled condensed milk.',
     origin: 'Dark Italian-Roast Micro-Lot',
@@ -109,8 +135,9 @@ const SBC_LINEUP_DRINKS = [
   },
   {
     id: 'matcha',
-    chapter: 'CHAPTER 11 / 25 · CEREMONIAL UJI WHISK',
-    name: 'Matcha Cloud Latte',
+    category: 'Matcha Bar',
+    chapter: 'CHAPTER 07 · CEREMONIAL UJI WHISK',
+    name: 'Uji Matcha Cloud Latte',
     subtitle: 'Stone-ground emerald Kyoto tea hand-whisked cold into sweet cloud milk over ice.',
     origin: 'Uji Kyoto Cultivar · Shade Grown',
     process: 'Bamboo Chasen Cold Whisk',
@@ -128,8 +155,9 @@ const SBC_LINEUP_DRINKS = [
     glowTint: 'rgba(46, 125, 79, 0.34)',
   },
   {
-    id: 'v60',
-    chapter: 'CHAPTER 14 / 25 · ESPRESSO TONIC BAR',
+    id: 'espresso_tonic',
+    category: 'Iced Espresso',
+    chapter: 'CHAPTER 08 · ESPRESSO TONIC BAR',
     name: 'Espresso Tonic',
     subtitle: 'Sparkling chilled botanical quinine tonic crowned cleanly with floating dark crema espresso.',
     origin: 'Ratnagiri Estate · High Washed',
@@ -148,8 +176,30 @@ const SBC_LINEUP_DRINKS = [
     glowTint: 'rgba(181, 71, 28, 0.30)',
   },
   {
+    id: 'v60_pourover',
+    category: 'Hot Slow Bar',
+    chapter: 'CHAPTER 09 · MANUAL SLOW BAR',
+    name: 'V60 Estate Pour-Over',
+    subtitle: 'Precision gooseneck extraction bloomed to order for luminous tea-like estate clarity.',
+    origin: 'Ratnagiri Single Estate · 1,450M',
+    process: '3-Stage Hario V60 Bloom @ 93°C',
+    roast: 'Light Nordic · Jasmine & Stonefruit',
+    pairing: 'Pure Black Filter Craft',
+    deskNote: '"Weighed to the gram and poured in slow concentric spirals right at the bar."',
+    notes: ['Hario V60', 'Floral Clarity', 'Zero Milk'],
+    backRows: [
+      { title: '01 · SINGLE ESTATE', detail: 'High-elevation micro-lot roasted light for crisp aroma' },
+      { title: '02 · 3-STAGE BLOOM', detail: 'Precision gooseneck pour unlocking bright stonefruit notes' },
+      { title: '03 · LIVE SCALE', detail: 'Brewed fresh to exact ratio at our slow bar counter' },
+    ],
+    cutout: 'assets/menu-cutouts/v60-pourover.png',
+    accentColor: '#C48A47',
+    glowTint: 'rgba(196, 138, 71, 0.32)',
+  },
+  {
     id: 'flatwhite',
-    chapter: 'CHAPTER 19 / 25 · HOT SLOW BAR',
+    category: 'Hot Slow Bar',
+    chapter: 'CHAPTER 10 · HOT SLOW BAR',
     name: 'Classic Velvet Flat White',
     subtitle: 'Twin tight ristretto shots folded cleanly into glossy 60°C microfoam in emerald stoneware.',
     origin: 'Baba Budangiri Single Origin',
@@ -166,6 +216,27 @@ const SBC_LINEUP_DRINKS = [
     cutout: 'assets/menu-cutouts/flat-white.png',
     accentColor: '#9C5C32',
     glowTint: 'rgba(156, 92, 50, 0.30)',
+  },
+  {
+    id: 'hotmocha',
+    category: 'Hot Slow Bar',
+    chapter: 'CHAPTER 11 · HOT SLOW BAR',
+    name: 'Belgian Dark Hot Mocha',
+    subtitle: 'Single-origin espresso melted into bittersweet dark cocoa & silky steamed stoneware foam.',
+    origin: 'Chikmagalur & Belgian Cocoa',
+    process: 'Emulsified Espresso Ganache',
+    roast: 'Medium-Dark · Velvet Cocoa',
+    pairing: 'Winter Evening Classic',
+    deskNote: '"Steaming emerald stoneware dusted generously with rich bittersweet cacao."',
+    notes: ['Belgian Cocoa', 'Steamed Silk', 'Winter Warmth'],
+    backRows: [
+      { title: '01 · DARK GANACHE', detail: 'Real melted bittersweet cocoa — never instant powder' },
+      { title: '02 · DOUBLE SHOT', detail: 'Balanced roasted coffee anchoring deep chocolate body' },
+      { title: '03 · DUSTED CROWN', detail: 'Finished with fine cocoa over glossy tulip microfoam' },
+    ],
+    cutout: 'assets/menu-cutouts/hot-mocha.png',
+    accentColor: '#7A3E24',
+    glowTint: 'rgba(122, 62, 36, 0.34)',
   },
   {
     id: 'nutellacold',
@@ -429,7 +500,8 @@ const SBC_LINEUP_DRINKS = [
   },
   {
     id: 'kunafa',
-    chapter: 'CHAPTER 13 / 25 · ARTISAN SHAKES',
+    category: 'Artisan Shakes',
+    chapter: 'CHAPTER 25 · ARTISAN SHAKES',
     name: 'Dubai Kunafa Shake',
     subtitle: 'Roasted pistachio cream, crisp golden kataifi pastry crunch & caramel ribbon blend.',
     origin: 'Roasted Pistachio & Kataifi',
@@ -448,8 +520,51 @@ const SBC_LINEUP_DRINKS = [
     glowTint: 'rgba(181, 137, 60, 0.32)',
   },
   {
+    id: 'biscoffshake',
+    category: 'Artisan Shakes',
+    chapter: 'CHAPTER 26 · ARTISAN SHAKES',
+    name: 'Lotus Biscoff Shake',
+    subtitle: 'Thick whipped caramel biscuit shake swirled deep with speculoos crumble & cream.',
+    origin: 'Belgian Speculoos Blend',
+    process: 'Chilled Dessert Emulsion',
+    roast: 'Caramel Biscuit · Velvet Thick',
+    pairing: 'Indulgent Sweet Pour',
+    deskNote: '"Crowned high with crushed caramelized Lotus biscuit ribbons."',
+    notes: ['Lotus Crumble', 'Thick Velvet', 'Caramel Swirl'],
+    backRows: [
+      { title: '01 · REAL SPECULOOS', detail: 'Authentic caramelized biscuit butter blended thick & cold' },
+      { title: '02 · CARAMEL GLAZE', detail: 'Hand-spun caramel walls wrapping frosty cream' },
+      { title: '03 · CRUMB CROWN', detail: 'Topped generously with crisp toasted biscuit crumble' },
+    ],
+    cutout: 'assets/menu-cutouts/biscoff-shake.png',
+    accentColor: '#C4793A',
+    glowTint: 'rgba(196, 121, 58, 0.34)',
+  },
+  {
+    id: 'mojito',
+    category: 'Sparkling Coolers',
+    chapter: 'CHAPTER 27 · SPARKLING MOCKTAILS',
+    name: 'Fresh Mint Virgin Mojito',
+    subtitle: 'Hand-muddled garden mint leaves, fresh lime wedges & crisp sparkling fizz on crushed ice.',
+    origin: 'Garden Mint & Key Lime',
+    process: 'Muddled Highball Sparkle',
+    roast: 'Crisp Citrus · Zero Proof',
+    pairing: 'Ultra Cooling Sip',
+    deskNote: '"Crystal-clear fizz alive with fragrant bruised mint & bright lime wheels."',
+    notes: ['Fresh Mint', 'Key Lime', 'Crisp Fizz'],
+    backRows: [
+      { title: '01 · FRESH MUDDLED', detail: 'Garden mint leaves bruised gently for bright aromatic oils' },
+      { title: '02 · CITRUS LIME', detail: 'Fresh-cut lime wedges pressed directly over crystal ice' },
+      { title: '03 · FINE SPARKLE', detail: 'Effervescent sparkling pour finishing clean & cool' },
+    ],
+    cutout: 'assets/menu-cutouts/virgin-mojito.png',
+    accentColor: '#5DA646',
+    glowTint: 'rgba(93, 166, 70, 0.34)',
+  },
+  {
     id: 'yuzu',
-    chapter: 'CHAPTER 15 / 25 · SPARKLING MOCKTAILS',
+    category: 'Sparkling Coolers',
+    chapter: 'CHAPTER 28 · SPARKLING MOCKTAILS',
     name: 'Yuzu Sparkling Cooler',
     subtitle: 'Aromatic Japanese yuzu citrus muddled crisp with fresh mint leaves & sparkling fizz.',
     origin: 'Yuzu Citrus & Garden Mint',
@@ -469,7 +584,8 @@ const SBC_LINEUP_DRINKS = [
   },
   {
     id: 'guava',
-    chapter: 'CHAPTER 15 / 25 · SPARKLING MOCKTAILS',
+    category: 'Sparkling Coolers',
+    chapter: 'CHAPTER 29 · SPARKLING MOCKTAILS',
     name: 'Chilli Guava Cooler',
     subtitle: 'Pink Himalayan-spiced ruby guava juice chilled crisp over sparkling soda & lime.',
     origin: 'Pink Orchard Guava',
@@ -489,7 +605,9 @@ const SBC_LINEUP_DRINKS = [
   },
 ];
 
-const INSTANCE_TILTS = [4.5, -5.5, 3.8, -4.8, 5.2, -3.8, 4.4, -5.0, 4.0, -4.6, 5.2, -3.5, 4.8, -5.2, 3.8, -4.5, 4.2, -4.9, 5.0, -3.9, 4.5, -5.1, 3.6, -4.4];
+window.SBC_LINEUP_DRINKS = SBC_LINEUP_DRINKS;
+
+const INSTANCE_TILTS = [4.5, -5.5, 3.8, -4.8, 5.2, -3.8, 4.4, -5.0, 4.0, -4.6, 5.2, -3.5, 4.8, -5.2, 3.8, -4.5, 4.2, -4.9, 5.0, -3.9, 4.5, -5.1, 3.6, -4.4, 4.7, -4.1, 3.9, -5.3, 4.2];
 
 class SbcDepthShowcase25D {
   constructor() {
@@ -499,7 +617,7 @@ class SbcDepthShowcase25D {
     if (!this.stage || !this.canvas || !this.cupsLayer) return;
 
     this.drinks = SBC_LINEUP_DRINKS;
-    this.totalDrinks = this.drinks.length; // 24 unique beverages — drinks only!
+    this.totalDrinks = this.drinks.length; // 29 unique beverages — drinks only!
 
     // Set Espresso Lineup as DEFAULT landing showcase
     this.mode = 'lineup';
