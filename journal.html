@@ -1262,39 +1262,160 @@
       <a href="/#campuses" class="drawer-link">Our Campuses</a>
     </nav>
     <div class="drawer-delivery">
-      <p class="drawer-delivery-title">ORDER DOORSTEP CRAFT</p>
+      <p class="drawer-delivery-title">ORDER FRESH ON ZOMATO</p>
       <div class="drawer-delivery-grid">
-        <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-swiggy" style="justify-content: center; width: 100%;">
-          <span>🛵 Order on Swiggy</span>
+        <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
+          <span>🍽️ Zomato · Indirapuram</span>
         </a>
-        <a href="https://www.zomato.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
-          <span>🍽️ Order on Zomato</span>
+        <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
+          <span>🍽️ Zomato · Rajendra Nagar</span>
         </a>
       </div>
     </div>
   </aside>
 
-  <!-- Hero Header -->
-  <section class="journal-hero-section">
-    <img src="/hero-coffee.jpg" alt="Section-B Coffee Journal" class="journal-hero-bg-media">
-    <div class="journal-hero-vignette"></div>
-    <div class="journal-hero-content">
-      <div class="journal-eyebrow-pill">
-        <span>✦</span>
-        <span>DESK 14 LABS · THE SPECIALTY COFFEE JOURNAL</span>
-        <span>✦</span>
-      </div>
-      <h1 class="journal-hero-title">Field Notes, Roast Curves &amp; <span>Campus Chronicles</span></h1>
-      <p class="journal-hero-subtitle">
-        Dispatches from Desk 14 on shade-grown Western Ghats Arabica terroir, 204°C roast chemistry, manual extraction geometry, and unhurried cafe culture.
-      </p>
+  <!-- Collegiate Print-Magazine Masthead Style Override -->
+  <style>
+    body { background: #FAF6EE !important; color: #1A1512 !important; }
+    .site-header { background: rgba(250, 246, 238, 0.96) !important; border-bottom: 1.5px solid #1A1512 !important; }
+    .site-header .nav-logo-bold, .site-header .nav-link { color: #1A1512 !important; text-shadow: none !important; }
+    .site-header .nav-logo-sub { color: #0A4D34 !important; text-shadow: none !important; }
+    .journal-hero-section {
+      background: #FAF6EE !important;
+      color: #1A1512 !important;
+      min-height: auto !important;
+      padding: 7.2rem 1.5rem 2.2rem !important;
+      border-bottom: 3px double #1A1512;
+    }
+    .journal-hero-bg-media, .journal-hero-vignette { display: none !important; }
+    .journal-hero-content { max-width: 1180px !important; margin: 0 auto; text-align: center; }
+    .mag-meta-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #5C4E45; border-top: 1px solid #1A1512; border-bottom: 1px solid #1A1512;
+      padding: 0.5rem 0.25rem; margin-bottom: 1.4rem;
+    }
+    .journal-hero-title {
+      font-family: var(--font-display), "Anton", Impact, sans-serif !important;
+      font-size: clamp(3rem, 7.6vw, 6.4rem) !important;
+      line-height: 0.92 !important;
+      letter-spacing: 0.015em !important;
+      text-transform: uppercase !important;
+      color: #0A3C27 !important;
+      margin: 0 0 0.85rem !important;
+    }
+    .journal-hero-title span { color: #A8232E !important; }
+    .journal-hero-subtitle {
+      color: #4A3E36 !important;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem) !important;
+      max-width: 620px; margin: 0 auto 1.25rem !important; line-height: 1.55;
+    }
+    .journal-page-main {
+      background: #FAF6EE !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+      padding: 2rem 1.5rem 4rem !important;
+    }
+    .journal-controls-wrapper {
+      background: transparent !important;
+      border-top: none !important;
+      border-bottom: 1.5px solid #1A1512 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 0 1.1rem !important;
+      margin-bottom: 2rem !important;
+    }
+    .filter-pill-btn {
+      background: transparent !important;
+      border: 1.5px solid rgba(26, 21, 18, 0.24) !important;
+      color: #1A1512 !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+    }
+    .filter-pill-btn.active {
+      background: #0A3C27 !important;
+      border-color: #0A3C27 !important;
+      color: #FAF6EE !important;
+    }
+    .spotlight-card {
+      background: #FFFDF8 !important;
+      border: 1.5px solid #1A1512 !important;
+      border-radius: 4px !important;
+      box-shadow: 6px 6px 0 #0A3C27 !important;
+      margin-bottom: 2.5rem !important;
+    }
+    .dispatch-grid {
+      gap: 1.65rem !important;
+    }
+    .dispatch-card {
+      background: #FFFDF8 !important;
+      border: 1px solid rgba(26, 21, 18, 0.22) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .dispatch-card:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 4px 4px 0 #0A3C27 !important;
+      border-color: #1A1512 !important;
+    }
+    .dispatch-card-title a {
+      font-family: var(--font-display), "Anton", Impact, sans-serif !important;
+      font-size: 1.55rem !important;
+      letter-spacing: 0.01em !important;
+      line-height: 1.08 !important;
+      text-transform: uppercase !important;
+      color: #1A1512 !important;
+      font-weight: 400 !important;
+    }
+    .dispatch-card-badge {
+      background: #0A3C27 !important;
+      color: #FAF6EE !important;
+      border-radius: 2px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.1em !important;
+    }
+    .journal-handwritten-note {
+      background: #F4EAD6 !important;
+      border-left: 3px solid #A8232E !important;
+      border-radius: 2px !important;
+    }
+    .mag-pullquote-banner {
+      margin: 2.5rem 0 1rem;
+      padding: 1.8rem 2rem;
+      border-top: 2px solid #1A1512;
+      border-bottom: 2px solid #1A1512;
+      background: #F3ECDF;
+      text-align: center;
+    }
+    .mag-pullquote-banner blockquote {
+      font-family: 'Caveat', cursive, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #0A3C27;
+      margin: 0 0 0.45rem;
+    }
+    .mag-pullquote-banner small {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5C4E45;
+    }
+  </style>
 
-      <div class="journal-hero-ribbon">
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 4 Published Dispatches</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 1670 Heritage Lineage</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 204°C First-Crack Profiling</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> Twin Sanctuaries (NCR)</div>
+  <!-- Collegiate Magazine Masthead Header -->
+  <section class="journal-hero-section">
+    <div class="journal-hero-content">
+      <div class="mag-meta-strip">
+        <span>Vol. IV · Winter Edition</span>
+        <span>Section-B Coffee Press · Delhi-NCR</span>
+        <span>10 Dispatches · Free Read</span>
       </div>
+      <h1 class="journal-hero-title">The <span>Section-B</span> Journal.</h1>
+      <p class="journal-hero-subtitle">
+        A campus-born coffee magazine covering Indian Arabica origins, roast science, Ghaziabad &amp; Delhi-NCR café guides, and slow-bar notes from Desk 14.
+      </p>
     </div>
   </section>
 
@@ -1307,12 +1428,12 @@
         
             <button type="button" class="journal-filter-tab active" data-category="All">
               <span>All</span>
-              <span class="tab-count">6</span>
+              <span class="tab-count">10</span>
             </button>
           
             <button type="button" class="journal-filter-tab " data-category="Local Guides">
               <span>Local Guides</span>
-              <span class="tab-count">1</span>
+              <span class="tab-count">4</span>
             </button>
           
             <button type="button" class="journal-filter-tab " data-category="Brewing Guides">
@@ -1322,7 +1443,7 @@
           
             <button type="button" class="journal-filter-tab " data-category="Bean Origins">
               <span>Bean Origins</span>
-              <span class="tab-count">1</span>
+              <span class="tab-count">2</span>
             </button>
           
             <button type="button" class="journal-filter-tab " data-category="SBC Stories">
@@ -1340,25 +1461,25 @@
 
     <!-- Featured / Spotlight Story (First Post) -->
     
-    <article class="journal-spotlight-box" data-category="Brewing Guides" data-search="biscoff cold coffee vs. iced spanish latte vs. uji matcha: which signature fits your mood? a direct taste, texture, and caffeine comparison of section-b coffee's top three crowd favorites to help you order on your very first visit. brewing guides sbc barista desk">
+    <article class="journal-spotlight-box" data-category="Bean Origins" data-search="finding real ceremonial uji matcha & signature cold coffee in ghaziabad & delhi ncr how to tell real kyoto ceremonial matcha from sugary green powder — and where to sip the real thing in ghaziabad and delhi ncr. bean origins sbc slow-bar guild">
       <div class="spotlight-media">
-        <img src="/teddy-latte.jpg" alt="Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?" class="spotlight-img">
+        <img src="/bakery-croissant.jpg" alt="Finding Real Ceremonial Uji Matcha & Signature Cold Coffee in Ghaziabad & Delhi NCR" class="spotlight-img">
         <span class="spotlight-stamp">★ LEAD DISPATCH · ISSUE NO. 01</span>
       </div>
       <div class="spotlight-content">
-        <span class="spotlight-eyebrow">✦ BREWING GUIDES · 3 min read</span>
+        <span class="spotlight-eyebrow">✦ BEAN ORIGINS · 3 min read</span>
         <h2 class="spotlight-title">
-          <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha">Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?</a>
+          <a href="/journal/best-matcha-cold-coffee-ghaziabad-delhi-ncr-guide">Finding Real Ceremonial Uji Matcha & Signature Cold Coffee in Ghaziabad & Delhi NCR</a>
         </h2>
-        <p class="spotlight-excerpt">A direct taste, texture, and caffeine comparison of Section-B Coffee's top three crowd favorites to help you order on your very first visit.</p>
+        <p class="spotlight-excerpt">How to tell real Kyoto ceremonial matcha from sugary green powder — and where to sip the real thing in Ghaziabad and Delhi NCR.</p>
         
         <div class="spotlight-student-note">
           ✍️ <strong>Desk 14 Annotation:</strong> “Directly traced to 1,350m shaded Baba Budan Giri hills.”
         </div>
 
         <div class="spotlight-footer">
-          <span style="font-size: 0.82rem; color: #8C7B74; font-weight: 700;">By SBC Barista Desk</span>
-          <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha" class="spotlight-btn">
+          <span style="font-size: 0.82rem; color: #8C7B74; font-weight: 700;">By SBC Slow-Bar Guild</span>
+          <a href="/journal/best-matcha-cold-coffee-ghaziabad-delhi-ncr-guide" class="spotlight-btn">
             <span>Read Complete Dispatch</span>
             <span>→</span>
           </a>
@@ -1371,11 +1492,179 @@
     <div class="dispatch-grid-wrapper">
       <div class="dispatch-grid-heading-row">
         <h3 class="dispatch-grid-heading">All Field Dispatches &amp; Guides</h3>
-        <span class="dispatch-grid-sub" id="resultsCount">6 dispatches available</span>
+        <span class="dispatch-grid-sub" id="resultsCount">10 dispatches available</span>
       </div>
 
       <div class="dispatch-grid" id="journalCardsGrid">
         
+      <article class="dispatch-card" data-category="Local Guides" data-search="specialty coffee near noida, vaishali & vasundhara: inside indirapuram's craft bar a quick guide for coffee lovers in noida sector 62, vaishali, vasundhara, and kaushambi heading to indirapuram's specialty coffee counter. local guides section-b coffee press">
+        <a href="/journal/specialty-coffee-near-noida-vaishali-vasundhara-indirapuram" class="dispatch-card-cover-link" aria-label="Specialty Coffee Near Noida, Vaishali & Vasundhara: Inside Indirapuram's Craft Bar">
+          <div class="dispatch-card-media">
+            <img src="/storefront.jpg" alt="Specialty Coffee Near Noida, Vaishali & Vasundhara: Inside Indirapuram's Craft Bar" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Local Guides</span>
+            <span class="dispatch-card-readtime">⏱ 3 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Dec 26, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">Section-B Coffee Press</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/specialty-coffee-near-noida-vaishali-vasundhara-indirapuram">Specialty Coffee Near Noida, Vaishali & Vasundhara: Inside Indirapuram's Craft Bar</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">A quick guide for coffee lovers in Noida Sector 62, Vaishali, Vasundhara, and Kaushambi heading to Indirapuram's specialty coffee counter.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #01”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">Section-B Coffee Press</span>
+            </div>
+            <a href="/journal/specialty-coffee-near-noida-vaishali-vasundhara-indirapuram" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="dispatch-card" data-category="Local Guides" data-search="best café in ghaziabad for study, remote work & late-night coffee where to sit down with your laptop or friends in ghaziabad for specialty coffee, fresh food, and calm evening hours till 11 pm. local guides desk 14 editorial">
+        <a href="/journal/best-cafe-in-ghaziabad-study-work-late-night-coffee" class="dispatch-card-cover-link" aria-label="Best Café in Ghaziabad for Study, Remote Work & Late-Night Coffee">
+          <div class="dispatch-card-media">
+            <img src="/assets/outlets/indirapuram-0142.jpg" alt="Best Café in Ghaziabad for Study, Remote Work & Late-Night Coffee" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Local Guides</span>
+            <span class="dispatch-card-readtime">⏱ 3 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Dec 26, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">Desk 14 Editorial</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/best-cafe-in-ghaziabad-study-work-late-night-coffee">Best Café in Ghaziabad for Study, Remote Work & Late-Night Coffee</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">Where to sit down with your laptop or friends in Ghaziabad for specialty coffee, fresh food, and calm evening hours till 11 PM.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #02”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">Desk 14 Editorial</span>
+            </div>
+            <a href="/journal/best-cafe-in-ghaziabad-study-work-late-night-coffee" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="dispatch-card" data-category="Local Guides" data-search="best coffee in delhi ncr: why craft cafés in ghaziabad & noida are leading the new wave an insider guide to delhi ncr's evolving specialty coffee map — from indirapuram and rajendra nagar to noida and east delhi. local guides section-b coffee press">
+        <a href="/journal/best-coffee-in-delhi-ncr-ghaziabad-noida-guide" class="dispatch-card-cover-link" aria-label="Best Coffee in Delhi NCR: Why Craft Cafés in Ghaziabad & Noida Are Leading the New Wave">
+          <div class="dispatch-card-media">
+            <img src="/interior.jpg" alt="Best Coffee in Delhi NCR: Why Craft Cafés in Ghaziabad & Noida Are Leading the New Wave" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Local Guides</span>
+            <span class="dispatch-card-readtime">⏱ 4 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Dec 25, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">Section-B Coffee Press</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/best-coffee-in-delhi-ncr-ghaziabad-noida-guide">Best Coffee in Delhi NCR: Why Craft Cafés in Ghaziabad & Noida Are Leading the New Wave</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">An insider guide to Delhi NCR's evolving specialty coffee map — from Indirapuram and Rajendra Nagar to Noida and East Delhi.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #03”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">Section-B Coffee Press</span>
+            </div>
+            <a href="/journal/best-coffee-in-delhi-ncr-ghaziabad-noida-guide" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="dispatch-card" data-category="Brewing Guides" data-search="biscoff cold coffee vs. iced spanish latte vs. uji matcha: which signature fits your mood? a direct taste, texture, and caffeine comparison of section-b coffee's top three crowd favorites to help you order on your very first visit. brewing guides sbc barista desk">
+        <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha" class="dispatch-card-cover-link" aria-label="Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?">
+          <div class="dispatch-card-media">
+            <img src="/teddy-latte.jpg" alt="Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Brewing Guides</span>
+            <span class="dispatch-card-readtime">⏱ 3 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Dec 24, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">SBC Barista Desk</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha">Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">A direct taste, texture, and caffeine comparison of Section-B Coffee's top three crowd favorites to help you order on your very first visit.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #04”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">SBC Barista Desk</span>
+            </div>
+            <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
       <article class="dispatch-card" data-category="Local Guides" data-search="where to find the best specialty coffee in indirapuram & rajendra nagar, ghaziabad a concise local guide to specialty arabica, ceremonial matcha, bakery croissants, workspace seating, and late-night coffee hours in ghaziabad. local guides section-b coffee editorial">
         <a href="/journal/best-specialty-coffee-indirapuram-rajendra-nagar-ghaziabad" class="dispatch-card-cover-link" aria-label="Where to Find the Best Specialty Coffee in Indirapuram & Rajendra Nagar, Ghaziabad">
           <div class="dispatch-card-media">
@@ -1401,7 +1690,7 @@
           <!-- Student Handwritten Note Callout -->
           <div class="journal-handwritten-note">
             <span class="note-pin">📌</span>
-            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #01”</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #05”</span>
           </div>
 
           <div class="dispatch-card-footer">
@@ -2120,5 +2409,6 @@ both locations serve freshly pulled manual espresso, cold brew towers, and fresh
       }
     });
   </script>
+  <script src="/assets/sbc-cms-live.js?v=15" defer></script>
 </body>
 </html>

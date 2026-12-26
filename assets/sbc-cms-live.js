@@ -64,18 +64,25 @@
         }
       });
 
-      // Hydrate universal per-element customText overrides
-      if (cmsData.customText && typeof cmsData.customText === 'object') {
-        Object.entries(cmsData.customText).forEach(([selector, val]) => {
-          if (typeof val !== 'string' || !val.trim()) return;
-          try {
-            const target = document.querySelector(selector);
-            if (target && !target.closest('#cmsVisualEditorDock')) {
-              target.textContent = val;
-            }
-          } catch (_) {}
-        });
-      }
+      // Helper for page-scoped overrides so edits on /story don't collide with / or /franchise
+      const pageKey = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      const pageOverrides = (cmsData.pages && cmsData.pages[pageKey]) || {};
+
+      // Hydrate universal per-element customText overrides (legacy global + page-scoped)
+      const mergedText = Object.assign(
+        {},
+        cmsData.customText && typeof cmsData.customText === 'object' ? cmsData.customText : {},
+        pageOverrides.customText && typeof pageOverrides.customText === 'object' ? pageOverrides.customText : {}
+      );
+      Object.entries(mergedText).forEach(([selector, val]) => {
+        if (typeof val !== 'string' || !val.trim()) return;
+        try {
+          const target = document.querySelector(selector);
+          if (target && !target.closest('#cmsVisualEditorDock')) {
+            target.textContent = val;
+          }
+        } catch (_) {}
+      });
 
       // Hydrate all [data-cms-href] links
       document.querySelectorAll('[data-cms-href]').forEach((el) => {
@@ -86,39 +93,38 @@
         }
       });
 
-      // Hydrate custom videos, images, and arbitrary anchor links
+      // Hydrate custom videos, images, and arbitrary anchor links (global + page-scoped)
       const media = cmsData.customMedia || {};
-      if (media.videos && typeof media.videos === 'object') {
-        Object.entries(media.videos).forEach(([selector, cfg]) => {
-          try {
-            const vEl = document.querySelector(selector);
-            if (vEl && cfg?.src) applyVideoSource(vEl, cfg.src, cfg.poster);
-          } catch (_) {}
-        });
-      }
-      if (media.images && typeof media.images === 'object') {
-        Object.entries(media.images).forEach(([selector, src]) => {
-          try {
-            const iEl = document.querySelector(selector);
-            if (iEl && typeof src === 'string' && src.trim()) {
-              iEl.setAttribute('src', src);
-              const frame = iEl.closest('.team-portrait-frame');
-              if (frame) {
-                frame.classList.add('has-photo');
-                iEl.classList.add('has-studio-photo');
-              }
+      const pMedia = pageOverrides.customMedia || {};
+      const allVideos = Object.assign({}, media.videos || {}, pMedia.videos || {});
+      const allImages = Object.assign({}, media.images || {}, pMedia.images || {});
+      const allLinks = Object.assign({}, media.links || {}, pMedia.links || {});
+
+      Object.entries(allVideos).forEach(([selector, cfg]) => {
+        try {
+          const vEl = document.querySelector(selector);
+          if (vEl && cfg?.src) applyVideoSource(vEl, cfg.src, cfg.poster);
+        } catch (_) {}
+      });
+      Object.entries(allImages).forEach(([selector, src]) => {
+        try {
+          const iEl = document.querySelector(selector);
+          if (iEl && typeof src === 'string' && src.trim()) {
+            iEl.setAttribute('src', src);
+            const frame = iEl.closest('.team-portrait-frame');
+            if (frame) {
+              frame.classList.add('has-photo');
+              iEl.classList.add('has-studio-photo');
             }
-          } catch (_) {}
-        });
-      }
-      if (media.links && typeof media.links === 'object') {
-        Object.entries(media.links).forEach(([selector, href]) => {
-          try {
-            const aEl = document.querySelector(selector);
-            if (aEl && typeof href === 'string' && href.trim()) aEl.setAttribute('href', href);
-          } catch (_) {}
-        });
-      }
+          }
+        } catch (_) {}
+      });
+      Object.entries(allLinks).forEach(([selector, href]) => {
+        try {
+          const aEl = document.querySelector(selector);
+          if (aEl && typeof href === 'string' && href.trim()) aEl.setAttribute('href', href);
+        } catch (_) {}
+      });
     } catch (err) {
       console.warn('CMS hydration skipped:', err);
     }
@@ -309,10 +315,25 @@
     return false;
   }
 
+  function getPageBucket() {
+    const pageKey = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (!cmsData.pages) cmsData.pages = {};
+    if (!cmsData.pages[pageKey]) cmsData.pages[pageKey] = { customText: {}, customMedia: { videos: {}, images: {}, links: {} } };
+    if (!cmsData.pages[pageKey].customText) cmsData.pages[pageKey].customText = {};
+    if (!cmsData.pages[pageKey].customMedia) cmsData.pages[pageKey].customMedia = { videos: {}, images: {}, links: {} };
+    return { pageKey, bucket: cmsData.pages[pageKey] };
+  }
+
   async function checkAndMountLiveEditor() {
     const urlParams = new URLSearchParams(window.location.search);
     const wantsEdit = urlParams.get('edit') === '1';
+    const wantsExit = urlParams.get('edit') === '0';
+    if (wantsExit) {
+      sessionStorage.removeItem('sbc_live_edit_mode');
+      return;
+    }
     const isVerified = sessionStorage.getItem('sbc_admin_auth') === 'verified';
+    const stickyEdit = sessionStorage.getItem('sbc_live_edit_mode') === '1';
 
     if (wantsEdit && !isVerified) {
       const ok = await verifyOperatorPassword();
@@ -322,7 +343,8 @@
       }
     }
 
-    if (wantsEdit || (isVerified && urlParams.get('cms') === '1')) {
+    if (wantsEdit || (isVerified && (stickyEdit || urlParams.get('cms') === '1'))) {
+      sessionStorage.setItem('sbc_live_edit_mode', '1');
       activateVisualEditorMode();
     }
 
@@ -485,12 +507,13 @@
       if (!nextUrl) return;
       if (!cmsData.customMedia) cmsData.customMedia = { videos: {}, images: {}, links: {} };
 
+      const { pageKey, bucket } = getPageBucket();
       if (kind === 'video') {
         const pUrl = posterInput ? posterInput.value.trim() : '';
         applyVideoSource(targetEl, nextUrl, pUrl);
-        if (!cmsData.customMedia.videos) cmsData.customMedia.videos = {};
-        cmsData.customMedia.videos[sel] = { src: nextUrl, poster: pUrl };
-        dirtyFields[`video:${sel}`] = nextUrl;
+        if (!bucket.customMedia.videos) bucket.customMedia.videos = {};
+        bucket.customMedia.videos[sel] = { src: nextUrl, poster: pUrl };
+        dirtyFields[`video:${pageKey}:${sel}`] = nextUrl;
       } else {
         targetEl.setAttribute('src', nextUrl);
         const frame = targetEl.closest('.team-portrait-frame');
@@ -498,9 +521,9 @@
           frame.classList.add('has-photo');
           targetEl.classList.add('has-studio-photo');
         }
-        if (!cmsData.customMedia.images) cmsData.customMedia.images = {};
-        cmsData.customMedia.images[sel] = nextUrl;
-        dirtyFields[`image:${sel}`] = nextUrl;
+        if (!bucket.customMedia.images) bucket.customMedia.images = {};
+        bucket.customMedia.images[sel] = nextUrl;
+        dirtyFields[`image:${pageKey}:${sel}`] = nextUrl;
       }
       updateToolbarDirtyBadge();
       closeModal();
@@ -822,9 +845,9 @@
         } else {
           const sel = getDomTextSelector(el);
           if (sel) {
-            if (!cmsData.customText) cmsData.customText = {};
-            cmsData.customText[sel] = val;
-            dirtyFields[`custom:${sel}`] = val;
+            const { pageKey, bucket } = getPageBucket();
+            bucket.customText[sel] = val;
+            dirtyFields[`custom:${pageKey}:${sel}`] = val;
           }
         }
         updateToolbarDirtyBadge();
@@ -881,7 +904,12 @@
       host.appendChild(chip);
     });
 
-    // 4. Floating Practical Live Visual Editor Dock
+    // 4. Floating Practical Live Visual Editor Dock (persists across ALL pages!)
+    const curPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    const pageNavBtn = (href, label) => {
+      const active = curPath === href ? 'background:#E8C98F; color:#083321;' : '';
+      return `<a href="${href}?edit=1" class="cms-dock-btn" data-cms-nav="1" style="${active}">${label}</a>`;
+    };
     const dock = document.createElement('div');
     dock.id = 'cmsVisualEditorDock';
     dock.className = 'cms-visual-dock';
@@ -889,38 +917,34 @@
       <div class="cms-dock-left">
         <span class="cms-dock-pulse"></span>
         <div>
-          <strong>Live Website Builder (${editableEls.length} texts · ${videoEls.length} videos · ${imgEls.length} photos)</strong>
-          <small id="cmsDirtyCount">Click any text, video, or photo on the page to edit directly</small>
+          <strong>Live Editor · ${escapeHtml(curPath)} (${editableEls.length} texts · ${imgEls.length} photos)</strong>
+          <small id="cmsDirtyCount">Edit any text, photo, or video — switches stay active across pages</small>
         </div>
       </div>
       <div class="cms-dock-actions">
-        <button type="button" id="cmsAllImgsBtn" class="cms-dock-btn">🖼️ All Images</button>
-        <button type="button" id="cmsAddItemBtn" class="cms-dock-btn" style="background:#0A4D34; color:#FFFDF8;">➕ Add Dish / Drink</button>
+        ${pageNavBtn('/', 'Home')}
+        ${pageNavBtn('/story', 'About')}
+        ${pageNavBtn('/franchise', 'Franchise')}
+        ${pageNavBtn('/journal', 'Journal')}
+        <button type="button" id="cmsAllImgsBtn" class="cms-dock-btn">🖼️ Images</button>
+        <button type="button" id="cmsAddItemBtn" class="cms-dock-btn" style="background:#0A4D34; color:#FFFDF8;">➕ Item</button>
         <button type="button" id="cmsEditLinksBtn" class="cms-dock-btn">🔗 Links</button>
-        <button type="button" id="cmsToggleAnnBtn" class="cms-dock-btn">📢 Banner: ${cmsData?.announcement?.enabled ? 'ON' : 'OFF'}</button>
-        <a href="/tv-festive" class="cms-dock-btn">🎄 TV</a>
-        <a href="/pos" class="cms-dock-btn">🧾 POS</a>
         <button type="button" id="cmsSaveLiveBtn" class="cms-dock-btn cms-dock-save">💾 Save Live</button>
         <button type="button" id="cmsExitLiveBtn" class="cms-dock-btn cms-dock-exit">✕</button>
       </div>
     `;
     document.body.appendChild(dock);
 
+    // Explicitly handle page switches inside the dock so edit mode persists
+    dock.querySelectorAll('[data-cms-nav="1"]').forEach((a) => {
+      a.addEventListener('click', () => {
+        sessionStorage.setItem('sbc_live_edit_mode', '1');
+      });
+    });
+
     document.getElementById('cmsAllImgsBtn').addEventListener('click', openAllImagesManager);
     document.getElementById('cmsAddItemBtn').addEventListener('click', openAddItemModal);
     document.getElementById('cmsEditLinksBtn').addEventListener('click', openLinkManagerModal);
-
-    const toggleAnnBtn = document.getElementById('cmsToggleAnnBtn');
-    const annBar = document.getElementById('cmsAnnouncementBar');
-    toggleAnnBtn.addEventListener('click', () => {
-      if (!cmsData.announcement) cmsData.announcement = {};
-      const next = !cmsData.announcement.enabled;
-      cmsData.announcement.enabled = next;
-      dirtyFields['announcement.enabled'] = next;
-      if (annBar) annBar.style.display = next ? 'flex' : 'none';
-      toggleAnnBtn.textContent = `📢 Banner: ${next ? 'ON' : 'OFF'}`;
-      updateToolbarDirtyBadge();
-    });
 
     document.getElementById('cmsSaveLiveBtn').addEventListener('click', async () => {
       const btn = document.getElementById('cmsSaveLiveBtn');
@@ -945,7 +969,8 @@
     });
 
     document.getElementById('cmsExitLiveBtn').addEventListener('click', () => {
-      window.location.href = '/';
+      sessionStorage.removeItem('sbc_live_edit_mode');
+      window.location.href = window.location.pathname;
     });
   }
 

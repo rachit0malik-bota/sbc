@@ -1358,39 +1358,160 @@ function renderBlogDirectory(hostUrl = 'http://localhost:3005') {
       <a href="/#campuses" class="drawer-link">Our Campuses</a>
     </nav>
     <div class="drawer-delivery">
-      <p class="drawer-delivery-title">ORDER DOORSTEP CRAFT</p>
+      <p class="drawer-delivery-title">ORDER FRESH ON ZOMATO</p>
       <div class="drawer-delivery-grid">
-        <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-swiggy" style="justify-content: center; width: 100%;">
-          <span>🛵 Order on Swiggy</span>
+        <a href="https://www.zomato.com/ncr/section-b-coffee-1-indirapuram-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
+          <span>🍽️ Zomato · Indirapuram</span>
         </a>
-        <a href="https://www.zomato.com" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
-          <span>🍽️ Order on Zomato</span>
+        <a href="https://www.zomato.com/ncr/section-b-coffee-rajendar-nagar-ghaziabad/order" target="_blank" rel="noopener noreferrer" class="nav-pill pill-zomato" style="justify-content: center; width: 100%;">
+          <span>🍽️ Zomato · Rajendra Nagar</span>
         </a>
       </div>
     </div>
   </aside>
 
-  <!-- Hero Header -->
-  <section class="journal-hero-section">
-    <img src="/hero-coffee.jpg" alt="Section-B Coffee Journal" class="journal-hero-bg-media">
-    <div class="journal-hero-vignette"></div>
-    <div class="journal-hero-content">
-      <div class="journal-eyebrow-pill">
-        <span>✦</span>
-        <span>DESK 14 LABS · THE SPECIALTY COFFEE JOURNAL</span>
-        <span>✦</span>
-      </div>
-      <h1 class="journal-hero-title">Field Notes, Roast Curves &amp; <span>Campus Chronicles</span></h1>
-      <p class="journal-hero-subtitle">
-        Dispatches from Desk 14 on shade-grown Western Ghats Arabica terroir, 204°C roast chemistry, manual extraction geometry, and unhurried cafe culture.
-      </p>
+  <!-- Collegiate Print-Magazine Masthead Style Override -->
+  <style>
+    body { background: #FAF6EE !important; color: #1A1512 !important; }
+    .site-header { background: rgba(250, 246, 238, 0.96) !important; border-bottom: 1.5px solid #1A1512 !important; }
+    .site-header .nav-logo-bold, .site-header .nav-link { color: #1A1512 !important; text-shadow: none !important; }
+    .site-header .nav-logo-sub { color: #0A4D34 !important; text-shadow: none !important; }
+    .journal-hero-section {
+      background: #FAF6EE !important;
+      color: #1A1512 !important;
+      min-height: auto !important;
+      padding: 7.2rem 1.5rem 2.2rem !important;
+      border-bottom: 3px double #1A1512;
+    }
+    .journal-hero-bg-media, .journal-hero-vignette { display: none !important; }
+    .journal-hero-content { max-width: 1180px !important; margin: 0 auto; text-align: center; }
+    .mag-meta-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #5C4E45; border-top: 1px solid #1A1512; border-bottom: 1px solid #1A1512;
+      padding: 0.5rem 0.25rem; margin-bottom: 1.4rem;
+    }
+    .journal-hero-title {
+      font-family: var(--font-display), "Anton", Impact, sans-serif !important;
+      font-size: clamp(3rem, 7.6vw, 6.4rem) !important;
+      line-height: 0.92 !important;
+      letter-spacing: 0.015em !important;
+      text-transform: uppercase !important;
+      color: #0A3C27 !important;
+      margin: 0 0 0.85rem !important;
+    }
+    .journal-hero-title span { color: #A8232E !important; }
+    .journal-hero-subtitle {
+      color: #4A3E36 !important;
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem) !important;
+      max-width: 620px; margin: 0 auto 1.25rem !important; line-height: 1.55;
+    }
+    .journal-page-main {
+      background: #FAF6EE !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+      padding: 2rem 1.5rem 4rem !important;
+    }
+    .journal-controls-wrapper {
+      background: transparent !important;
+      border-top: none !important;
+      border-bottom: 1.5px solid #1A1512 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 0 1.1rem !important;
+      margin-bottom: 2rem !important;
+    }
+    .filter-pill-btn {
+      background: transparent !important;
+      border: 1.5px solid rgba(26, 21, 18, 0.24) !important;
+      color: #1A1512 !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+    }
+    .filter-pill-btn.active {
+      background: #0A3C27 !important;
+      border-color: #0A3C27 !important;
+      color: #FAF6EE !important;
+    }
+    .spotlight-card {
+      background: #FFFDF8 !important;
+      border: 1.5px solid #1A1512 !important;
+      border-radius: 4px !important;
+      box-shadow: 6px 6px 0 #0A3C27 !important;
+      margin-bottom: 2.5rem !important;
+    }
+    .dispatch-grid {
+      gap: 1.65rem !important;
+    }
+    .dispatch-card {
+      background: #FFFDF8 !important;
+      border: 1px solid rgba(26, 21, 18, 0.22) !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    .dispatch-card:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 4px 4px 0 #0A3C27 !important;
+      border-color: #1A1512 !important;
+    }
+    .dispatch-card-title a {
+      font-family: var(--font-display), "Anton", Impact, sans-serif !important;
+      font-size: 1.55rem !important;
+      letter-spacing: 0.01em !important;
+      line-height: 1.08 !important;
+      text-transform: uppercase !important;
+      color: #1A1512 !important;
+      font-weight: 400 !important;
+    }
+    .dispatch-card-badge {
+      background: #0A3C27 !important;
+      color: #FAF6EE !important;
+      border-radius: 2px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.1em !important;
+    }
+    .journal-handwritten-note {
+      background: #F4EAD6 !important;
+      border-left: 3px solid #A8232E !important;
+      border-radius: 2px !important;
+    }
+    .mag-pullquote-banner {
+      margin: 2.5rem 0 1rem;
+      padding: 1.8rem 2rem;
+      border-top: 2px solid #1A1512;
+      border-bottom: 2px solid #1A1512;
+      background: #F3ECDF;
+      text-align: center;
+    }
+    .mag-pullquote-banner blockquote {
+      font-family: 'Caveat', cursive, sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #0A3C27;
+      margin: 0 0 0.45rem;
+    }
+    .mag-pullquote-banner small {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5C4E45;
+    }
+  </style>
 
-      <div class="journal-hero-ribbon">
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 4 Published Dispatches</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 1670 Heritage Lineage</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> 204°C First-Crack Profiling</div>
-        <div class="ribbon-item"><span class="ribbon-dot"></span> Twin Sanctuaries (NCR)</div>
+  <!-- Collegiate Magazine Masthead Header -->
+  <section class="journal-hero-section">
+    <div class="journal-hero-content">
+      <div class="mag-meta-strip">
+        <span>Vol. IV · Winter Edition</span>
+        <span>Section-B Coffee Press · Delhi-NCR</span>
+        <span>${posts.length} Dispatches · Free Read</span>
       </div>
+      <h1 class="journal-hero-title">The <span>Section-B</span> Journal.</h1>
+      <p class="journal-hero-subtitle">
+        A campus-born coffee magazine covering Indian Arabica origins, roast science, Ghaziabad &amp; Delhi-NCR café guides, and slow-bar notes from Desk 14.
+      </p>
     </div>
   </section>
 
@@ -1725,6 +1846,7 @@ function renderBlogDirectory(hostUrl = 'http://localhost:3005') {
       }
     });
   </script>
+  <script src="/assets/sbc-cms-live.js?v=15" defer></script>
 </body>
 </html>`;
 }
@@ -2427,6 +2549,7 @@ function renderArticlePage(slug, hostUrl = 'http://localhost:3005', allowDrafts 
       }
     });
   </script>
+  <script src="/assets/sbc-cms-live.js?v=15" defer></script>
 </body>
 </html>`;
 }
