@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Franchise — Section-B Coffee (SBC) | Section-B QSR Private Limited</title>
-  <meta name="description" content="Explore official Section-B Coffee franchise models: SBC Express (₹4–8L), Coffee Bar (₹8–18L), Coffee & Eatery (₹18–40L), and Flagship (₹40L–₹1Cr+). Launch in 30–60 days.">
+  <meta name="description" content="Explore official Section-B Coffee franchise formats: SBC Express, Coffee Bar, Coffee & Eatery, and Flagship. Full training, store design, supply chain, and launch support.">
   <link rel="canonical" href="https://sectionbcoffee.com/franchise">
 
   <meta property="og:title" content="Franchise — Section-B Coffee (SBC)">
-  <meta property="og:description" content="4 proven café formats from ₹4–8 lakh. Full training, supply chain, store design, and POS support from Section-B QSR Private Limited.">
+  <meta property="og:description" content="4 proven café formats with complete training, supply chain, store design, and POS support from Section-B QSR Private Limited.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/assets/outlets/indirapuram-0139.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=18">
+  <link rel="stylesheet" href="/styles.css?v=19">
 
   <style>
     .franchise-page {
@@ -81,27 +81,89 @@
     }
     .fr-section-lead { font-size: 0.96rem; color: #5C4E45; max-width: 580px; line-height: 1.65; margin: 0 0 2.5rem; }
 
-    /* 4 Official Models Grid */
+    /* 4 Official Interactive Models Grid */
     .fr-models-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
     .fr-model-card {
-      background: #FCF9F4; border: 1px solid rgba(18, 42, 31, 0.14); border-radius: 10px;
-      padding: 1.7rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+      background: #FCF9F4; border: 1.5px solid rgba(18, 42, 31, 0.14); border-radius: 12px;
+      padding: 1.6rem 1.45rem; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: left; cursor: pointer; font-family: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
-    .fr-model-card--featured { background: #0D442E; color: #F6F1E7; border-color: #0D442E; }
-    .fr-model-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0D4B32; margin-bottom: 0.5rem; }
-    .fr-model-card--featured .fr-model-tag { color: #E8C98F; }
+    .fr-model-card:hover {
+      transform: translateY(-3px);
+      border-color: #0D4B32;
+      box-shadow: 0 14px 28px rgba(13, 75, 50, 0.10);
+    }
+    .fr-model-card.is-active {
+      background: #0D442E; color: #F6F1E7; border-color: #0D442E;
+      box-shadow: 0 16px 34px rgba(13, 68, 46, 0.22);
+    }
+    .fr-model-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #0D4B32; margin-bottom: 0.45rem; }
+    .fr-model-card.is-active .fr-model-tag { color: #E8C98F; }
     .fr-model-name {
       font-family: var(--font-display); font-size: 1.75rem; font-weight: 400;
-      text-transform: uppercase; margin: 0 0 0.9rem; color: #1B1512; line-height: 1.05;
+      text-transform: uppercase; margin: 0 0 0.65rem; color: #1B1512; line-height: 1.05;
     }
-    .fr-model-card--featured .fr-model-name { color: #FFFFFF; }
-    .fr-model-inv { font-size: 1.25rem; font-weight: 800; color: #0D4B32; margin-bottom: 0.9rem; }
-    .fr-model-card--featured .fr-model-inv { color: #E8C98F; }
+    .fr-model-card.is-active .fr-model-name { color: #FFFFFF; }
+    .fr-model-inv { font-size: 0.86rem; font-weight: 700; color: #6B5C52; margin-bottom: 0.8rem; }
+    .fr-model-card.is-active .fr-model-inv { color: #E8C98F; }
     .fr-model-specs {
-      list-style: none; margin: 0; padding: 0.9rem 0 0; border-top: 1px solid rgba(18, 42, 31, 0.1);
-      display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem; color: #4A3E36;
+      list-style: none; margin: 0; padding: 0.85rem 0 0; border-top: 1px solid rgba(18, 42, 31, 0.1);
+      display: flex; flex-direction: column; gap: 0.42rem; font-size: 0.82rem; color: #4A3E36;
     }
-    .fr-model-card--featured .fr-model-specs { border-top-color: rgba(255, 255, 255, 0.18); color: rgba(246, 241, 231, 0.88); }
+    .fr-model-card.is-active .fr-model-specs { border-top-color: rgba(255, 255, 255, 0.18); color: rgba(246, 241, 231, 0.90); }
+    .fr-model-cta-hint {
+      margin-top: 0.9rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #0D4B32;
+    }
+    .fr-model-card.is-active .fr-model-cta-hint { color: #E8C98F; }
+
+    /* Interactive Format Detail Panel */
+    .fr-detail-panel {
+      margin-top: 1.75rem;
+      background: #FCF9F4;
+      border: 1px solid rgba(18, 42, 31, 0.15);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 2rem;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(13, 68, 46, 0.06);
+    }
+    .fr-detail-media img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px;
+      display: block; border: 1px solid rgba(18, 42, 31, 0.12);
+    }
+    .fr-detail-title {
+      font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 400; text-transform: uppercase; color: #1B1512; margin: 0.25rem 0 0.65rem;
+    }
+    .fr-detail-desc { font-size: 0.94rem; line-height: 1.65; color: #4A3E36; margin: 0 0 1.2rem; }
+    .fr-detail-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+    .fr-detail-chip {
+      background: #F4ECDF; border-radius: 8px; padding: 0.72rem 0.9rem;
+      border: 1px solid rgba(18, 42, 31, 0.08);
+    }
+    .fr-detail-chip small { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #0D4B32; margin-bottom: 2px; }
+    .fr-detail-chip strong { font-size: 0.86rem; color: #1B1512; }
+
+    /* Visual Experience Gallery Strip */
+    .fr-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
+    .fr-gallery-card { margin: 0; }
+    .fr-gallery-card img {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px;
+      display: block; border: 1px solid rgba(18, 42, 31, 0.12);
+    }
+    .fr-gallery-card figcaption { margin-top: 0.55rem; font-size: 0.78rem; font-weight: 700; color: #3D3129; }
+
+    @media (max-width: 860px) {
+      .fr-detail-panel { grid-template-columns: 1fr; }
+      .fr-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     /* Sample Budget + Ongoing Fees Split */
     .fr-budget-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
@@ -260,109 +322,157 @@
       </figure>
     </section>
 
-    <!-- 2. Key Official Numbers -->
+    <!-- 2. Key Highlights (Numbers Hidden For Now) -->
     <div class="fr-stats-strip">
-      <div class="fr-stat"><strong>₹4–8L+</strong><span>Starting Model (SBC Express)</span></div>
-      <div class="fr-stat"><strong>₹23L</strong><span>Typical 500 sq ft Café Budget</span></div>
-      <div class="fr-stat"><strong>5% + 1%</strong><span>Royalty + Marketing of Net Sales</span></div>
-      <div class="fr-stat"><strong>30–60 Days</strong><span>Approval to Launch Timeline</span></div>
+      <div class="fr-stat"><strong>4 Formats</strong><span>Express to Flagship Lounges</span></div>
+      <div class="fr-stat"><strong>Custom Setup</strong><span>Detailed Financials Upon Inquiry</span></div>
+      <div class="fr-stat"><strong>Full Support</strong><span>Training, Supply Chain &amp; POS</span></div>
+      <div class="fr-stat"><strong>Turnkey</strong><span>Site Design to Launch Guidance</span></div>
     </div>
 
-    <!-- 3. 4 Official Franchise Models -->
+    <!-- 3. 4 Official Interactive Franchise Models -->
     <section id="models" class="fr-section" aria-label="Official Franchise Models">
       <div class="fr-container">
-        <div class="fr-eyebrow">Franchise Models</div>
+        <div class="fr-eyebrow">Franchise Formats</div>
         <h2 class="fr-h2">Four formats for every market.</h2>
-        <p class="fr-section-lead">From lean express counters to full-service flagship cafés — official formats from the Section-B franchise guide.</p>
+        <p class="fr-section-lead">Click any format below to inspect its full layout, seating profile, menu scope, and space details. Investment figures are shared privately after inquiry.</p>
 
-        <div class="fr-models-grid">
-          <article class="fr-model-card">
+        <div class="fr-models-grid" id="frModelsGrid" role="tablist" aria-label="Choose a franchise format">
+          <button type="button" class="fr-model-card" data-format-key="express" role="tab" aria-selected="false">
             <div>
-              <div class="fr-model-tag">Model 01</div>
+              <div class="fr-model-tag">Compact Kiosk</div>
               <h3 class="fr-model-name">SBC Express</h3>
-              <div class="fr-model-inv">₹4–8 Lakh</div>
+              <div class="fr-model-inv">Investment shared on inquiry</div>
             </div>
-            <ul class="fr-model-specs">
-              <li><strong>Area:</strong> 100–200 sq ft</li>
-              <li><strong>Focus:</strong> Coffee, cold coffee, matcha, quick bites</li>
-              <li><strong>Best for:</strong> High streets, campuses, transit kiosks</li>
-            </ul>
-          </article>
-
-          <article class="fr-model-card fr-model-card--featured">
             <div>
-              <div class="fr-model-tag">Model 02 · Popular</div>
+              <ul class="fr-model-specs">
+                <li><strong>Best for:</strong> High streets, campuses, transit</li>
+                <li><strong>Focus:</strong> Coffee, cold coffee, matcha, bites</li>
+              </ul>
+              <div class="fr-model-cta-hint">View Format Details →</div>
+            </div>
+          </button>
+
+          <button type="button" class="fr-model-card is-active" data-format-key="coffeebar" role="tab" aria-selected="true">
+            <div>
+              <div class="fr-model-tag">Most Popular</div>
               <h3 class="fr-model-name">SBC Coffee Bar</h3>
-              <div class="fr-model-inv">₹8–18 Lakh</div>
+              <div class="fr-model-inv">Investment shared on inquiry</div>
             </div>
-            <ul class="fr-model-specs">
-              <li><strong>Area:</strong> 250–500 sq ft</li>
-              <li><strong>Seating:</strong> 10–20 guests</li>
-              <li><strong>Best for:</strong> Neighborhood hubs &amp; office lanes</li>
-            </ul>
-          </article>
-
-          <article class="fr-model-card">
             <div>
-              <div class="fr-model-tag">Model 03</div>
+              <ul class="fr-model-specs">
+                <li><strong>Best for:</strong> Neighborhood &amp; office hubs</li>
+                <li><strong>Focus:</strong> Full beverage bar &amp; cozy seating</li>
+              </ul>
+              <div class="fr-model-cta-hint">Viewing Details ✓</div>
+            </div>
+          </button>
+
+          <button type="button" class="fr-model-card" data-format-key="eatery" role="tab" aria-selected="false">
+            <div>
+              <div class="fr-model-tag">Full Dining</div>
               <h3 class="fr-model-name">Coffee &amp; Eatery</h3>
-              <div class="fr-model-inv">₹18–40 Lakh</div>
+              <div class="fr-model-inv">Investment shared on inquiry</div>
             </div>
-            <ul class="fr-model-specs">
-              <li><strong>Area:</strong> 600–1,000 sq ft</li>
-              <li><strong>Seating:</strong> 30–50 guests</li>
-              <li><strong>Best for:</strong> Full café &amp; continental dining</li>
-            </ul>
-          </article>
-
-          <article class="fr-model-card">
             <div>
-              <div class="fr-model-tag">Model 04</div>
-              <h3 class="fr-model-name">SBC Flagship</h3>
-              <div class="fr-model-inv">₹40L–₹1 Cr+</div>
+              <ul class="fr-model-specs">
+                <li><strong>Best for:</strong> High-footfall retail zones</li>
+                <li><strong>Focus:</strong> Specialty coffee + continental kitchen</li>
+              </ul>
+              <div class="fr-model-cta-hint">View Format Details →</div>
             </div>
-            <ul class="fr-model-specs">
-              <li><strong>Area:</strong> 1,000–2,000 sq ft</li>
-              <li><strong>Scope:</strong> Full menu, events, merchandise</li>
-              <li><strong>Best for:</strong> Landmark destination outlets</li>
-            </ul>
-          </article>
+          </button>
+
+          <button type="button" class="fr-model-card" data-format-key="flagship" role="tab" aria-selected="false">
+            <div>
+              <div class="fr-model-tag">Destination</div>
+              <h3 class="fr-model-name">SBC Flagship</h3>
+              <div class="fr-model-inv">Investment shared on inquiry</div>
+            </div>
+            <div>
+              <ul class="fr-model-specs">
+                <li><strong>Best for:</strong> Landmark city corners</li>
+                <li><strong>Focus:</strong> Slow bar, events &amp; merch lounge</li>
+              </ul>
+              <div class="fr-model-cta-hint">View Format Details →</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Live Interactive Format Detail Showcase -->
+        <div class="fr-detail-panel" id="frDetailPanel" aria-live="polite">
+          <div class="fr-detail-media">
+            <img id="frDetailImg" src="/assets/outlets/indirapuram-0139.jpg" alt="SBC Coffee Bar format preview">
+          </div>
+          <div>
+            <div class="fr-eyebrow" id="frDetailTag">Most Popular Format</div>
+            <h3 class="fr-detail-title" id="frDetailTitle">SBC Coffee Bar</h3>
+            <p class="fr-detail-desc" id="frDetailDesc">
+              Our signature neighborhood café format balancing fast specialty beverage output with warm emerald interiors and unhurried seating for regulars, students, and remote workers.
+            </p>
+            <div class="fr-detail-grid">
+              <div class="fr-detail-chip"><small>Ideal Footprint</small><strong id="frDetailArea">Compact Neighborhood Store</strong></div>
+              <div class="fr-detail-chip"><small>Seating Style</small><strong id="frDetailSeating">Cozy Dine-In + Takeaway</strong></div>
+              <div class="fr-detail-chip"><small>Menu Scope</small><strong id="frDetailMenu">Coffee, Matcha, Shakes &amp; Bakery</strong></div>
+              <div class="fr-detail-chip"><small>Financial Deck</small><strong id="frDetailInvest">Shared Privately on Inquiry</strong></div>
+            </div>
+            <button type="button" class="fr-btn-primary" id="frSelectFormatBtn">Inquire About SBC Coffee Bar →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Development Costs & Ongoing Fees -->
-    <section class="fr-section" aria-label="Typical Setup Budget and Fees">
+    <!-- 3.5 Signature Experience Visual Showcase -->
+    <section class="fr-section" aria-label="Brand Experience Showcase">
       <div class="fr-container">
-        <div class="fr-eyebrow">Investment Breakdown</div>
-        <h2 class="fr-h2">Sample 500 sq ft café budget.</h2>
-        <p class="fr-section-lead">Indicative setup budget based on a standard 500 sq ft outlet. Final budgets are prepared per location.</p>
+        <div class="fr-eyebrow">What Guests Come Back For</div>
+        <h2 class="fr-h2">Built to stand out on every street.</h2>
+        <p class="fr-section-lead">Signature drinks, fresh bakes, warm stonework aesthetics, and seasonal festive moments that keep guests sharing organically.</p>
+        <div class="fr-gallery-grid">
+          <figure class="fr-gallery-card">
+            <img src="/assets/teddy-latte.jpg" alt="Section-B signature latte art" loading="lazy">
+            <figcaption>Signature Latte &amp; Slow Bar Craft</figcaption>
+          </figure>
+          <figure class="fr-gallery-card">
+            <img src="/assets/bakery-croissant.jpg" alt="Freshly baked butter croissants" loading="lazy">
+            <figcaption>Daily Artisan Bakery Counter</figcaption>
+          </figure>
+          <figure class="fr-gallery-card">
+            <img src="/assets/food-sandwich.jpg" alt="Continental cafe sandwiches" loading="lazy">
+            <figcaption>All-Day Continental Kitchen</figcaption>
+          </figure>
+          <figure class="fr-gallery-card">
+            <img src="/assets/outlets/indirapuram-0142.jpg" alt="Section-B Indirapuram decorated festive window" loading="lazy">
+            <figcaption>Indirapuram Seasonal Storefront</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
+    <!-- 4. Private Investment Deck CTA (Numbers Hidden Publicly) -->
+    <section class="fr-section" aria-label="Partner Terms and Deck">
+      <div class="fr-container">
         <div class="fr-budget-grid">
-          <table class="fr-budget-table" aria-label="Typical 500 sq ft budgeted costs">
-            <thead>
-              <tr><th>Cost Component</th><th>Estimated (INR)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Shop Fit-Out</td><td>₹12,00,000</td></tr>
-              <tr><td>Equipment</td><td>₹5,00,000</td></tr>
-              <tr><td>General (Crockery, uniforms, small wares, staff, launch ads)</td><td>₹3,00,000</td></tr>
-              <tr><td>Initial Franchise Fee</td><td>₹3,00,000</td></tr>
-              <tr class="fr-total"><td>Total Estimated Investment</td><td>₹23,00,000</td></tr>
-            </tbody>
-          </table>
+          <div class="fr-fees-box" style="padding: 2.2rem; background: #0D442E; color: #F6F1E7; border-color: #0D442E;">
+            <div class="fr-eyebrow" style="color: #E8C98F;">Confidential Breakdown</div>
+            <h3 style="color: #FFFFFF; font-size: 2rem;">Custom Investment Deck</h3>
+            <p style="font-size: 0.94rem; line-height: 1.65; color: rgba(246, 241, 231, 0.88); margin: 0 0 1.4rem;">
+              Every city, carpet area, and lease structure is unique. Submit your location details to receive our official store fit-out guide, equipment schedule, and partnership fee breakdown directly from our development desk.
+            </p>
+            <a href="#apply" class="fr-btn-primary" style="background: #E8C98F; color: #083321;">Request Franchise Deck →</a>
+          </div>
 
           <div class="fr-fees-box">
-            <h3>Ongoing Fees &amp; Terms</h3>
+            <h3>What's Included</h3>
             <ul class="fr-fees-list">
-              <li><span>Franchise / Royalty Fee</span><strong>5% of net sales</strong></li>
-              <li><span>Advertising Fee</span><strong>1% of net sales</strong></li>
-              <li><span>Online Sales Portal</span><strong>Included support</strong></li>
-              <li><span>POS System Support</span><strong>Included support</strong></li>
-              <li><span>Launch Timeline</span><strong>30–60 days</strong></li>
+              <li><span>Shop Design &amp; Layout Guide</span><strong>Included</strong></li>
+              <li><span>Equipment &amp; Supply Chain Setup</span><strong>Included</strong></li>
+              <li><span>Barista &amp; Kitchen Training</span><strong>Included</strong></li>
+              <li><span>Online Sales &amp; POS Support</span><strong>Included</strong></li>
+              <li><span>Opening &amp; Marketing Playbook</span><strong>Included</strong></li>
             </ul>
             <p class="fr-note-sm">
-              Costs are exclusive of applicable taxes, legal fees, and lease stamp duty. Partners enter into a standard Franchise Agreement and Premises Licence Agreement.
+              Partners enter into a standard Franchise Agreement and Premises Licence Agreement. Detailed commercial terms are shared privately after an initial call.
             </p>
           </div>
         </div>
@@ -377,12 +487,12 @@
         <p class="fr-section-lead">Behind every cup stands our People, Coffee &amp; Planet programme — and full operational backing from site selection through launch.</p>
 
         <div class="fr-support-grid">
-          <div class="fr-support-card"><span class="fr-support-num">01</span><h3>Leasing &amp; Development</h3><p>Assistance with site evaluation, lease feasibility, and location planning tailored to local footfall.</p></div>
-          <div class="fr-support-card"><span class="fr-support-num">02</span><h3>Store Design &amp; Build</h3><p>Store construction coordination, emerald &amp; cream brand guidelines, and equipment procurement.</p></div>
-          <div class="fr-support-card"><span class="fr-support-num">03</span><h3>Training</h3><p>Hands-on barista calibration, coffee extraction, food preparation, and customer service SOPs.</p></div>
-          <div class="fr-support-card"><span class="fr-support-num">04</span><h3>Operations</h3><p>Support for labour management, rostering systems, COGS control, and business planning.</p></div>
-          <div class="fr-support-card"><span class="fr-support-num">05</span><h3>Marketing</h3><p>Local area marketing initiatives, digital promotions, and brand consistency across every store.</p></div>
-          <div class="fr-support-card"><span class="fr-support-num">06</span><h3>Product &amp; Supply</h3><p>Menu innovation, seasonal launches, and group-negotiated Chikkamagaluru bean and ingredient supply.</p></div>
+          <div class="fr-support-card"><h3>Leasing &amp; Development</h3><p>Assistance with site evaluation, lease feasibility, and location planning tailored to local footfall.</p></div>
+          <div class="fr-support-card"><h3>Store Design &amp; Build</h3><p>Store construction coordination, emerald &amp; cream brand guidelines, and equipment procurement.</p></div>
+          <div class="fr-support-card"><h3>Training</h3><p>Hands-on barista calibration, coffee extraction, food preparation, and customer service SOPs.</p></div>
+          <div class="fr-support-card"><h3>Operations</h3><p>Support for labour management, rostering systems, COGS control, and business planning.</p></div>
+          <div class="fr-support-card"><h3>Marketing</h3><p>Local area marketing initiatives, digital promotions, and brand consistency across every store.</p></div>
+          <div class="fr-support-card"><h3>Product &amp; Supply</h3><p>Menu innovation, seasonal launches, and group-negotiated Chikkamagaluru bean and ingredient supply.</p></div>
         </div>
       </div>
     </section>
@@ -443,10 +553,10 @@
             <div class="fr-field">
               <label for="frFormat">Preferred Model</label>
               <select id="frFormat">
-                <option value="SBC Express (₹4-8L)">SBC Express · 100–200 sq ft (₹4–8L)</option>
-                <option value="SBC Coffee Bar (₹8-18L)">SBC Coffee Bar · 250–500 sq ft (₹8–18L)</option>
-                <option value="SBC Coffee & Eatery (₹18-40L)">SBC Coffee &amp; Eatery · 600–1,000 sq ft (₹18–40L)</option>
-                <option value="SBC Flagship (₹40L-1Cr+)">SBC Flagship · 1,000–2,000 sq ft (₹40L–₹1Cr+)</option>
+                <option value="SBC Express">SBC Express (Compact Kiosk)</option>
+                <option value="SBC Coffee Bar" selected>SBC Coffee Bar (Neighborhood Café)</option>
+                <option value="SBC Coffee & Eatery">SBC Coffee &amp; Eatery (Full Dining)</option>
+                <option value="SBC Flagship">SBC Flagship (Destination Lounge)</option>
               </select>
             </div>
             <div class="fr-field">
@@ -510,10 +620,105 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=13" defer></script>
-  <script src="/assets/sbc-cms-live.js?v=13" defer></script>
+  <script src="/script.js?v=14" defer></script>
+  <script src="/assets/sbc-cms-live.js?v=14" defer></script>
   <script>
+    const FRANCHISE_FORMATS = {
+      express: {
+        tag: 'Compact Kiosk Format',
+        title: 'SBC Express',
+        optionVal: 'SBC Express',
+        img: '/assets/storefront.jpg',
+        desc: 'A lean, fast-throughput counter engineered for college campuses, transit corridors, and busy high-street windows — quick setup with high beverage output.',
+        area: 'Compact Grab-and-Go Counter',
+        seating: 'Standing / Express Takeaway',
+        menu: 'Cold Coffee, Iced Espresso, Matcha & Bites',
+        invest: 'Shared Privately on Inquiry',
+      },
+      coffeebar: {
+        tag: 'Most Popular Format',
+        title: 'SBC Coffee Bar',
+        optionVal: 'SBC Coffee Bar',
+        img: '/assets/outlets/indirapuram-0139.jpg',
+        desc: 'Our signature neighborhood café format balancing fast specialty beverage output with warm emerald interiors and unhurried seating for regulars, students, and remote workers.',
+        area: 'Compact Neighborhood Store',
+        seating: 'Cozy Dine-In + Takeaway',
+        menu: 'Coffee, Matcha, Shakes & Bakery',
+        invest: 'Shared Privately on Inquiry',
+      },
+      eatery: {
+        tag: 'Full Dining Format',
+        title: 'SBC Coffee & Eatery',
+        optionVal: 'SBC Coffee & Eatery',
+        img: '/assets/interior.jpg',
+        desc: 'A vibrant all-day destination café pairing specialty espresso & cold brews with a full continental kitchen, bakery display, and comfortable group seating.',
+        area: 'Mid-to-Large High Street Unit',
+        seating: 'Full Café Dining + Delivery Hub',
+        menu: 'Full Beverages + Continental Kitchen',
+        invest: 'Shared Privately on Inquiry',
+      },
+      flagship: {
+        tag: 'Landmark Format',
+        title: 'SBC Flagship',
+        optionVal: 'SBC Flagship',
+        img: '/assets/sbc-interior-2.jpg',
+        desc: 'Our flagship experience designed for iconic city corners — featuring a dedicated slow bar, community event zones, signature photo walls, and exclusive merchandise.',
+        area: 'Destination Corner Space',
+        seating: 'Lounge Seating + Event Zone',
+        menu: 'Full Menu, Slow Bar & Merch',
+        invest: 'Shared Privately on Inquiry',
+      },
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
+      // Interactive format switcher
+      const modelCards = document.querySelectorAll('.fr-model-card[data-format-key]');
+      const elTag = document.getElementById('frDetailTag');
+      const elTitle = document.getElementById('frDetailTitle');
+      const elImg = document.getElementById('frDetailImg');
+      const elDesc = document.getElementById('frDetailDesc');
+      const elArea = document.getElementById('frDetailArea');
+      const elSeating = document.getElementById('frDetailSeating');
+      const elMenu = document.getElementById('frDetailMenu');
+      const elInvest = document.getElementById('frDetailInvest');
+      const elBtn = document.getElementById('frSelectFormatBtn');
+      const selectEl = document.getElementById('frFormat');
+      let currentKey = 'coffeebar';
+
+      function setFormat(key) {
+        const data = FRANCHISE_FORMATS[key];
+        if (!data) return;
+        currentKey = key;
+        modelCards.forEach((c) => {
+          const active = c.getAttribute('data-format-key') === key;
+          c.classList.toggle('is-active', active);
+          c.setAttribute('aria-selected', active ? 'true' : 'false');
+          const hint = c.querySelector('.fr-model-cta-hint');
+          if (hint) hint.textContent = active ? 'Viewing Details ✓' : 'View Format Details →';
+        });
+        elTag.textContent = data.tag;
+        elTitle.textContent = data.title;
+        elImg.setAttribute('src', data.img);
+        elImg.setAttribute('alt', `${data.title} format preview`);
+        elDesc.textContent = data.desc;
+        elArea.textContent = data.area;
+        elSeating.textContent = data.seating;
+        elMenu.textContent = data.menu;
+        elInvest.textContent = data.invest;
+        elBtn.textContent = `Inquire About ${data.title} →`;
+      }
+
+      modelCards.forEach((card) => {
+        card.addEventListener('click', () => setFormat(card.getAttribute('data-format-key')));
+      });
+      if (elBtn) {
+        elBtn.addEventListener('click', () => {
+          const data = FRANCHISE_FORMATS[currentKey];
+          if (selectEl && data) selectEl.value = data.optionVal;
+          document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
       document.querySelectorAll('.fr-faq-item .fr-faq-btn').forEach((btn) => {
         btn.addEventListener('click', () => btn.closest('.fr-faq-item')?.classList.toggle('is-open'));
       });

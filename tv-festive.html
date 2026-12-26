@@ -1057,8 +1057,9 @@
       <button type="button" class="ctrl-btn is-on" id="btnPlayPause">❚❚ Playing</button>
       <button type="button" class="ctrl-btn" id="btnNext">Next ›</button>
       <button type="button" class="ctrl-btn is-on" id="btnSnow">❄ Snow</button>
+      <a href="/tv" class="ctrl-btn" title="Switch to Dark Studio Theme (T)">🌙 Dark Studio</a>
+      <a href="/?edit=1" class="ctrl-btn" title="Add Drinks / Dishes or Edit Images">+ Add Item</a>
       <button type="button" class="ctrl-btn" id="btnFullscreen">⛶ Fullscreen</button>
-      <a href="/tv" class="ctrl-btn">Dark Edition</a>
     </div>
   </main>
 
@@ -1091,6 +1092,8 @@
       'Ice Tea',
       'Artisan Shakes',
       'Sparkling Coolers',
+      'Bakery & Food',
+      'Desserts',
     ];
 
     function inferCategory(d) {
@@ -1106,13 +1109,18 @@
       return 'Signatures';
     }
 
-    function waitForDrinks(timeoutMs = 1500) {
+    async function waitForDrinks(timeoutMs = 1500) {
+      const customItems = await fetch('/api/cms/content')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (Array.isArray(d?.customLineupItems) ? d.customLineupItems : []))
+        .catch(() => []);
       return new Promise((resolve) => {
         const pickAndSort = () => {
-          const list = window.SBC_LINEUP_DRINKS
+          const merged = [...window.SBC_LINEUP_DRINKS, ...customItems];
+          const list = merged
             .filter((d) => d.id !== 'v60_pourover')
             .map((d) => ({ ...d, category: inferCategory(d) }));
-          // Sort cleanly into 8 cohesive cafe menu chapters (zero bouncing!)
+          // Sort cleanly into cohesive cafe menu chapters (zero bouncing!)
           return list.sort((a, b) => {
             const ai = CATEGORY_ORDER.indexOf(a.category);
             const bi = CATEGORY_ORDER.indexOf(b.category);
@@ -1129,7 +1137,7 @@
             resolve(pickAndSort());
           } else if (performance.now() - t0 > timeoutMs) {
             clearInterval(id);
-            resolve([]);
+            resolve(customItems);
           }
         }, 40);
       });
@@ -1365,7 +1373,9 @@
 
       function renderDrinkCopy(d, idx, cat, immediate = false) {
         const apply = () => {
-          const badge = BADGE_MAP[d.id];
+          const badge = d.badge
+            ? { text: d.badge, winter: d.badge.toLowerCase().includes('winter') }
+            : BADGE_MAP[d.id];
           if (badge) {
             elMustTry.textContent = badge.text;
             elMustTry.classList.remove('is-hidden');
@@ -1473,6 +1483,15 @@
       btnFullscreen.addEventListener('click', () => {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
         else document.exitFullscreen?.().catch(() => {});
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepSegment(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepSegment(-1); }
+        else if (e.key === 'f' || e.key === 'F') btnFullscreen.click();
+        else if (e.key === 's' || e.key === 'S') btnSnow.click();
+        else if (e.key === 't' || e.key === 'T') { window.location.href = '/tv'; }
       });
 
       window.__timelines = window.__timelines || {};

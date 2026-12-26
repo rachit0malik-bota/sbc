@@ -100,7 +100,14 @@
         Object.entries(media.images).forEach(([selector, src]) => {
           try {
             const iEl = document.querySelector(selector);
-            if (iEl && typeof src === 'string' && src.trim()) iEl.setAttribute('src', src);
+            if (iEl && typeof src === 'string' && src.trim()) {
+              iEl.setAttribute('src', src);
+              const frame = iEl.closest('.team-portrait-frame');
+              if (frame) {
+                frame.classList.add('has-photo');
+                iEl.classList.add('has-studio-photo');
+              }
+            }
           } catch (_) {}
         });
       }
@@ -486,6 +493,11 @@
         dirtyFields[`video:${sel}`] = nextUrl;
       } else {
         targetEl.setAttribute('src', nextUrl);
+        const frame = targetEl.closest('.team-portrait-frame');
+        if (frame) {
+          frame.classList.add('has-photo');
+          targetEl.classList.add('has-studio-photo');
+        }
         if (!cmsData.customMedia.images) cmsData.customMedia.images = {};
         cmsData.customMedia.images[sel] = nextUrl;
         dirtyFields[`image:${sel}`] = nextUrl;
@@ -494,6 +506,237 @@
       closeModal();
     };
   }
+
+  function openAllImagesManager() {
+    const imgs = Array.from(document.querySelectorAll('img')).filter(
+      (img) =>
+        !img.closest('#cmsVisualEditorDock, .cms-live-modal-backdrop') &&
+        (img.classList.contains('team-portrait-img') || img.naturalWidth >= 40 || img.clientWidth >= 40 || img.getAttribute('src'))
+    );
+    const modalBg = document.createElement('div');
+    modalBg.className = 'cms-live-modal-backdrop';
+    modalBg.innerHTML = `
+      <div class="cms-live-modal-card" style="max-width:860px; width:94vw;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+          <h3 style="margin:0; font-size:1.15rem;">🖼️ Replace Any Image (${imgs.length} found on page)</h3>
+          <button type="button" id="cmsAllImgClose" class="cms-dock-btn" style="background:#341E15;">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:10px; max-height:60vh; overflow-y:auto; padding-right:4px;">
+          ${imgs
+            .map((img, i) => {
+              const label = img.alt || img.id || `Image ${i + 1}`;
+              const src = img.getAttribute('src') || '';
+              return `
+              <div style="border:1px solid rgba(52,30,21,0.16); border-radius:8px; padding:8px; background:#fff; display:flex; flex-direction:column; gap:6px;">
+                <div style="height:105px; border-radius:6px; background:#f2ece2; overflow:hidden; display:grid; place-items:center;">
+                  ${src ? `<img src="${escapeAttr(src)}" style="width:100%; height:100%; object-fit:cover;" alt="">` : `<span style="font-size:0.7rem; color:#6b5c52;">Empty slot</span>`}
+                </div>
+                <div style="font-size:0.72rem; font-weight:700; color:#1b1512; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeAttr(label)}">${escapeHtml(label)}</div>
+                <button type="button" class="cms-dock-btn" style="width:100%; font-size:0.72rem; padding:5px 8px;" data-swap-img-idx="${i}">Swap Photo</button>
+              </div>`;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalBg);
+    modalBg.querySelector('#cmsAllImgClose').onclick = () => modalBg.remove();
+    modalBg.querySelectorAll('[data-swap-img-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = imgs[Number(btn.getAttribute('data-swap-img-idx'))];
+        modalBg.remove();
+        if (target) openLiveMediaReplacer('image', target);
+      });
+    });
+  }
+
+  function openAddItemModal() {
+    const modalBg = document.createElement('div');
+    modalBg.className = 'cms-live-modal-backdrop';
+    modalBg.innerHTML = `
+      <div class="cms-live-modal-card" style="max-width:560px; width:94vw;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+          <h3 style="margin:0; font-size:1.15rem;">➕ Add Drink or Dish (Website + Menu + TV)</h3>
+          <button type="button" id="cmsAddClose" class="cms-dock-btn" style="background:#341E15;">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Item Name *</label>
+            <input type="text" id="newItemName" class="cms-live-input" placeholder="e.g. Gingerbread Latte">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Category *</label>
+            <select id="newItemCat" class="cms-live-input">
+              <option>Signatures</option>
+              <option>Cold Coffee</option>
+              <option>Iced Espresso</option>
+              <option>Hot Slow Bar</option>
+              <option>Matcha Bar</option>
+              <option>Ice Tea</option>
+              <option>Artisan Shakes</option>
+              <option>Sparkling Coolers</option>
+              <option>Bakery &amp; Food</option>
+              <option>Desserts</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Short Description *</label>
+        <input type="text" id="newItemDesc" class="cms-live-input" placeholder="Tasting profile shown on Website, Menu & TV">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Tasting Notes (comma-separated)</label>
+            <input type="text" id="newItemNotes" class="cms-live-input" placeholder="Spiced Cinnamon, Creamy, Warm">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">TV Badge (Optional)</label>
+            <select id="newItemBadge" class="cms-live-input">
+              <option value="">None</option>
+              <option value="★ MUST TRY">★ MUST TRY</option>
+              <option value="❄ WINTER WARMER">❄ WINTER WARMER</option>
+              <option value="★ NEW LAUNCH">★ NEW LAUNCH</option>
+              <option value="★ CROWD FAVORITE">★ CROWD FAVORITE</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Origin / Source</label>
+            <input type="text" id="newItemOrigin" class="cms-live-input" placeholder="Chikmagalur Reserve">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Method / Style</label>
+            <input type="text" id="newItemProcess" class="cms-live-input" placeholder="Freshly Crafted To Order">
+          </div>
+        </div>
+        <label style="display:block; font-size:0.72rem; font-weight:800; margin-bottom:3px;">Image URL or Upload Photo *</label>
+        <input type="text" id="newItemImgUrl" class="cms-live-input" placeholder="assets/menu-cutouts/...">
+        <input type="file" id="newItemImgFile" class="cms-live-input" accept="image/*">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+          <input type="checkbox" id="newItemShowTv" checked>
+          <label for="newItemShowTv" style="font-size:0.78rem; font-weight:700;">Also feature inside Playable Lineup &amp; TV Displays (/tv &amp; /tv-festive)</label>
+        </div>
+        <div id="newItemStatus" style="font-size:0.75rem; color:#0A4D34; font-weight:700; margin-bottom:8px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" id="cmsAddCancel" class="cms-dock-btn" style="background:#6E5C54;">Cancel</button>
+          <button type="button" id="cmsAddSave" class="cms-dock-btn cms-dock-save">✓ Add Live Everywhere</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalBg);
+
+    const statusEl = modalBg.querySelector('#newItemStatus');
+    const urlInput = modalBg.querySelector('#newItemImgUrl');
+    const fileInput = modalBg.querySelector('#newItemImgFile');
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      statusEl.textContent = `Uploading ${file.name}...`;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const upRes = await fetch('/api/media/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+          });
+          const data = await upRes.json();
+          if (upRes.ok && data.url) {
+            urlInput.value = data.url;
+            statusEl.textContent = `✓ Uploaded ${data.url}`;
+          } else {
+            statusEl.textContent = `⚠ ${data.error || 'Upload failed'}`;
+          }
+        } catch (err) {
+          statusEl.textContent = `⚠ ${err.message}`;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const close = () => modalBg.remove();
+    modalBg.querySelector('#cmsAddClose').onclick = close;
+    modalBg.querySelector('#cmsAddCancel').onclick = close;
+
+    modalBg.querySelector('#cmsAddSave').onclick = async () => {
+      const name = modalBg.querySelector('#newItemName').value.trim();
+      const category = modalBg.querySelector('#newItemCat').value;
+      const subtitle = modalBg.querySelector('#newItemDesc').value.trim();
+      const notesRaw = modalBg.querySelector('#newItemNotes').value.trim();
+      const badge = modalBg.querySelector('#newItemBadge').value;
+      const origin = modalBg.querySelector('#newItemOrigin').value.trim() || 'Section-B House Craft';
+      const process = modalBg.querySelector('#newItemProcess').value.trim() || 'Freshly Prepared To Order';
+      const image = urlInput.value.trim() || 'assets/sbc-cup-cutout.png';
+      const showTv = modalBg.querySelector('#newItemShowTv').checked;
+
+      if (!name || !subtitle) {
+        statusEl.textContent = '⚠ Please enter at least Name and Description.';
+        return;
+      }
+
+      const notes = notesRaw ? notesRaw.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3) : ['Fresh Craft', category];
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36);
+      statusEl.textContent = 'Saving to Menu & TV...';
+
+      // 1. Save to backend Menu catalog (for Full Menu Modal + POS)
+      try {
+        await fetch('/api/menu/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: slug,
+            name,
+            category,
+            description: subtitle,
+            flavorTags: notes,
+            image,
+            cupPreset: showTv ? slug : '',
+            active: true,
+          }),
+        });
+      } catch (_) {}
+
+      // 2. Save to customLineupItems for Playable Website Lineup & BOTH TV Displays
+      if (showTv) {
+        const lineupObj = {
+          id: slug,
+          category,
+          chapter: `CUSTOM · ${category.toUpperCase()}`,
+          name,
+          subtitle,
+          origin,
+          process,
+          notes,
+          badge,
+          backRows: [
+            { title: `01 · ${category.toUpperCase()}`, detail: subtitle },
+            { title: '02 · ORIGIN / SOURCE', detail: origin },
+            { title: '03 · METHOD', detail: process },
+          ],
+          cutout: image,
+          accentColor: '#C87D32',
+          glowTint: 'rgba(200, 125, 50, 0.32)',
+        };
+        if (!Array.isArray(cmsData.customLineupItems)) cmsData.customLineupItems = [];
+        cmsData.customLineupItems.push(lineupObj);
+        dirtyFields[`lineup:${slug}`] = name;
+        try {
+          await fetch('/api/cms/content', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(cmsData),
+          });
+        } catch (_) {}
+        if (typeof window.sbcReloadLineup === 'function') window.sbcReloadLineup(lineupObj);
+      }
+
+      statusEl.textContent = `✓ Added "${name}" live across Menu & TV!`;
+      updateToolbarDirtyBadge();
+      setTimeout(close, 900);
+    };
+  }
+  window.sbcOpenAddItemModal = openAddItemModal;
+  window.sbcOpenAllImagesManager = openAllImagesManager;
 
   function openLinkManagerModal() {
     const anchors = Array.from(document.querySelectorAll('a[href]')).filter(
@@ -606,11 +849,11 @@
       host.appendChild(chip);
     });
 
-    // 3. Mount "🖼️ Swap Photo" buttons directly onto editable section <img> photos (including empty team portrait slots)
+    // 3. Mount "Swap Photo" buttons directly onto ALL editable <img> photos (people, food, drinks, outlets, gallery, lineup)
     const imgEls = Array.from(document.querySelectorAll('img')).filter(
       (img) =>
-        !img.closest('#fullMenuModal, .sbc-menu-stage, .nav-actions, .site-header') &&
-        (img.classList.contains('team-portrait-img') || img.clientWidth > 80 || img.clientHeight > 80)
+        !img.closest('#cmsVisualEditorDock, .cms-live-modal-backdrop, .nav-actions, .site-header') &&
+        (img.classList.contains('team-portrait-img') || img.clientWidth > 32 || img.clientHeight > 32 || img.naturalWidth > 32)
     );
     imgEls.forEach((img) => {
       const host = img.parentElement;
@@ -651,15 +894,20 @@
         </div>
       </div>
       <div class="cms-dock-actions">
-        <button type="button" id="cmsEditLinksBtn" class="cms-dock-btn">🔗 Links &amp; URLs</button>
+        <button type="button" id="cmsAllImgsBtn" class="cms-dock-btn">🖼️ All Images</button>
+        <button type="button" id="cmsAddItemBtn" class="cms-dock-btn" style="background:#0A4D34; color:#FFFDF8;">➕ Add Dish / Drink</button>
+        <button type="button" id="cmsEditLinksBtn" class="cms-dock-btn">🔗 Links</button>
         <button type="button" id="cmsToggleAnnBtn" class="cms-dock-btn">📢 Banner: ${cmsData?.announcement?.enabled ? 'ON' : 'OFF'}</button>
-        <a href="/pos" class="cms-dock-btn">🧾 POS &amp; Blog Console</a>
-        <button type="button" id="cmsSaveLiveBtn" class="cms-dock-btn cms-dock-save">💾 Save &amp; Publish Live</button>
-        <button type="button" id="cmsExitLiveBtn" class="cms-dock-btn cms-dock-exit">✕ Exit</button>
+        <a href="/tv-festive" class="cms-dock-btn">🎄 TV</a>
+        <a href="/pos" class="cms-dock-btn">🧾 POS</a>
+        <button type="button" id="cmsSaveLiveBtn" class="cms-dock-btn cms-dock-save">💾 Save Live</button>
+        <button type="button" id="cmsExitLiveBtn" class="cms-dock-btn cms-dock-exit">✕</button>
       </div>
     `;
     document.body.appendChild(dock);
 
+    document.getElementById('cmsAllImgsBtn').addEventListener('click', openAllImagesManager);
+    document.getElementById('cmsAddItemBtn').addEventListener('click', openAddItemModal);
     document.getElementById('cmsEditLinksBtn').addEventListener('click', openLinkManagerModal);
 
     const toggleAnnBtn = document.getElementById('cmsToggleAnnBtn');

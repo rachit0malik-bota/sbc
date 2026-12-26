@@ -1001,6 +1001,8 @@
       <button type="button" class="ctrl-btn" id="btnJumpXmas">Christmas</button>
       <button type="button" class="ctrl-btn" id="btnSpeed" title="Cycle Playback Speed">1×</button>
       <button type="button" class="ctrl-btn is-on" id="btnSnow" title="Toggle Snow (S)">❄ Snow</button>
+      <a href="/tv-festive" class="ctrl-btn" style="text-decoration:none; border-color:rgba(232,201,143,0.55); color:#FFE4A3;" title="Switch to White Christmas Theme (T)">🎄 White Christmas</a>
+      <a href="/?edit=1" class="ctrl-btn" style="text-decoration:none;" title="Add Drinks / Dishes or Edit Images">+ Add Item</a>
       <button type="button" class="ctrl-btn" id="btnFullscreen" title="Fullscreen (F)">⛶ Fullscreen</button>
       <a href="/" class="ctrl-btn" style="text-decoration:none;">← Site</a>
     </div>
@@ -1023,19 +1025,24 @@
       },
     ];
 
-    function waitForDrinks(timeoutMs = 1500) {
+    async function waitForDrinks(timeoutMs = 1500) {
+      const customItems = await fetch('/api/cms/content')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (Array.isArray(d?.customLineupItems) ? d.customLineupItems : []))
+        .catch(() => []);
       return new Promise((resolve) => {
+        const merge = (base) => [...base, ...customItems];
         if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
-          return resolve(window.SBC_LINEUP_DRINKS);
+          return resolve(merge(window.SBC_LINEUP_DRINKS));
         }
         const start = performance.now();
         const timer = setInterval(() => {
           if (Array.isArray(window.SBC_LINEUP_DRINKS) && window.SBC_LINEUP_DRINKS.length) {
             clearInterval(timer);
-            resolve(window.SBC_LINEUP_DRINKS);
+            resolve(merge(window.SBC_LINEUP_DRINKS));
           } else if (performance.now() - start > timeoutMs) {
             clearInterval(timer);
-            resolve(FALLBACK_DRINKS);
+            resolve(merge(FALLBACK_DRINKS));
           }
         }, 40);
       });
@@ -1424,6 +1431,8 @@
           btnFullscreen.click();
         } else if (e.key === 's' || e.key === 'S') {
           btnSnow.click();
+        } else if (e.key === 't' || e.key === 'T') {
+          window.location.href = '/tv-festive';
         }
       });
 

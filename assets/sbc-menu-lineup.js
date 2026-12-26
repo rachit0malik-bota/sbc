@@ -1233,9 +1233,33 @@ class SbcDepthShowcase25D {
   }
 }
 
-function initSbcShowcase() {
+async function initSbcShowcase() {
+  try {
+    const res = await fetch('/api/cms/content');
+    if (res.ok) {
+      const cms = await res.json();
+      if (Array.isArray(cms?.customLineupItems) && cms.customLineupItems.length) {
+        const existingIds = new Set(SBC_LINEUP_DRINKS.map((d) => d.id));
+        cms.customLineupItems.forEach((item) => {
+          if (item && item.id && !existingIds.has(item.id)) {
+            SBC_LINEUP_DRINKS.push(item);
+            existingIds.add(item.id);
+          }
+        });
+        window.SBC_LINEUP_DRINKS = SBC_LINEUP_DRINKS;
+      }
+    }
+  } catch (_) {}
   window.sbcMenuLineup = new SbcDepthShowcase25D();
 }
+
+window.sbcReloadLineup = function (extraItem) {
+  if (extraItem && extraItem.id && !SBC_LINEUP_DRINKS.some((d) => d.id === extraItem.id)) {
+    SBC_LINEUP_DRINKS.push(extraItem);
+    window.SBC_LINEUP_DRINKS = SBC_LINEUP_DRINKS;
+  }
+  window.sbcMenuLineup = new SbcDepthShowcase25D();
+};
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initSbcShowcase);
