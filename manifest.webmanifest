@@ -1,0 +1,32 @@
+{
+  "name": "Section-B Coffee",
+  "short_name": "SBC Coffee",
+  "description": "Specialty coffee, live menu, franchise desk, café TV reels & operations for Section-B Coffee.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF8F2",
+  "theme_color": "#0A4D34",
+  "icons": [
+    {
+      "src": "/sbc-brand-mark.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/sbc-official-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Menu & Lineup", "url": "/#menu" },
+    { "name": "White Christmas TV", "url": "/tv-festive" },
+    { "name": "Dark Studio TV", "url": "/tv" },
+    { "name": "Franchise", "url": "/franchise" },
+    { "name": "Staff Desk 14", "url": "/admin" }
+  ]
+}

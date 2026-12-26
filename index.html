@@ -17,6 +17,9 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/sbc-brand-mark.png">
+  <meta name="theme-color" content="#0A4D34">
 
   <!-- Deferred Animation Libraries: GSAP, ScrollTrigger, Lenis & Three.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -2671,5 +2674,10 @@
   <script src="script.js?v=14" defer></script>
   <script src="assets/sbc-cms-live.js?v=14" defer></script>
   <script type="module" src="assets/sbc-menu-lineup.js?v=11"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>
