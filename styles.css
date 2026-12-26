@@ -8191,6 +8191,16 @@ body.cms-live-edit-mode [data-cms-editable="1"]:focus {
   z-index: 2;
 }
 
+.team-section-unified,
+.journal-section,
+.alumni-section,
+.community-gallery-section,
+.quiz-guestbook-section,
+.campuses-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 /* Keep the coffee stream flowing visibly right over the dark green wall into the doodle guy's mouth */
 .final-brand-section {
   position: relative;

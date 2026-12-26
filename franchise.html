@@ -10,12 +10,33 @@
   <meta property="og:title" content="Franchise — Section-B Coffee (SBC)">
   <meta property="og:description" content="4 proven café formats with complete training, supply chain, store design, and POS support from Section-B QSR Private Limited.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/outlets/indirapuram-0139.jpg">
+  <meta property="og:url" content="https://sectionbcoffee.com/franchise">
+  <meta property="og:image" content="https://sectionbcoffee.com/assets/outlets/indirapuram-0139.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Franchise — Section-B Coffee (SBC)">
+  <meta name="twitter:description" content="Explore 4 Section-B Coffee café formats: Express, Coffee Bar, Coffee & Eatery, and Flagship.">
+  <meta name="twitter:image" content="https://sectionbcoffee.com/assets/outlets/indirapuram-0139.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Section-B Coffee (Section-B QSR Private Limited)",
+    "url": "https://sectionbcoffee.com/franchise",
+    "logo": "https://sectionbcoffee.com/sbc-brand-mark.png",
+    "sameAs": ["https://www.instagram.com/sectionbcoffee.india/"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "franchise inquiries",
+      "telephone": "+91-8800828657",
+      "email": "jatin@sectionbcoffee.com"
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=19">
+  <link rel="stylesheet" href="/styles.css?v=20">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/sbc-brand-mark.png">
 
@@ -120,18 +141,54 @@
     }
     .fr-model-card.is-active .fr-model-cta-hint { color: #E8C98F; }
 
-    /* Interactive Format Detail Panel */
+    /* Interactive Format Detail Panel with smooth reveal */
     .fr-detail-panel {
       margin-top: 1.75rem;
       background: #FCF9F4;
-      border: 1px solid rgba(18, 42, 31, 0.15);
+      border: 1.5px solid rgba(13, 75, 50, 0.24);
       border-radius: 14px;
       padding: 1.75rem;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 2rem;
       align-items: center;
-      box-shadow: 0 12px 30px rgba(13, 68, 46, 0.06);
+      box-shadow: 0 12px 30px rgba(13, 68, 46, 0.08);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.24s ease;
+    }
+    .fr-detail-panel.is-updating {
+      opacity: 0.45;
+      transform: translateY(8px);
+    }
+    .fr-detail-panel.is-pulse {
+      box-shadow: 0 18px 42px rgba(13, 75, 50, 0.20), 0 0 0 3px rgba(232, 201, 143, 0.65);
+    }
+    .fr-model-expand {
+      display: none;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(246, 241, 231, 0.92);
+    }
+    .fr-model-card.is-active .fr-model-expand {
+      display: block;
+      animation: frExpandIn 0.25s ease;
+    }
+    @keyframes frExpandIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fr-model-expand-btn {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      background: #E8C98F;
+      color: #083321;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
     }
     .fr-detail-media img {
       width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px;
@@ -319,7 +376,7 @@
       </div>
 
       <figure class="fr-hero-media">
-        <img src="/assets/outlets/indirapuram-0139.jpg" alt="Section-B Coffee Indirapuram Franchise Outlet decorated for Christmas">
+        <img src="/assets/outlets/indirapuram-0139.jpg" alt="Section-B Coffee Indirapuram Franchise Outlet decorated for Christmas" fetchpriority="high" decoding="async">
         <figcaption>Indirapuram franchise outlet — Matcha, Coffee, Desserts, Continental &amp; Corndogs</figcaption>
       </figure>
     </section>
@@ -351,6 +408,10 @@
                 <li><strong>Best for:</strong> High streets, campuses, transit</li>
                 <li><strong>Focus:</strong> Coffee, cold coffee, matcha, bites</li>
               </ul>
+              <div class="fr-model-expand">
+                Lean grab-and-go counter with rapid beverage throughput, minimal footprint, and full SBC supply chain backing.
+                <div class="fr-model-expand-btn" data-jump-apply="SBC Express">Inquire for Express →</div>
+              </div>
               <div class="fr-model-cta-hint">View Format Details →</div>
             </div>
           </button>
@@ -366,6 +427,10 @@
                 <li><strong>Best for:</strong> Neighborhood &amp; office hubs</li>
                 <li><strong>Focus:</strong> Full beverage bar &amp; cozy seating</li>
               </ul>
+              <div class="fr-model-expand">
+                Signature neighborhood café balancing fast specialty drinks, emerald interiors, and cozy dine-in seating.
+                <div class="fr-model-expand-btn" data-jump-apply="SBC Coffee Bar">Inquire for Coffee Bar →</div>
+              </div>
               <div class="fr-model-cta-hint">Viewing Details ✓</div>
             </div>
           </button>
@@ -381,6 +446,10 @@
                 <li><strong>Best for:</strong> High-footfall retail zones</li>
                 <li><strong>Focus:</strong> Specialty coffee + continental kitchen</li>
               </ul>
+              <div class="fr-model-expand">
+                All-day destination café with specialty coffee, bakery display, continental kitchen, and group seating.
+                <div class="fr-model-expand-btn" data-jump-apply="SBC Coffee & Eatery">Inquire for Eatery →</div>
+              </div>
               <div class="fr-model-cta-hint">View Format Details →</div>
             </div>
           </button>
@@ -396,6 +465,10 @@
                 <li><strong>Best for:</strong> Landmark city corners</li>
                 <li><strong>Focus:</strong> Slow bar, events &amp; merch lounge</li>
               </ul>
+              <div class="fr-model-expand">
+                Iconic corner lounge with dedicated slow bar, community event zones, photo walls &amp; merchandise.
+                <div class="fr-model-expand-btn" data-jump-apply="SBC Flagship">Inquire for Flagship →</div>
+              </div>
               <div class="fr-model-cta-hint">View Format Details →</div>
             </div>
           </button>
@@ -687,32 +760,61 @@
       const selectEl = document.getElementById('frFormat');
       let currentKey = 'coffeebar';
 
-      function setFormat(key) {
+      function setFormat(key, userTriggered = false) {
         const data = FRANCHISE_FORMATS[key];
         if (!data) return;
         currentKey = key;
+        const panel = document.getElementById('frDetailPanel');
         modelCards.forEach((c) => {
           const active = c.getAttribute('data-format-key') === key;
           c.classList.toggle('is-active', active);
           c.setAttribute('aria-selected', active ? 'true' : 'false');
           const hint = c.querySelector('.fr-model-cta-hint');
-          if (hint) hint.textContent = active ? 'Viewing Details ✓' : 'View Format Details →';
+          if (hint) hint.textContent = active ? 'Expanded ✓' : 'Click to Expand →';
         });
-        elTag.textContent = data.tag;
-        elTitle.textContent = data.title;
-        elImg.setAttribute('src', data.img);
-        elImg.setAttribute('alt', `${data.title} format preview`);
-        elDesc.textContent = data.desc;
-        elArea.textContent = data.area;
-        elSeating.textContent = data.seating;
-        elMenu.textContent = data.menu;
-        elInvest.textContent = data.invest;
-        elBtn.textContent = `Inquire About ${data.title} →`;
+        if (panel && userTriggered) {
+          panel.classList.add('is-updating');
+        }
+        const apply = () => {
+          elTag.textContent = data.tag;
+          elTitle.textContent = data.title;
+          elImg.setAttribute('src', data.img);
+          elImg.setAttribute('alt', `${data.title} format preview`);
+          elDesc.textContent = data.desc;
+          elArea.textContent = data.area;
+          elSeating.textContent = data.seating;
+          elMenu.textContent = data.menu;
+          elInvest.textContent = data.invest;
+          elBtn.textContent = `Inquire About ${data.title} →`;
+          if (selectEl) selectEl.value = data.optionVal;
+          if (panel && userTriggered) {
+            panel.classList.remove('is-updating');
+            panel.classList.add('is-pulse');
+            setTimeout(() => panel.classList.remove('is-pulse'), 750);
+            const r = panel.getBoundingClientRect();
+            if (r.top < 72 || r.bottom > window.innerHeight + 24) {
+              panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+        };
+        if (userTriggered) setTimeout(apply, 90);
+        else apply();
       }
 
-      modelCards.forEach((card) => {
-        card.addEventListener('click', () => setFormat(card.getAttribute('data-format-key')));
-      });
+      const grid = document.getElementById('frModelsGrid');
+      if (grid) {
+        grid.addEventListener('click', (e) => {
+          const jump = e.target.closest('[data-jump-apply]');
+          if (jump) {
+            e.stopPropagation();
+            if (selectEl) selectEl.value = jump.getAttribute('data-jump-apply');
+            document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const card = e.target.closest('.fr-model-card[data-format-key]');
+          if (card) setFormat(card.getAttribute('data-format-key'), true);
+        });
+      }
       if (elBtn) {
         elBtn.addEventListener('click', () => {
           const data = FRANCHISE_FORMATS[currentKey];

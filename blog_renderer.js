@@ -2456,6 +2456,12 @@ function generateSitemapXml(hostUrl = 'http://localhost:3005') {
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>${hostUrl}/franchise</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${hostUrl}/journal</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
