@@ -60,7 +60,7 @@ const POST_ANNOTATIONS = {
 // ---------------------------------------------------------------------------
 function renderBlogDirectory(hostUrl = 'http://localhost:3005') {
   const posts = getPublishedPosts().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  const categories = ['All', 'Brewing Guides', 'Bean Origins', 'SBC Stories'];
+  const categories = ['All', 'Local Guides', 'Brewing Guides', 'Bean Origins', 'SBC Stories'];
 
   // Spotlight the newest / top post
   const featuredPost = posts[0] || null;
@@ -214,7 +214,9 @@ function renderBlogDirectory(hostUrl = 'http://localhost:3005') {
   ${faqLdJson}
   </script>
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="${hostUrl}/llms.txt">
 
   <style>
     /* ==========================================================================
@@ -1286,10 +1288,11 @@ function renderBlogDirectory(hostUrl = 'http://localhost:3005') {
         <span class="nav-logo-sub">SECTION-B COFFEE</span>
       </a>
       <nav class="nav-menu" aria-label="Navigation">
-        <a href="/story" class="nav-link">Story</a>
+        <a href="/story" class="nav-link">About</a>
         <a href="/#menu" class="nav-link">Menu</a>
         <a href="/journal" class="nav-link active">Journal</a>
         <a href="/#campuses" class="nav-link">Campuses</a>
+        <a href="/franchise" class="nav-link">Franchise</a>
       </nav>
       <div class="nav-actions">
         <div class="nav-order-dropdown" id="navOrderDropdown">
@@ -1804,7 +1807,9 @@ function renderArticlePage(slug, hostUrl = 'http://localhost:3005', allowDrafts 
   }
   </script>
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="${hostUrl}/llms.txt">
 
   <style>
     /* Dedicated Single Article Typography & Visual Enhancements */

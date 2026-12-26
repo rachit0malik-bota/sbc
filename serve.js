@@ -67,10 +67,22 @@ async function handleRequest(req, res) {
   }
 
   if (urlPath === '/robots.txt') {
-    const robots = `User-agent: *\nAllow: /\nAllow: /blog\nAllow: /blog/*\nDisallow: /stealth-desk-14\nDisallow: /admin\nDisallow: /pos\nDisallow: /api/\n\nSitemap: ${host}/sitemap.xml\n`;
+    const robotsFile = path.join(__dirname, 'robots.txt');
+    const robots = fs.existsSync(robotsFile)
+      ? fs.readFileSync(robotsFile, 'utf-8')
+      : `User-agent: *\nAllow: /\nSitemap: ${host}/sitemap.xml\n`;
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(robots);
     return;
+  }
+
+  if (urlPath === '/llms.txt' || urlPath === '/llms-full.txt') {
+    const llmsFile = path.join(__dirname, urlPath.slice(1));
+    if (fs.existsSync(llmsFile)) {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(fs.readFileSync(llmsFile, 'utf-8'));
+      return;
+    }
   }
 
   // 1.2 Favicon

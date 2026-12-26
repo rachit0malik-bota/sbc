@@ -1,12 +1,38 @@
 User-agent: *
 Allow: /
 Allow: /story
+Allow: /franchise
 Allow: /journal
 Allow: /journal/*
 Allow: /blog
 Allow: /blog/*
+Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /stealth-desk-14
 Disallow: /admin
+Disallow: /pos
 Disallow: /api/
+
+# Explicitly welcome AI search & answer engine crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://sectionbcoffee.com/sitemap.xml

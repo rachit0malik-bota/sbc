@@ -118,7 +118,9 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="https://sectionbcoffee.com/llms.txt">
 
   <style>
     /* ==========================================================================
@@ -1190,10 +1192,11 @@
         <span class="nav-logo-sub">SECTION-B COFFEE</span>
       </a>
       <nav class="nav-menu" aria-label="Navigation">
-        <a href="/story" class="nav-link">Story</a>
+        <a href="/story" class="nav-link">About</a>
         <a href="/#menu" class="nav-link">Menu</a>
         <a href="/journal" class="nav-link active">Journal</a>
         <a href="/#campuses" class="nav-link">Campuses</a>
+        <a href="/franchise" class="nav-link">Franchise</a>
       </nav>
       <div class="nav-actions">
         <div class="nav-order-dropdown" id="navOrderDropdown">
@@ -1304,12 +1307,17 @@
         
             <button type="button" class="journal-filter-tab active" data-category="All">
               <span>All</span>
-              <span class="tab-count">4</span>
+              <span class="tab-count">6</span>
+            </button>
+          
+            <button type="button" class="journal-filter-tab " data-category="Local Guides">
+              <span>Local Guides</span>
+              <span class="tab-count">1</span>
             </button>
           
             <button type="button" class="journal-filter-tab " data-category="Brewing Guides">
               <span>Brewing Guides</span>
-              <span class="tab-count">2</span>
+              <span class="tab-count">3</span>
             </button>
           
             <button type="button" class="journal-filter-tab " data-category="Bean Origins">
@@ -1332,25 +1340,25 @@
 
     <!-- Featured / Spotlight Story (First Post) -->
     
-    <article class="journal-spotlight-box" data-category="Brewing Guides" data-search="v60 vs. aeropress: demystifying slow-bar extraction geometry for home brewers conical 60-degree flow channels versus immersion pressure mechanics: how grind distribution and water temperature alter cup clarity. brewing guides sbc slow-bar guild">
+    <article class="journal-spotlight-box" data-category="Brewing Guides" data-search="biscoff cold coffee vs. iced spanish latte vs. uji matcha: which signature fits your mood? a direct taste, texture, and caffeine comparison of section-b coffee's top three crowd favorites to help you order on your very first visit. brewing guides sbc barista desk">
       <div class="spotlight-media">
-        <img src="/hero-coffee.jpg" alt="V60 vs. Aeropress: Demystifying Slow-Bar Extraction Geometry for Home Brewers" class="spotlight-img">
+        <img src="/teddy-latte.jpg" alt="Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?" class="spotlight-img">
         <span class="spotlight-stamp">★ LEAD DISPATCH · ISSUE NO. 01</span>
       </div>
       <div class="spotlight-content">
-        <span class="spotlight-eyebrow">✦ BREWING GUIDES · 4 min read</span>
+        <span class="spotlight-eyebrow">✦ BREWING GUIDES · 3 min read</span>
         <h2 class="spotlight-title">
-          <a href="/journal/v60-vs-aeropress-slow-bar-extraction-guide">V60 vs. Aeropress: Demystifying Slow-Bar Extraction Geometry for Home Brewers</a>
+          <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha">Biscoff Cold Coffee vs. Iced Spanish Latte vs. Uji Matcha: Which Signature Fits Your Mood?</a>
         </h2>
-        <p class="spotlight-excerpt">Conical 60-degree flow channels versus immersion pressure mechanics: how grind distribution and water temperature alter cup clarity.</p>
+        <p class="spotlight-excerpt">A direct taste, texture, and caffeine comparison of Section-B Coffee's top three crowd favorites to help you order on your very first visit.</p>
         
         <div class="spotlight-student-note">
-          ✍️ <strong>Desk 14 Annotation:</strong> “Conical 60° floral clarity vs immersion pneumatic body”
+          ✍️ <strong>Desk 14 Annotation:</strong> “Directly traced to 1,350m shaded Baba Budan Giri hills.”
         </div>
 
         <div class="spotlight-footer">
-          <span style="font-size: 0.82rem; color: #8C7B74; font-weight: 700;">By SBC Slow-Bar Guild</span>
-          <a href="/journal/v60-vs-aeropress-slow-bar-extraction-guide" class="spotlight-btn">
+          <span style="font-size: 0.82rem; color: #8C7B74; font-weight: 700;">By SBC Barista Desk</span>
+          <a href="/journal/biscoff-cold-coffee-vs-iced-spanish-latte-vs-uji-matcha" class="spotlight-btn">
             <span>Read Complete Dispatch</span>
             <span>→</span>
           </a>
@@ -1363,12 +1371,96 @@
     <div class="dispatch-grid-wrapper">
       <div class="dispatch-grid-heading-row">
         <h3 class="dispatch-grid-heading">All Field Dispatches &amp; Guides</h3>
-        <span class="dispatch-grid-sub" id="resultsCount">4 dispatches available</span>
+        <span class="dispatch-grid-sub" id="resultsCount">6 dispatches available</span>
       </div>
 
       <div class="dispatch-grid" id="journalCardsGrid">
         
-      <article class="dispatch-card" data-category="SBC Stories" data-search="born in section-b: how a back-bench daydream turned into delhi-ncr’s craft coffee sanctuary from scribbling extraction math in the margins of school notebooks to roasting micro-lots across indirapuram and bangalore. sbc stories co-founders · sbc">
+      <article class="dispatch-card" data-category="Local Guides" data-search="where to find the best specialty coffee in indirapuram & rajendra nagar, ghaziabad a concise local guide to specialty arabica, ceremonial matcha, bakery croissants, workspace seating, and late-night coffee hours in ghaziabad. local guides section-b coffee editorial">
+        <a href="/journal/best-specialty-coffee-indirapuram-rajendra-nagar-ghaziabad" class="dispatch-card-cover-link" aria-label="Where to Find the Best Specialty Coffee in Indirapuram & Rajendra Nagar, Ghaziabad">
+          <div class="dispatch-card-media">
+            <img src="/assets/outlets/indirapuram-0139.jpg" alt="Where to Find the Best Specialty Coffee in Indirapuram & Rajendra Nagar, Ghaziabad" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Local Guides</span>
+            <span class="dispatch-card-readtime">⏱ 3 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Dec 20, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">Section-B Coffee Editorial</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/best-specialty-coffee-indirapuram-rajendra-nagar-ghaziabad">Where to Find the Best Specialty Coffee in Indirapuram & Rajendra Nagar, Ghaziabad</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">A concise local guide to specialty Arabica, ceremonial matcha, bakery croissants, workspace seating, and late-night coffee hours in Ghaziabad.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Field Note · Section-B Coffee Labs Issue #01”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">Section-B Coffee Editorial</span>
+            </div>
+            <a href="/journal/best-specialty-coffee-indirapuram-rajendra-nagar-ghaziabad" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="dispatch-card" data-category="Brewing Guides" data-search="v60 vs. aeropress: demystifying slow-bar extraction geometry for home brewers conical 60-degree flow channels versus immersion pressure mechanics: how grind distribution and water temperature alter cup clarity. brewing guides sbc slow-bar guild">
+        <a href="/journal/v60-vs-aeropress-slow-bar-extraction-guide" class="dispatch-card-cover-link" aria-label="V60 vs. Aeropress: Demystifying Slow-Bar Extraction Geometry for Home Brewers">
+          <div class="dispatch-card-media">
+            <img src="/hero-coffee.jpg" alt="V60 vs. Aeropress: Demystifying Slow-Bar Extraction Geometry for Home Brewers" class="dispatch-card-img" loading="lazy">
+            <div class="dispatch-card-media-overlay"></div>
+            <span class="dispatch-card-badge">Brewing Guides</span>
+            <span class="dispatch-card-readtime">⏱ 4 min read</span>
+          </div>
+        </a>
+        <div class="dispatch-card-body">
+          <div class="dispatch-card-meta-row">
+            <span class="journal-meta-date">Oct 16, 2026</span>
+            <span class="journal-meta-sep">·</span>
+            <span class="journal-meta-author">SBC Slow-Bar Guild</span>
+          </div>
+          
+          <h2 class="dispatch-card-title">
+            <a href="/journal/v60-vs-aeropress-slow-bar-extraction-guide">V60 vs. Aeropress: Demystifying Slow-Bar Extraction Geometry for Home Brewers</a>
+          </h2>
+          
+          <p class="dispatch-card-excerpt">Conical 60-degree flow channels versus immersion pressure mechanics: how grind distribution and water temperature alter cup clarity.</p>
+
+          <!-- Student Handwritten Note Callout -->
+          <div class="journal-handwritten-note">
+            <span class="note-pin">📌</span>
+            <span class="note-text">“Conical 60° floral clarity vs immersion pneumatic body”</span>
+          </div>
+
+          <div class="dispatch-card-footer">
+            <div class="dispatch-card-author-pill">
+              <span class="author-icon">✍️</span>
+              <span class="author-name">SBC Slow-Bar Guild</span>
+            </div>
+            <a href="/journal/v60-vs-aeropress-slow-bar-extraction-guide" class="journal-read-link">
+              <span>Read Dispatch</span>
+              <span class="journal-read-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    
+
+      <article class="dispatch-card" data-category="SBC Stories" data-search="born in section-b: how a back-bench daydream turned into delhi-ncr’s craft coffee sanctuary from scribbling extraction math in the margins of school notebooks to roasting micro-lots across indirapuram and rajendra nagar, ghaziabad. sbc stories section-b coffee desk">
         <a href="/journal/born-in-section-b-craft-coffee-story" class="dispatch-card-cover-link" aria-label="Born in Section-B: How a Back-Bench Daydream Turned into Delhi-NCR’s Craft Coffee Sanctuary">
           <div class="dispatch-card-media">
             <img src="/storefront.jpg" alt="Born in Section-B: How a Back-Bench Daydream Turned into Delhi-NCR’s Craft Coffee Sanctuary" class="dispatch-card-img" loading="lazy">
@@ -1381,14 +1473,14 @@
           <div class="dispatch-card-meta-row">
             <span class="journal-meta-date">Oct 15, 2026</span>
             <span class="journal-meta-sep">·</span>
-            <span class="journal-meta-author">Co-Founders</span>
+            <span class="journal-meta-author">Section-B Coffee Desk</span>
           </div>
           
           <h2 class="dispatch-card-title">
             <a href="/journal/born-in-section-b-craft-coffee-story">Born in Section-B: How a Back-Bench Daydream Turned into Delhi-NCR’s Craft Coffee Sanctuary</a>
           </h2>
           
-          <p class="dispatch-card-excerpt">From scribbling extraction math in the margins of school notebooks to roasting micro-lots across Indirapuram and Bangalore.</p>
+          <p class="dispatch-card-excerpt">From scribbling extraction math in the margins of school notebooks to roasting micro-lots across Indirapuram and Rajendra Nagar, Ghaziabad.</p>
 
           <!-- Student Handwritten Note Callout -->
           <div class="journal-handwritten-note">
@@ -1399,7 +1491,7 @@
           <div class="dispatch-card-footer">
             <div class="dispatch-card-author-pill">
               <span class="author-icon">✍️</span>
-              <span class="author-name">Co-Founders · SBC</span>
+              <span class="author-name">Section-B Coffee Desk</span>
             </div>
             <a href="/journal/born-in-section-b-craft-coffee-story" class="journal-read-link">
               <span>Read Dispatch</span>
